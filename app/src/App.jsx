@@ -99,6 +99,182 @@ const PARTS_DATA = [
   { id: 'I14C', mod: 'Inferior', refCode: 'REF-I16', groupName: 'Amarre Trasero Cajonera (670x100)', name: 'Amarre Muro Cajonera Sup.', w: 670, h: 100, d: 15, x: 1050, y: 680, z: 7.5, exp: [0, 0, -200], col: 0xef4444, canto: 'Sin canto', nota: 'Listón superior 670x100mm para fijación estructural con chazos a pared' }
 ];
 
+
+// =========================================================================
+// GENERADORES PROCEDURALES DE TEXTURAS FOTORREALISTAS (MÁRMOL Y ACERO)
+// =========================================================================
+function createWhiteMarbleTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 1024;
+  const ctx = canvas.getContext('2d');
+
+  // Fondo blanco cálido con sutil gradiente
+  const baseGrad = ctx.createLinearGradient(0, 0, 1024, 1024);
+  baseGrad.addColorStop(0, '#ffffff');
+  baseGrad.addColorStop(0.3, '#f8fafc');
+  baseGrad.addColorStop(0.7, '#f1f5f9');
+  baseGrad.addColorStop(1, '#ffffff');
+  ctx.fillStyle = baseGrad;
+  ctx.fillRect(0, 0, 1024, 1024);
+
+  // Nubes minerales de fondo translúcidas
+  for (let i = 0; i < 35; i++) {
+    const cx = (i * 137.5) % 1024;
+    const cy = (i * 219.3) % 1024;
+    const rad = 60 + (i % 5) * 40;
+    const g = ctx.createRadialGradient(cx, cy, 10, cx, cy, rad);
+    g.addColorStop(0, 'rgba(226, 232, 240, 0.45)');
+    g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawMarbleVein(points, width, color, alpha) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    ctx.moveTo(points[0][0], points[0][1]);
+    for (let i = 1; i < points.length; i++) {
+      const xc = (points[i - 1][0] + points[i][0]) / 2;
+      const yc = (points[i - 1][1] + points[i][1]) / 2;
+      ctx.quadraticCurveTo(points[i - 1][0], points[i - 1][1], xc, yc);
+    }
+    ctx.stroke();
+  }
+
+  // Franjas y vetas negras marmolizadas principales
+  const mainBlackVeins = [
+    [[20, 80], [180, 210], [380, 240], [590, 420], [820, 490], [1020, 530]],
+    [[140, 30], [290, 260], [470, 480], [710, 680], [920, 880], [1024, 940]],
+    [[0, 620], [210, 580], [420, 710], [670, 790], [890, 860], [1024, 980]],
+    [[310, 0], [450, 160], [590, 290], [790, 370], [980, 410]],
+    [[0, 290], [170, 390], [350, 360], [510, 460], [690, 450], [840, 560]]
+  ];
+
+  mainBlackVeins.forEach(v => {
+    drawMarbleVein(v, 20, '#64748b', 0.18); // Halo difuminado
+    drawMarbleVein(v, 8, '#334155', 0.45);  // Veta intermedia
+    drawMarbleVein(v, 3, '#0f172a', 0.88);  // Núcleo negro intenso
+  });
+
+  // Ramificaciones secundarias
+  const secondaryVeins = [
+    [[290, 260], [370, 340], [440, 380]],
+    [[470, 480], [420, 560], [370, 650]],
+    [[590, 420], [670, 360], [760, 330]],
+    [[420, 710], [510, 780], [550, 910]],
+    [[670, 790], [760, 850], [810, 990]],
+    [[170, 390], [230, 470], [280, 540]]
+  ];
+
+  secondaryVeins.forEach(v => {
+    drawMarbleVein(v, 5, '#475569', 0.35);
+    drawMarbleVein(v, 1.8, '#1e293b', 0.75);
+  });
+
+  ctx.globalAlpha = 1.0;
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(1.5, 1.5);
+  return texture;
+}
+
+function createGreyMarbleTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 1024;
+  const ctx = canvas.getContext('2d');
+
+  // Base gris claro elegante
+  const grad = ctx.createLinearGradient(0, 0, 1024, 1024);
+  grad.addColorStop(0, '#94a3b8');
+  grad.addColorStop(0.4, '#a8b5c4');
+  grad.addColorStop(0.7, '#cbd5e1');
+  grad.addColorStop(1, '#8fa0b5');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1024, 1024);
+
+  // Moteado y nubes minerales sutiles
+  for (let i = 0; i < 45; i++) {
+    const rx = (i * 157.3) % 1024;
+    const ry = (i * 243.7) % 1024;
+    const rrad = 40 + (i % 6) * 35;
+    const radGrad = ctx.createRadialGradient(rx, ry, 5, rx, ry, rrad);
+    radGrad.addColorStop(0, 'rgba(241, 245, 249, 0.22)');
+    radGrad.addColorStop(1, 'rgba(100, 116, 139, 0)');
+    ctx.fillStyle = radGrad;
+    ctx.beginPath();
+    ctx.arc(rx, ry, rrad, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawWhiteVein(points, width, alpha) {
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = width;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    ctx.moveTo(points[0][0], points[0][1]);
+    for (let i = 1; i < points.length; i++) {
+      const xc = (points[i - 1][0] + points[i][0]) / 2;
+      const yc = (points[i - 1][1] + points[i][1]) / 2;
+      ctx.quadraticCurveTo(points[i - 1][0], points[i - 1][1], xc, yc);
+    }
+    ctx.stroke();
+  }
+
+  // Líneas estilo mármol blancas fluidas
+  const whiteVeins = [
+    [[15, 60], [190, 220], [390, 260], [640, 450], [890, 530], [1020, 580]],
+    [[100, 380], [290, 460], [510, 590], [770, 750], [970, 810]],
+    [[0, 690], [220, 730], [450, 820], [690, 880], [930, 950]],
+    [[310, 0], [430, 160], [610, 290], [810, 370], [1024, 400]],
+    [[130, 80], [350, 300], [470, 480], [660, 660], [820, 890]]
+  ];
+
+  whiteVeins.forEach(v => {
+    drawWhiteVein(v, 16, 0.22); // Halo luminoso blanco
+    drawWhiteVein(v, 6, 0.55);  // Cuerpo de veta
+    drawWhiteVein(v, 2.2, 0.95);// Línea blanca nítida
+  });
+
+  const subWhiteVeins = [
+    [[190, 220], [270, 300], [320, 420]],
+    [[390, 260], [490, 230], [580, 200]],
+    [[510, 590], [590, 660], [640, 780]],
+    [[770, 750], [840, 810], [900, 920]]
+  ];
+
+  subWhiteVeins.forEach(v => {
+    drawWhiteVein(v, 4, 0.4);
+    drawWhiteVein(v, 1.5, 0.85);
+  });
+
+  // Junta sutil entre baldosas de 30cm (a la mitad: Y=512)
+  ctx.globalAlpha = 0.3;
+  ctx.strokeStyle = '#334155';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(0, 512);
+  ctx.lineTo(1024, 512);
+  ctx.stroke();
+
+  ctx.globalAlpha = 1.0;
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(2, 1);
+  return texture;
+}
+
 export default function CocinaApp() {
   const mountRef = useRef(null);
 
@@ -277,18 +453,23 @@ export default function CocinaApp() {
     controls.minDistance = 300;
     controlsRef.current = controls;
 
-    // Iluminación Profesional de Estudio
-    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x1e293b, 0.9);
-    hemiLight.position.set(0, 2000, 0);
+    // Iluminación Profesional de Estudio con Realce Especular
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x1e293b, 1.0);
+    hemiLight.position.set(0, 2500, 0);
     scene.add(hemiLight);
 
-    const dirLight1 = new THREE.DirectionalLight(0xffffff, 1.2);
-    dirLight1.position.set(1500, 2500, 2000);
+    const dirLight1 = new THREE.DirectionalLight(0xffffff, 1.3);
+    dirLight1.position.set(1500, 2600, 2200);
     scene.add(dirLight1);
 
-    const dirLight2 = new THREE.DirectionalLight(0x94a3b8, 0.6);
-    dirLight2.position.set(-1500, 1000, -1000);
+    const dirLight2 = new THREE.DirectionalLight(0x94a3b8, 0.7);
+    dirLight2.position.set(-1500, 1200, -1000);
     scene.add(dirLight2);
+
+    // Luz de acento frontal para brillo especular en acero inoxidable y mármol
+    const sinkLight = new THREE.PointLight(0xffffff, 0.75, 3000);
+    sinkLight.position.set(1770, 1600, 1200);
+    scene.add(sinkLight);
 
     // Grid Floor exactamente a nivel de piso real Y = 0
     const grid = new THREE.GridHelper(5000, 50, 0x334155, 0x1e293b);
@@ -302,28 +483,58 @@ export default function CocinaApp() {
     concreteGroupRef.current = concreteGroup;
     scene.add(concreteGroup);
 
-    const concreteMat = new THREE.MeshStandardMaterial({
-      color: 0x94a3b8,
-      roughness: 0.85,
-      metalness: 0.05,
+    // Texturas procedurales de alta resolución (Mármoles estilo render)
+    const whiteMarbleTexture = createWhiteMarbleTexture();
+    const greyMarbleTexture = createGreyMarbleTexture();
+
+    // 1. Mármol Blanco con Franja/Vetas Negras (Mesón, Muro Derecho, Pollito)
+    const whiteMarbleMat = new THREE.MeshStandardMaterial({
+      map: whiteMarbleTexture,
+      roughness: 0.15,
+      metalness: 0.04,
       transparent: true,
-      opacity: 0.85
+      opacity: 0.98
     });
+    whiteMarbleMat.userData = { baseOpacity: 0.98 };
+
+    // 2. Salpicadero: Mármol Gris Claro con Líneas Blancas
+    const salpicaderoMat = new THREE.MeshStandardMaterial({
+      map: greyMarbleTexture,
+      roughness: 0.18,
+      metalness: 0.06,
+      transparent: true,
+      opacity: 0.98
+    });
+    salpicaderoMat.userData = { baseOpacity: 0.98 };
+
+    // 3. Acero Inoxidable Plateado Satinado/Brillante (Poceta y Grifo)
+    const inoxMat = new THREE.MeshStandardMaterial({
+      color: 0xf1f5f9,
+      roughness: 0.16,
+      metalness: 0.96,
+      transparent: true,
+      opacity: 0.98
+    });
+    inoxMat.userData = { baseOpacity: 0.98 };
+
+    // Materiales de entorno
     const floorTileMat = new THREE.MeshStandardMaterial({
-      color: 0x475569,
-      roughness: 0.4,
+      color: 0x334155,
+      roughness: 0.45,
       metalness: 0.1,
       transparent: true,
       opacity: 0.9
     });
+    floorTileMat.userData = { baseOpacity: 0.9 };
+
     const murTrasMat = new THREE.MeshStandardMaterial({
-      color: 0x334155,
+      color: 0x1e293b,
       roughness: 0.9,
       transparent: true,
-      opacity: 0.7
+      opacity: 0.75
     });
+    murTrasMat.userData = { baseOpacity: 0.75 };
 
-    // Materiales para referencias de obra y electrodomésticos
     const murTransMat = new THREE.MeshStandardMaterial({
       color: 0x38bdf8,
       roughness: 0.5,
@@ -331,38 +542,43 @@ export default function CocinaApp() {
       opacity: 0.18,
       depthWrite: false
     });
+    murTransMat.userData = { baseOpacity: 0.18 };
+
     const estufaMat = new THREE.MeshStandardMaterial({
       color: 0x0f172a,
       roughness: 0.2,
-      metalness: 0.8,
-      transparent: true,
-      opacity: 0.9
-    });
-    const campanaMat = new THREE.MeshStandardMaterial({
-      color: 0x94a3b8,
-      roughness: 0.3,
       metalness: 0.85,
       transparent: true,
-      opacity: 0.9
+      opacity: 0.95
     });
+    estufaMat.userData = { baseOpacity: 0.95 };
 
-    // 1. Piso cerámico nivelado de la casa (a Y = 0mm)
+    const campanaMat = new THREE.MeshStandardMaterial({
+      color: 0x94a3b8,
+      roughness: 0.25,
+      metalness: 0.88,
+      transparent: true,
+      opacity: 0.95
+    });
+    campanaMat.userData = { baseOpacity: 0.95 };
+
+    // A. Piso cerámico nivelado de la cocina (a Y = 0mm)
     const floorTileMesh = new THREE.Mesh(new THREE.BoxGeometry(3400, 10, 2200), floorTileMat);
     floorTileMesh.position.set(1200, -5, 900);
     concreteGroup.add(floorTileMesh);
 
-    // 1B. Pollito / Poyo de mampostería bajo mueble inferior (10cm alto x 60cm fondo x 210cm ancho, Y: 0..100mm)
+    // B. Pollito / Poyo de mampostería en Blanco Marmolizado (Y: 0..100mm, X: 0..2100mm)
     const pollitoGeo = new THREE.BoxGeometry(2100, 100, 600);
-    const pollitoMesh = new THREE.Mesh(pollitoGeo, concreteMat);
+    const pollitoMesh = new THREE.Mesh(pollitoGeo, whiteMarbleMat);
     pollitoMesh.position.set(1050, 50, 300);
     const pollitoEdges = new THREE.LineSegments(
       new THREE.EdgesGeometry(pollitoGeo),
-      new THREE.LineBasicMaterial({ color: 0x475569, transparent: true, opacity: 0.8 })
+      new THREE.LineBasicMaterial({ color: 0x475569, transparent: true, opacity: 0.6 })
     );
     pollitoMesh.add(pollitoEdges);
     concreteGroup.add(pollitoMesh);
 
-    // 2. Muro izquierdo maestro / mocheta de la estufa (144 cm de fondo x 221.5 cm de alto desde piso real a drywall, Y: 0..2215mm)
+    // C. Muro izquierdo maestro / mocheta de la estufa (144 cm de fondo x 221.5 cm de alto, Y: 0..2215mm)
     const murIzqGeo = new THREE.BoxGeometry(100, 2215, 1440);
     const murIzq = new THREE.Mesh(murIzqGeo, murTransMat);
     murIzq.position.set(-50, 1107.5, 720);
@@ -373,20 +589,26 @@ export default function CocinaApp() {
     murIzq.add(murIzqEdges);
     concreteGroup.add(murIzq);
 
-    // Muro derecho de apoyo bajo la losa (arranca en piso real Y: 0 y sube a cara inferior losa Y: 800mm, X: 2100..2240)
+    // D. Muro derecho de apoyo bajo la losa en Blanco Marmolizado (Y: 0..800mm, X: 2100..2240mm)
     const murDerGeo = new THREE.BoxGeometry(140, 800, 600);
-    const murDer = new THREE.Mesh(murDerGeo, murTransMat);
+    const murDer = new THREE.Mesh(murDerGeo, whiteMarbleMat);
     murDer.position.set(2170, 400, 300);
     const murDerEdges = new THREE.LineSegments(
       new THREE.EdgesGeometry(murDerGeo),
-      new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.6 })
+      new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.5 })
     );
     murDer.add(murDerEdges);
     concreteGroup.add(murDer);
 
-    // 3. Mesón / Losa de Concreto (10cm espesor, Y: 800..900mm, X: 0..2240mm): arranca en pared izq (X=0) y corona sobre muro der hasta 2.24m
-    const mesonLosa = new THREE.Mesh(new THREE.BoxGeometry(2240, 100, 600), concreteMat);
+    // E. Mesón / Losa de Concreto en Blanco Marmolizado (10cm espesor, Y: 800..900mm, X: 0..2240mm)
+    const mesonGeo = new THREE.BoxGeometry(2240, 100, 600);
+    const mesonLosa = new THREE.Mesh(mesonGeo, whiteMarbleMat);
     mesonLosa.position.set(1120, 850, 300);
+    const mesonEdges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(mesonGeo),
+      new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.4 })
+    );
+    mesonLosa.add(mesonEdges);
     concreteGroup.add(mesonLosa);
 
     // Cajeado ranura Gola L en losa (X: 0..2100 en vano de puertas, Y: 800..830mm)
@@ -397,7 +619,7 @@ export default function CocinaApp() {
     golaCutLosa.position.set(1050, 815, 542.5);
     concreteGroup.add(golaCutLosa);
 
-    // 4. Muro Trasero Real (2.44 m de ancho x 2.215 m de alto desde piso real hasta drywall, X: 0..2440, Y: 0..2215mm)
+    // F. Muro Trasero Real (2.44 m de ancho x 2.215 m de alto, Y: 0..2215mm)
     const murTrasGeo = new THREE.BoxGeometry(2440, 2215, 20);
     const murTras = new THREE.Mesh(murTrasGeo, murTrasMat);
     murTras.position.set(1220, 1107.5, -10);
@@ -408,7 +630,7 @@ export default function CocinaApp() {
     murTras.add(murTrasEdges);
     concreteGroup.add(murTras);
 
-    // Cielo Raso de Drywall (Referencia física a Y: 2215mm desde piso real)
+    // G. Cielo Raso de Drywall (Referencia física a Y: 2215mm desde piso real)
     const ceilingGeo = new THREE.BoxGeometry(2640, 15, 750);
     const drywallCeiling = new THREE.Mesh(ceilingGeo, murTransMat);
     drywallCeiling.position.set(1200, 2222.5, 300);
@@ -419,67 +641,61 @@ export default function CocinaApp() {
     drywallCeiling.add(ceilingEdges);
     concreteGroup.add(drywallCeiling);
 
-    // 5. Estufa a gas empotrada (600 x 510 mm, sobre mesón a Y: 900..910mm, centrada en X: 120..720 a 12cm del muro)
+    // H. Estufa a gas empotrada (600 x 510 mm, sobre mesón a Y: 900..910mm)
     const estufaMesh = new THREE.Mesh(new THREE.BoxGeometry(600, 10, 510), estufaMat);
     estufaMesh.position.set(420, 905, 300);
     concreteGroup.add(estufaMesh);
 
-    // 6. Campana extractora slim de 60cm en nicho superior (elevada a Y: 1570..1710mm, 67cm sobre quemadores)
+    // I. Campana extractora slim de 60cm en nicho superior (Y: 1570..1710mm, 67cm sobre quemadores)
     const campanaMesh = new THREE.Mesh(new THREE.BoxGeometry(595, 140, 300), campanaMat);
     campanaMesh.position.set(420, 1640, 160);
     concreteGroup.add(campanaMesh);
 
-    // 7. Salpicadero de baldosas de 60cm de alto (Y: 900..1500mm, desde superficie mesón a base mueble superior)
-    const salpicaderoMat = new THREE.MeshStandardMaterial({
-      color: 0xf1f5f9,
-      roughness: 0.25,
-      metalness: 0.05,
-      transparent: true,
-      opacity: 0.95
-    });
-    // Salpicadero en muro trasero (X: 0..2240)
+    // J. Salpicadero de baldosas de 60cm en Mármol Gris Claro con Líneas Blancas (Y: 900..1500mm)
     const salpicaderoTras = new THREE.Mesh(new THREE.BoxGeometry(2240, 600, 6), salpicaderoMat);
     salpicaderoTras.position.set(1120, 1200, 3);
     const salpEdges = new THREE.LineSegments(
       new THREE.EdgesGeometry(new THREE.BoxGeometry(2240, 600, 6)),
-      new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.4 })
+      new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.35 })
     );
     salpicaderoTras.add(salpEdges);
     concreteGroup.add(salpicaderoTras);
 
-    // Salpicadero en mocheta lateral izquierda (Z: 0..600)
+    // Salpicadero en mocheta lateral izquierda (Z: 0..600mm)
     const salpicaderoLat = new THREE.Mesh(new THREE.BoxGeometry(6, 600, 600), salpicaderoMat);
     salpicaderoLat.position.set(3, 1200, 300);
     const salpLatEdges = new THREE.LineSegments(
       new THREE.EdgesGeometry(new THREE.BoxGeometry(6, 600, 600)),
-      new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.4 })
+      new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.35 })
     );
     salpicaderoLat.add(salpLatEdges);
     concreteGroup.add(salpicaderoLat);
 
-    // 8. Poceta / Lavaplatos en acero inoxidable (X: 1500..2040, centrada en vano de poceta)
-    const inoxMat = new THREE.MeshStandardMaterial({
-      color: 0xe2e8f0,
-      roughness: 0.18,
-      metalness: 0.92,
-      transparent: true,
-      opacity: 0.95
-    });
-    // Reborde superior poceta (apoya sobre mesón a Y: 900mm)
+    // K. Poceta / Lavaplatos en Acero Inoxidable Plateado Brillante (X: 1500..2040mm)
+    // Reborde superior poceta (apoya sobre mesón marmolizado a Y: 900mm)
     const pocetaRim = new THREE.Mesh(new THREE.BoxGeometry(540, 6, 440), inoxMat);
     pocetaRim.position.set(1770, 903, 300);
     concreteGroup.add(pocetaRim);
 
-    // Pozo profundo empotrado (cuelga dentro del mesón Y: 760..900mm)
-    const pocetaPozo = new THREE.Mesh(new THREE.BoxGeometry(470, 140, 370), new THREE.MeshStandardMaterial({
-      color: 0x64748b,
-      roughness: 0.3,
-      metalness: 0.85
-    }));
+    // Pozo profundo empotrado en Acero Inoxidable Plateado (cuelga dentro del mesón Y: 760..900mm)
+    const pocetaPozo = new THREE.Mesh(new THREE.BoxGeometry(470, 140, 370), inoxMat);
     pocetaPozo.position.set(1770, 830, 300);
+    const pozoEdges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(470, 140, 370)),
+      new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.4 })
+    );
+    pocetaPozo.add(pozoEdges);
     concreteGroup.add(pocetaPozo);
 
-    // Grifo monomando cromado
+    // Desagüe y canastilla en acero inox / cromo
+    const desagueMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(28, 28, 2, 24),
+      new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.2, metalness: 0.92 })
+    );
+    desagueMesh.position.set(1770, 761, 300);
+    concreteGroup.add(desagueMesh);
+
+    // Grifo monomando cromado/inox
     const grifoBase = new THREE.Mesh(new THREE.CylinderGeometry(15, 18, 40, 16), inoxMat);
     grifoBase.position.set(1770, 925, 120);
     concreteGroup.add(grifoBase);
@@ -488,7 +704,16 @@ export default function CocinaApp() {
     grifoSpout.position.set(1770, 980, 150);
     concreteGroup.add(grifoSpout);
 
-    concreteMaterialsRef.current = [concreteMat, floorTileMat, murTrasMat, murTransMat, estufaMat, campanaMat, salpicaderoMat, inoxMat];
+    concreteMaterialsRef.current = [
+      floorTileMat,
+      murTrasMat,
+      murTransMat,
+      estufaMat,
+      campanaMat,
+      whiteMarbleMat,
+      salpicaderoMat,
+      inoxMat
+    ];
 
     // Generar Mallas de Carpintería
     meshesRef.current = PARTS_DATA.map((part) => {
@@ -604,12 +829,14 @@ export default function CocinaApp() {
         if (expF > 0.02) {
           const fade = Math.max(0, 1 - expF * 3.5);
           concreteMaterialsRef.current.forEach((m) => {
-            m.opacity = fade * 0.85;
+            const baseOp = m.userData?.baseOpacity ?? 0.85;
+            m.opacity = fade * baseOp;
             m.visible = fade > 0.01;
           });
         } else {
           concreteMaterialsRef.current.forEach((m) => {
-            m.opacity = isConcreteShown ? 0.85 : 0;
+            const baseOp = m.userData?.baseOpacity ?? 0.85;
+            m.opacity = isConcreteShown ? baseOp : 0;
             m.visible = isConcreteShown;
           });
         }
