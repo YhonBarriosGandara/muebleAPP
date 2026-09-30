@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 // =========================================================================
 // BASE DE DATOS MAESTRA DE DESPIECE TÉCNICO (MILÍMETROS - MELAMINA 15 MM)
@@ -192,23 +193,23 @@ function createGreyMarbleTexture() {
   canvas.height = 1024;
   const ctx = canvas.getContext('2d');
 
-  // Base gris claro elegante
+  // Base gris oscuro grafito elegante (Pietra Grey)
   const grad = ctx.createLinearGradient(0, 0, 1024, 1024);
-  grad.addColorStop(0, '#94a3b8');
-  grad.addColorStop(0.4, '#a8b5c4');
-  grad.addColorStop(0.7, '#cbd5e1');
-  grad.addColorStop(1, '#8fa0b5');
+  grad.addColorStop(0, '#2b3543');
+  grad.addColorStop(0.35, '#3a4758');
+  grad.addColorStop(0.7, '#445163');
+  grad.addColorStop(1, '#242e3b');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 1024, 1024);
 
-  // Moteado y nubes minerales sutiles
-  for (let i = 0; i < 45; i++) {
+  // Moteado y nubes minerales sutiles en gris grafito
+  for (let i = 0; i < 50; i++) {
     const rx = (i * 157.3) % 1024;
     const ry = (i * 243.7) % 1024;
     const rrad = 40 + (i % 6) * 35;
     const radGrad = ctx.createRadialGradient(rx, ry, 5, rx, ry, rrad);
-    radGrad.addColorStop(0, 'rgba(241, 245, 249, 0.22)');
-    radGrad.addColorStop(1, 'rgba(100, 116, 139, 0)');
+    radGrad.addColorStop(0, 'rgba(255, 255, 255, 0.08)');
+    radGrad.addColorStop(1, 'rgba(15, 23, 42, 0)');
     ctx.fillStyle = radGrad;
     ctx.beginPath();
     ctx.arc(rx, ry, rrad, 0, Math.PI * 2);
@@ -231,7 +232,7 @@ function createGreyMarbleTexture() {
     ctx.stroke();
   }
 
-  // Líneas estilo mármol blancas fluidas
+  // Líneas estilo mármol blancas fluidas y luminosas de alto contraste
   const whiteVeins = [
     [[15, 60], [190, 220], [390, 260], [640, 450], [890, 530], [1020, 580]],
     [[100, 380], [290, 460], [510, 590], [770, 750], [970, 810]],
@@ -241,9 +242,9 @@ function createGreyMarbleTexture() {
   ];
 
   whiteVeins.forEach(v => {
-    drawWhiteVein(v, 16, 0.22); // Halo luminoso blanco
-    drawWhiteVein(v, 6, 0.55);  // Cuerpo de veta
-    drawWhiteVein(v, 2.2, 0.95);// Línea blanca nítida
+    drawWhiteVein(v, 16, 0.28); // Halo luminoso blanco
+    drawWhiteVein(v, 6, 0.65);  // Cuerpo de la veta blanca
+    drawWhiteVein(v, 2.2, 0.98);// Línea blanca nítida
   });
 
   const subWhiteVeins = [
@@ -254,14 +255,14 @@ function createGreyMarbleTexture() {
   ];
 
   subWhiteVeins.forEach(v => {
-    drawWhiteVein(v, 4, 0.4);
-    drawWhiteVein(v, 1.5, 0.85);
+    drawWhiteVein(v, 4.5, 0.45);
+    drawWhiteVein(v, 1.8, 0.9);
   });
 
   // Junta sutil entre baldosas de 30cm (a la mitad: Y=512)
-  ctx.globalAlpha = 0.3;
-  ctx.strokeStyle = '#334155';
-  ctx.lineWidth = 1.5;
+  ctx.globalAlpha = 0.4;
+  ctx.strokeStyle = '#1e293b';
+  ctx.lineWidth = 1.8;
   ctx.beginPath();
   ctx.moveTo(0, 512);
   ctx.lineTo(1024, 512);
@@ -445,6 +446,12 @@ export default function CocinaApp() {
     mountRef.current.innerHTML = '';
     mountRef.current.appendChild(renderer.domElement);
 
+    // Generador de Entorno de Estudio para Reflejos Reales en Acero Inoxidable
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    pmremGenerator.compileEquirectangularShader();
+    const roomEnv = new RoomEnvironment();
+    scene.environment = pmremGenerator.fromScene(roomEnv).texture;
+
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
@@ -507,15 +514,14 @@ export default function CocinaApp() {
     });
     salpicaderoMat.userData = { baseOpacity: 0.98 };
 
-    // 3. Acero Inoxidable Plateado Satinado/Brillante (Poceta y Grifo)
+    // 3. Acero Inoxidable Plateado Brillante de Alta Fidelidad (Poceta y Grifo)
     const inoxMat = new THREE.MeshStandardMaterial({
-      color: 0xf1f5f9,
-      roughness: 0.16,
-      metalness: 0.96,
-      transparent: true,
-      opacity: 0.98
+      color: 0xffffff,
+      roughness: 0.12,
+      metalness: 0.92,
+      transparent: false
     });
-    inoxMat.userData = { baseOpacity: 0.98 };
+    inoxMat.userData = { baseOpacity: 1.0 };
 
     // Materiales de entorno
     const floorTileMat = new THREE.MeshStandardMaterial({
@@ -672,37 +678,88 @@ export default function CocinaApp() {
     concreteGroup.add(salpicaderoLat);
 
     // K. Poceta / Lavaplatos en Acero Inoxidable Plateado Brillante (X: 1500..2040mm)
-    // Reborde superior poceta (apoya sobre mesón marmolizado a Y: 900mm)
-    const pocetaRim = new THREE.Mesh(new THREE.BoxGeometry(540, 6, 440), inoxMat);
-    pocetaRim.position.set(1770, 903, 300);
-    concreteGroup.add(pocetaRim);
+    // Cuenca hueca realista con paredes de acero, rebordes sobre mesón y grifería de diseño
+    const pocetaGroup = new THREE.Group();
+    pocetaGroup.position.set(1770, 0, 300);
 
-    // Pozo profundo empotrado en Acero Inoxidable Plateado (cuelga dentro del mesón Y: 760..900mm)
-    const pocetaPozo = new THREE.Mesh(new THREE.BoxGeometry(470, 140, 370), inoxMat);
-    pocetaPozo.position.set(1770, 830, 300);
-    const pozoEdges = new THREE.LineSegments(
-      new THREE.EdgesGeometry(new THREE.BoxGeometry(470, 140, 370)),
-      new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.4 })
+    // Fondo del pozo (chapa horizontal a Y: 761mm)
+    const pozoFondo = new THREE.Mesh(new THREE.BoxGeometry(470, 2, 370), inoxMat);
+    pozoFondo.position.set(0, 761, 0);
+    pocetaGroup.add(pozoFondo);
+
+    // Paredes interiores del pozo (h: 142mm, Y: 761..903mm)
+    const pozoParedIzq = new THREE.Mesh(new THREE.BoxGeometry(2, 142, 370), inoxMat);
+    pozoParedIzq.position.set(-234, 832, 0);
+    pocetaGroup.add(pozoParedIzq);
+
+    const pozoParedDer = new THREE.Mesh(new THREE.BoxGeometry(2, 142, 370), inoxMat);
+    pozoParedDer.position.set(234, 832, 0);
+    pocetaGroup.add(pozoParedDer);
+
+    const pozoParedTra = new THREE.Mesh(new THREE.BoxGeometry(470, 142, 2), inoxMat);
+    pozoParedTra.position.set(0, 832, -184);
+    pocetaGroup.add(pozoParedTra);
+
+    const pozoParedFro = new THREE.Mesh(new THREE.BoxGeometry(470, 142, 2), inoxMat);
+    pozoParedFro.position.set(0, 832, 184);
+    pocetaGroup.add(pozoParedFro);
+
+    // Reborde perimetral exterior que descansa sobre el mesón a Y: 900..903mm
+    const rimFrontal = new THREE.Mesh(new THREE.BoxGeometry(540, 3, 35), inoxMat);
+    rimFrontal.position.set(0, 901.5, 202.5);
+    pocetaGroup.add(rimFrontal);
+
+    const rimTrasero = new THREE.Mesh(new THREE.BoxGeometry(540, 3, 35), inoxMat);
+    rimTrasero.position.set(0, 901.5, -202.5);
+    pocetaGroup.add(rimTrasero);
+
+    const rimIzq = new THREE.Mesh(new THREE.BoxGeometry(35, 3, 370), inoxMat);
+    rimIzq.position.set(-252.5, 901.5, 0);
+    pocetaGroup.add(rimIzq);
+
+    const rimDer = new THREE.Mesh(new THREE.BoxGeometry(35, 3, 370), inoxMat);
+    rimDer.position.set(252.5, 901.5, 0);
+    pocetaGroup.add(rimDer);
+
+    // Desagüe y canastilla central cromada con orificio
+    const desagueAro = new THREE.Mesh(
+      new THREE.CylinderGeometry(35, 35, 3, 32),
+      inoxMat
     );
-    pocetaPozo.add(pozoEdges);
-    concreteGroup.add(pocetaPozo);
+    desagueAro.position.set(0, 762.5, 0);
+    pocetaGroup.add(desagueAro);
 
-    // Desagüe y canastilla en acero inox / cromo
-    const desagueMesh = new THREE.Mesh(
-      new THREE.CylinderGeometry(28, 28, 2, 24),
-      new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.2, metalness: 0.92 })
+    const desagueCentro = new THREE.Mesh(
+      new THREE.CylinderGeometry(18, 18, 4, 24),
+      new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.3, metalness: 0.9 })
     );
-    desagueMesh.position.set(1770, 761, 300);
-    concreteGroup.add(desagueMesh);
+    desagueCentro.position.set(0, 763, 0);
+    pocetaGroup.add(desagueCentro);
 
-    // Grifo monomando cromado/inox
-    const grifoBase = new THREE.Mesh(new THREE.CylinderGeometry(15, 18, 40, 16), inoxMat);
-    grifoBase.position.set(1770, 925, 120);
-    concreteGroup.add(grifoBase);
-    const grifoSpout = new THREE.Mesh(new THREE.CylinderGeometry(8, 8, 120, 16), inoxMat);
-    grifoSpout.rotation.x = Math.PI * 0.15;
-    grifoSpout.position.set(1770, 980, 150);
-    concreteGroup.add(grifoSpout);
+    // Grifo monomando en acero inox cromado alto
+    const grifoBase = new THREE.Mesh(new THREE.CylinderGeometry(18, 20, 45, 24), inoxMat);
+    grifoBase.position.set(0, 924, -200);
+    pocetaGroup.add(grifoBase);
+
+    // Caño curvo elegante tipo cuello de cisne
+    const spoutCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, 924, -200),
+      new THREE.Vector3(0, 1060, -200),
+      new THREE.Vector3(0, 1085, -160),
+      new THREE.Vector3(0, 1040, -110),
+      new THREE.Vector3(0, 1000, -110)
+    ]);
+    const spoutGeo = new THREE.TubeGeometry(spoutCurve, 32, 9, 16, false);
+    const grifoSpout = new THREE.Mesh(spoutGeo, inoxMat);
+    pocetaGroup.add(grifoSpout);
+
+    // Manija monomando lateral
+    const grifoManija = new THREE.Mesh(new THREE.CylinderGeometry(5, 5, 50, 16), inoxMat);
+    grifoManija.rotation.z = Math.PI * 0.35;
+    grifoManija.position.set(25, 940, -200);
+    pocetaGroup.add(grifoManija);
+
+    concreteGroup.add(pocetaGroup);
 
     concreteMaterialsRef.current = [
       floorTileMat,
