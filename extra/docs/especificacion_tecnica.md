@@ -25,9 +25,9 @@
 - **Distribución de módulos:**
   1. *Zona Estufa (700 mm):* 2 puertas batientes de $657 \times 340\text{ mm}$ ($Y \in [8, 665]$), dejando 8 mm de luz sanitaria al piso cerámico. Repisa interior encajonada de $680 \times 460\text{ mm}$ adosada a pared tras el marco `I15` ($Z \in [20, 480]$). Fondo diáfano sobre muro embaldosado existente (sin listones posteriores).
   2. *Torre Cajonera Central (700 mm):* Costados autoportantes de $700 \times 500\text{ mm}$ con cajeado Gola L y C.
-     - Gaveta superior: frente visto $694 \times 290\text{ mm}$ ($Y \in [375, 665]$), solapa 20 mm en Gola L y cubre labio superior de Gola C.
-     - Gaveta inferior: frente visto $694 \times 332\text{ mm}$ ($Y \in [8, 340]$), enrasada a 8 mm del piso cerámico, solapa 15 mm sobre el piso de Gola C creando la pestaña de agarre.
-     - Base de cajonera reforzada con amarre acostado frontal `I03A1` ($670 \times 90 \times 15\text{ mm}$) como tope físico y sello anti-plagas.
+     - Gaveta superior (`I04`): frente visto $694 \times 311\text{ mm}$ ($Y \in [354, 665]$), enrasa a $Y = 665\text{ mm}$ con las puertas, solapa 20 mm en Gola L y cubre labio superior de Gola C.
+     - Gaveta inferior (`I06`): frente visto $694 \times 311\text{ mm}$ ($Y \in [8, 319]$), enrasada a 8 mm del piso cerámico, solapa 15 mm sobre el piso de Gola C creando pestaña de agarre y 7 mm sobre base.
+     - Amarres horizontales de cajonera: 3 tiras acostadas de $670 \times 90 \times 15\text{ mm}$ (`I03A1` frontal base como tope físico y sello anti-plagas, `I03A2` trasera base, `I03B1` frontal superior bajo Gola L).
      - Amarre superior trasero `I14C` ($670 \times 100 \times 15\text{ mm}$) anclado con chazos a pared de concreto.
      - Cajones interiores (4 laterales de $450 \times 180\text{ mm}$ + 4 testeros de $612 \times 180\text{ mm}$ + 2 fondos reforzados de $642 \times 450\text{ mm}$).
   3. *Zona Poceta / Lavaplatos (700 mm):* 2 puertas batientes de $657 \times 340\text{ mm}$ ($Y \in [8, 665]$), interior 100% diáfano para tuberías y aseo directo sobre la baldosa. Sin listones posteriores.

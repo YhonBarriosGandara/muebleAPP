@@ -45,7 +45,7 @@
 ### D. Conciliación Milimétrica de Vanos:
 - **Eje X:** Marco izq ($15$) + Vano Estufa ($685$) + Costado ($15$) + Vano Cajonera ($670$) + Costado ($15$) + Vano Poceta ($685$) + Marco der ($15$) = **$2100\text{ mm}$**.
 - **Eje Y (Puertas):** Luz sanitaria base ($8\text{ mm}$) + Puertas batientes ($657\text{ mm}$) + Luz canal Gola L ($35\text{ mm}$) = **$700\text{ mm}$**.
-- **Eje Y (Cajonera):** Luz sanitaria base ($8\text{ mm}$) + Gaveta Inf ($332\text{ mm}$) + Luz canal Gola C ($35\text{ mm}$) + Gaveta Sup ($290\text{ mm}$) + Luz canal Gola L ($35\text{ mm}$) = **$700\text{ mm}$**.
+- **Eje Y (Cajonera):** Luz sanitaria base ($8\text{ mm}$) + Gaveta Inf ($311\text{ mm}$) + Luz canal Gola C ($35\text{ mm}$) + Gaveta Sup ($311\text{ mm}$) + Luz canal Gola L ($35\text{ mm}$) = **$700\text{ mm}$** ($8 + 311 + 35 + 311 + 35 = 700\text{ mm}$).
 - **Eje Z:** Mesón losa ($600\text{ mm}$) - Retranqueo gotero ($25\text{ mm}$) = Frente enrasa en $575\text{ mm}$ (Frentes y puertas en $Z \in [560, 575\text{ mm}]$).
 
 ---
@@ -54,8 +54,9 @@
 
 ### A. Estructura Real de Gaveta Cacerolera (6 Piezas por Cajón):
 1. **Frentes Exteriores Vistos:**
-   - **I04 (Gaveta Sup.):** $694 \times 290 \times 15\text{ mm}$ ($Y \in [375, 665]$). Solapa 20 mm sobre el piso de Gola L (`I08B`) y cubre 100% el labio superior de Gola C (`I09A`). Deja 35 mm de canal superior bajo la losa.
-   - **I06 (Gaveta Inf.):** $694 \times 332 \times 15\text{ mm}$ ($Y \in [8, 340]$). Sube 15 mm por encima del piso de Gola C (`I09C`, $Y \in [310, 325]$), ocultándolo 100% de la vista frontal y creando la pestaña/jalador ergonómico de 15 mm dentro del canal de 35 mm ($Y \in [340, 375]$). En la base enrasa a 8 mm del piso cerámico como las puertas y solapa 7 mm sobre `I03A1`.
+   - **I04 e I06 (Gavetas Simétricas - REF-I09):** $694 \times 311 \times 15\text{ mm}$ (2 unidades idénticas con tapacanto en 4 lados).
+     - **I04 (Gaveta Sup., $Y \in [354, 665]$):** Enrasa arriba a $Y = 665\text{ mm}$ alineada con las 4 puertas batientes, solapa 20 mm sobre el piso de Gola L (`I08B`) y cubre 100% el labio superior de Gola C (`I09A`). Deja 35 mm de canal superior bajo la losa.
+     - **I06 (Gaveta Inf., $Y \in [8, 319]$):** Enrasa abajo a $8\text{ mm}$ del piso cerámico alineada con las puertas batientes, solapa 7 mm sobre el amarre frontal de base `I03A1` (sello antipolvo/antiplagas y tope de cierre). Sube 15 mm por encima del labio inferior de Gola C (`I09C`, $Y \in [289, 304]$), ocultándolo de la vista frontal y creando la pestaña/jalador ergonómico de 15 mm dentro del canal central de 35 mm ($Y \in [319, 354]$).
 2. **Laterales de Cajón (I05L1, I05L2, I07L1, I07L2):** $450 \times 180 \times 15\text{ mm}$ (4 unidades idénticas). Diseñados para correderas telescópicas pesadas de 450 mm. Canto superior.
 3. **Testeros (Contrafrente y Trasera) (I05T1, I05T2, I07T1, I07T2):** $612 \times 180 \times 15\text{ mm}$ (4 unidades idénticas). Montados entre laterales dejando ancho exterior de cajón de $642\text{ mm}$ ($14\text{ mm}$ de holgura por riel en luz de $670\text{ mm}$).
 4. **Fondo de Melamina Reforzado (I05F, I07F):** $642 \times 450 \times 15\text{ mm}$ (2 unidades). Espesor de 15 mm para soportar vajilla y ollas pesadas sin flejar.
@@ -63,8 +64,9 @@
    - Se eliminó el zocalito vertical `I18` por ser redundante.
    - El amarre estructural acostado `I03A1` ($670 \times 90 \times 15\text{ mm}$, $Y \in [0, 15]$) se colocó enrasado al frente ($Z \in [470, 560]$).
    - Su canto frontal de 15 mm de altura sirve directamente de **TOPE FÍSICO** para la cara trasera del frente `I06`, y el solape de 7 mm ($Y \in [8, 15]$) bloquea 100% el ingreso de roedores y suciedad.
+   - La cajonera cuenta exactamente con 3 amarres horizontales de $670 \times 90\text{ mm}$ (`I03A1` base frontal, `I03A2` base trasera, `I03B1` superior frontal bajo Gola L) más el amarre vertical a muro `I14C` ($670 \times 100\text{ mm}$). Se eliminó la tira superior trasera plana `I03B2` por innecesaria.
 
 ### B. Consolidación de Taller vs. Instancias 3D:
-- **Instancias 3D (33 piezas físicas):** Cada placa se posiciona y anima individualmente en el espacio para inspección técnica, apertura independiente y explosión CAD.
-- **Lista de Corte Taller (16 referencias agrupadas):** Agrupa automáticamente piezas con dimensiones, espesor y cantos idénticos sumando la columna `Cantidad` (ej. 4 Puertas Inferiores $657 \times 340$, 4 Laterales Cajón $450 \times 180$, 4 Testeros $612 \times 180$, 4 Amarres Cajonero $670 \times 90$, 1 Amarre Trasero Cajonera $670 \times 100$). Las zonas de estufa y poceta quedan sin listones posteriores para apoyar directo en el fondo embaldosado existente.
+- **Instancias 3D (32 piezas físicas):** Cada placa se posiciona y anima individualmente en el espacio para inspección técnica, apertura independiente y explosión CAD.
+- **Lista de Corte Taller (16 referencias agrupadas):** Agrupa automáticamente piezas con dimensiones, espesor y cantos idénticos sumando la columna `Cantidad` (ej. 4 Puertas Inferiores $657 \times 340$, 2 Frentes Gaveta Gola $694 \times 311$, 4 Laterales Cajón $450 \times 180$, 4 Testeros $612 \times 180$, 3 Amarres Cajonero $670 \times 90$, 1 Amarre Trasero Cajonera $670 \times 100$). Las zonas de estufa y poceta quedan sin listones posteriores para apoyar directo en el fondo embaldosado existente.
 
