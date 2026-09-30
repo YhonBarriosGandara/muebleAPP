@@ -35,8 +35,8 @@
    - El conjunto C forma una viga monolítica rígida de $80\text{ mm}$ de alto $\times 45\text{ mm}$ de fondo que se calza en el cajeado de los costados.
 
 ### C. Marcos de Muro y Costados Cajeados:
-- **I15 e I16 (Marcos laterales contra concreto):** $700 \times 80 \times 15\text{ mm}$ con cajeado superior de $70 \times 45\text{ mm}$ para recibir el extremo del Gola L corrido. Anclados con chazos al concreto (Y: 0..700 mm).
-- **I01 e I02 (Costados cajonera):** $700 \times 500 \times 15\text{ mm}$ (altura unificada de 700 mm sobre el poyo). Cajeado en L superior ($70 \times 45\text{ mm}$) y cajeado intermedio en C ($80 \times 45\text{ mm}$).
+- **I15 e I16 (Marcos laterales contra concreto - REF-I01):** $700 \times 80 \times 15\text{ mm}$ con cajeado superior de $70 \times 45\text{ mm}$ para recibir el extremo del Gola L corrido. Cantos: **2 Largos** (frontal visto y trasero interior de $700\text{ mm}$ canteados; los dos anchos de $80\text{ mm}$ van sin canto apoyando contra losa y poyo). Anclados con chazos al concreto ($Y \in [0, 700\text{ mm}]$).
+- **I01 e I02 (Costados cajonera):** $700 \times 500 \times 15\text{ mm}$ (altura unificada de 700 mm sobre el poyo). Cajeado en L superior ($70 \times 45\text{ mm}$) y cajeado intermedio en C ($80 \times 45\text{ mm}$). Canto frontal visto canteado.
 - **Tiras de Soporte y Repisa Bajo Estufa (I11, I12A, I12B):**
   - Tira izq. `I12A` ($460 \times 45 \times 15\text{ mm}$): fijada directamente a la pared de concreto ($X \in [0, 15]$) por detrás del marco frontal `I15` ($Z \in [20, 480]$).
   - Tira der. `I12B` ($460 \times 45 \times 15\text{ mm}$): atornillada al costado exterior `I01` ($X \in [685, 700]$, $Z \in [20, 480]$).

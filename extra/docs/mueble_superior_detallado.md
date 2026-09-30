@@ -60,14 +60,14 @@
 
 | Ref. | Nombre / Agrupación | Cant. | Largo (mm) | Ancho (mm) | Esp. (mm) | Tapacanto | Función Técnica |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **REF-S01** | Techo Corrido Superior | 1 | 2240 | 320 | 15 | Frontal | Cubierta continua monolítica |
+| **REF-S01** | Techo Corrido Superior | 1 | 2240 | 320 | 15 | 1L + 1A | Cubierta continua; cantos frontal y lateral izq. visto |
 | **REF-S02** | Costado Exterior Superior | 2 | 620 | 320 | 15 | 4 lados | Costados vistos izquierdo (`S02`) y derecho (`S17`) |
 | **REF-S03** | Tabique Divisor Especiero | 1 | 320 | 205 | 15 | Frontal | Aísla nicho condimentero de campana |
 | **REF-S04** | Base Fija Nicho Condimentero | 1 | 320 | 90 | 15 | Frontal | Piso fijo para anclaje corredera de piso |
 | **REF-S11** | Frente Exterior Solapado | 1 | 230 | 116 | 15 | 4 lados | Tapa cantos de `S02`/`S03` y vuela 25mm Gola |
 | **REF-S05** | Testeros Carrito Condimentero | 2 | 80 | 56 | 15 | Superior | Contrafrente interior (`S05T1`) y trasera (`S05T2`) |
 | **REF-S09** | Piso Carrito Condimentero | 1 | 270 | 56 | 15 | Sin canto | Base interna elevada $20\text{ mm}$ para cámara de corredera |
-| **REF-S10** | Costados Carrito Condimentero | 2 | 300 | 80 | 15 | Superior | Costados gemelos con faldón ocultador de riel |
+| **REF-S10** | Costados Carrito Condimentero | 2 | 300 | 80 | 15 | 2 Largos | Costados gemelos; cantos superior e inferior canteados |
 | **REF-S06** | Piso Gabinete Sobre Campana | 1 | 705 | 320 | 15 | Frontal | Estante unificado techo campana/especiero |
 | **REF-S07** | Puertas Gabinete Campana | 2 | 420 | 355 | 15 | 4 lados | Batientes campana enrasadas a $Y=1705$ con Push |
 | **REF-S08** | Divisor Campana / Alacena | 1 | 620 | 320 | 15 | Frontal | Costado divisorio `S12` con bocao $100 \times 15\text{ mm}$ |

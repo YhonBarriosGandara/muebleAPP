@@ -11,7 +11,7 @@ const PARTS_DATA = [
   // ==========================================
   // MUEBLE SUPERIOR MONOLÍTICO (2240 x 650 x 320 mm)
   // ==========================================
-  { id: 'S01', mod: 'Superior', refCode: 'REF-S01', groupName: 'Techo Corrido Superior', name: 'Cubierta / Techo Corrido', w: 2240, h: 15, d: 320, x: 1120, y: 2127.5, z: 160, exp: [0, 240, 0], col: 0x94a3b8, canto: 'Frontal', nota: 'Tapa continua superior enteriza (2240mm)' },
+  { id: 'S01', mod: 'Superior', refCode: 'REF-S01', groupName: 'Techo Corrido Superior', name: 'Cubierta / Techo Corrido', w: 2240, h: 15, d: 320, x: 1120, y: 2127.5, z: 160, exp: [0, 240, 0], col: 0x94a3b8, canto: '1L + 1A', nota: 'Tapa continua superior enteriza (2240mm); cantos frontal y lateral izq. visto' },
   { id: 'S02', mod: 'Superior', refCode: 'REF-S02', groupName: 'Costado Exterior Superior', name: 'Lateral Ext. Izquierdo Visto', w: 15, h: 620, d: 320, x: 7.5, y: 1810, z: 160, exp: [-260, 0, 0], col: 0x64748b, canto: '4 lados', nota: 'Costado exterior visto (Minifix)' },
   // --- MÓDULO CONDIMENTERO EXTRAÍBLE OCULTO (120 MM, X: 0..120) ---
   { id: 'S03', mod: 'Superior', refCode: 'REF-S03', groupName: 'Tabique Divisor Especiero', name: 'Tabique Divisor Condimentero / Campana', w: 15, h: 205, d: 320, x: 112.5, y: 1602.5, z: 160, exp: [-90, 0, 0], col: 0x64748b, canto: 'Frontal', nota: 'Tabique vertical 205mm que aísla el condimentero del nicho de campana' },
@@ -27,8 +27,8 @@ const PARTS_DATA = [
   // Piso elevado para cámara oculta de corredera (longitud 270mm entre testeros)
   { id: 'S05B', mod: 'Superior', refCode: 'REF-S09', groupName: 'Piso Carrito Condimentero (270x56)', name: 'Piso Carrito Condimentero', w: 56, h: 15, d: 270, x: 60, y: 1542.5, z: 160, exp: [0, -35, 420], col: 0xcfd8dc, canto: 'Sin canto', nota: 'Base interna 270x56mm elevada 20mm; aloja la corredera oculta en el fondo', type: 'drawer', drawerGroupId: 'condimentero-sup', slideZ: 260 },
   // Laterales gemelos de 300mm que ocultan la corredera y hacen de barandilla
-  { id: 'S05L1', mod: 'Superior', refCode: 'REF-S10', groupName: 'Costado/Faldón Carrito (300x80)', name: 'Costado Izq. Carrito (300x80)', w: 15, h: 80, d: 300, x: 24.5, y: 1558, z: 160, exp: [-40, 0, 420], col: 0xe2e8f0, canto: 'Superior', nota: 'Costado lateral izq. 300x80mm; oculta la corredera inferior y hace de barandilla', type: 'drawer', drawerGroupId: 'condimentero-sup', slideZ: 260 },
-  { id: 'S05L2', mod: 'Superior', refCode: 'REF-S10', groupName: 'Costado/Faldón Carrito (300x80)', name: 'Costado Der. Carrito (300x80)', w: 15, h: 80, d: 300, x: 95.5, y: 1558, z: 160, exp: [40, 0, 420], col: 0xe2e8f0, canto: 'Superior', nota: 'Costado lateral der. 300x80mm; oculta la corredera inferior y hace de barandilla', type: 'drawer', drawerGroupId: 'condimentero-sup', slideZ: 260 },
+  { id: 'S05L1', mod: 'Superior', refCode: 'REF-S10', groupName: 'Costado/Faldón Carrito (300x80)', name: 'Costado Izq. Carrito (300x80)', w: 15, h: 80, d: 300, x: 24.5, y: 1558, z: 160, exp: [-40, 0, 420], col: 0xe2e8f0, canto: '2 Largos', nota: 'Costado lateral izq. 300x80mm; cantos superior e inferior canteados', type: 'drawer', drawerGroupId: 'condimentero-sup', slideZ: 260 },
+  { id: 'S05L2', mod: 'Superior', refCode: 'REF-S10', groupName: 'Costado/Faldón Carrito (300x80)', name: 'Costado Der. Carrito (300x80)', w: 15, h: 80, d: 300, x: 95.5, y: 1558, z: 160, exp: [40, 0, 420], col: 0xe2e8f0, canto: '2 Largos', nota: 'Costado lateral der. 300x80mm; cantos superior e inferior canteados', type: 'drawer', drawerGroupId: 'condimentero-sup', slideZ: 260 },
   { id: 'S09', mod: 'Superior', refCode: 'REF-S06', groupName: 'Piso Gabinete Sobre Campana', name: 'Piso Gabinete Unificado (Campana + Especiero)', w: 705, h: 15, d: 320, x: 367.5, y: 1712.5, z: 160, exp: [0, -110, 0], col: 0x64748b, canto: 'Frontal', nota: 'Estante horizontal corrido 705x320mm; techo de especiero y campana' },
   { id: 'S10A', mod: 'Superior', refCode: 'REF-S07', groupName: 'Puerta Superior Campana (355x420)', name: 'Puerta Sup. Campana Izquierda', w: 355, h: 420, d: 15, x: 180.5, y: 1915, z: 327.5, exp: [-60, 0, 320], col: 0x0ea5e9, canto: '4 lados', nota: 'Batiente izq. módulo superior campana (vuelo inferior 10mm)', type: 'door-left', pivotX: 17 },
   { id: 'S10B', mod: 'Superior', refCode: 'REF-S07', groupName: 'Puerta Superior Campana (355x420)', name: 'Puerta Sup. Campana Derecha', w: 355, h: 420, d: 15, x: 539.5, y: 1915, z: 327.5, exp: [60, 0, 320], col: 0x0ea5e9, canto: '4 lados', nota: 'Batiente der. módulo superior campana (vuelo inferior 10mm)', type: 'door-right', pivotX: 718 },
@@ -51,8 +51,8 @@ const PARTS_DATA = [
 
   // --- 1. BASTIDOR DE MURO Y REFUERZO DE PISO ---
   // Todos los verticales (I15, I16, I01, I02) comparten la misma altura exacta de 700 mm sobre el poyo
-  { id: 'I15', mod: 'Inferior', refCode: 'REF-I01', groupName: 'Marco Lateral Muro Concreto', name: 'Marco Lateral Izq. (Concreto)', w: 15, h: 700, d: 80, x: 7.5, y: 450, z: 520, exp: [-160, 0, 0], col: 0xf59e0b, canto: 'Frontal', nota: 'Fijado a muro izq. (X: 0..15, Y: 0..700); base bisagras estufa' },
-  { id: 'I16', mod: 'Inferior', refCode: 'REF-I01', groupName: 'Marco Lateral Muro Concreto', name: 'Marco Lateral Der. (Concreto)', w: 15, h: 700, d: 80, x: 2092.5, y: 450, z: 520, exp: [160, 0, 0], col: 0xf59e0b, canto: 'Frontal', nota: 'Fijado a muro der. (X: 2085..2100, Y: 0..700); base bisagras poceta' },
+  { id: 'I15', mod: 'Inferior', refCode: 'REF-I01', groupName: 'Marco Lateral Muro Concreto', name: 'Marco Lateral Izq. (Concreto)', w: 15, h: 700, d: 80, x: 7.5, y: 450, z: 520, exp: [-160, 0, 0], col: 0xf59e0b, canto: '2 Largos', nota: 'Fijado a muro izq. (X: 0..15); cantos frontal y trasero vistos (700mm); extremos tocan losa y poyo' },
+  { id: 'I16', mod: 'Inferior', refCode: 'REF-I01', groupName: 'Marco Lateral Muro Concreto', name: 'Marco Lateral Der. (Concreto)', w: 15, h: 700, d: 80, x: 2092.5, y: 450, z: 520, exp: [160, 0, 0], col: 0xf59e0b, canto: '2 Largos', nota: 'Fijado a muro der. (X: 2085..2100); cantos frontal y trasero vistos (700mm); extremos tocan losa y poyo' },
 
   // Zocalito frontal bajo de cajonera (30 mm de alto): tope de cierre y barrera higiénica contra plagas/polvo
 
@@ -303,6 +303,8 @@ export default function CocinaApp() {
     if (part.canto === '4 lados') return true;
     if (part.canto === 'Frontal') return idx === 0;
     if (part.canto === 'Superior') return idx === 0;
+    if (part.canto === '2 Largos') return idx === 0 || idx === 1;
+    if (part.canto === '1L + 1A') return idx === 0 || idx === 2;
     if (part.canto === 'Vistos') return idx === 0 || idx === 2;
     if (part.canto === 'Aluminio') return idx === 0;
     return false;
