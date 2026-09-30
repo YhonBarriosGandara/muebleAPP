@@ -53,8 +53,8 @@
 
 ### A. Estructura Real de Gaveta Cacerolera (6 Piezas por Cajón):
 1. **Frentes Exteriores Vistos:**
-   - **I04 (Gaveta Sup.):** $694 \times 280 \times 15\text{ mm}$ ($Y \in [385, 665]$).
-   - **I06 (Gaveta Inf.):** $694 \times 307 \times 15\text{ mm}$ ($Y \in [8, 315]$). Deja una luz sanitaria limpia de $8\text{ mm}$ al piso cerámico, enrasada con las puertas batientes.
+   - **I04 (Gaveta Sup.):** $694 \times 290 \times 15\text{ mm}$ ($Y \in [375, 665]$). Solapa 20 mm sobre el piso de Gola L (`I08B`) y cubre 100% el labio superior de Gola C (`I09A`). Deja 35 mm de canal superior bajo la losa.
+   - **I06 (Gaveta Inf.):** $694 \times 332 \times 15\text{ mm}$ ($Y \in [8, 340]$). Sube 15 mm por encima del piso de Gola C (`I09C`, $Y \in [310, 325]$), ocultándolo 100% de la vista frontal y creando la pestaña/jalador ergonómico de 15 mm dentro del canal de 35 mm ($Y \in [340, 375]$). En la base enrasa a 8 mm del piso cerámico como las puertas y solapa 7 mm sobre `I03A1`.
 2. **Laterales de Cajón (I05L1, I05L2, I07L1, I07L2):** $450 \times 180 \times 15\text{ mm}$ (4 unidades idénticas). Diseñados para correderas telescópicas pesadas de 450 mm. Canto superior.
 3. **Testeros (Contrafrente y Trasera) (I05T1, I05T2, I07T1, I07T2):** $612 \times 180 \times 15\text{ mm}$ (4 unidades idénticas). Montados entre laterales dejando ancho exterior de cajón de $642\text{ mm}$ ($14\text{ mm}$ de holgura por riel en luz de $670\text{ mm}$).
 4. **Fondo de Melamina Reforzado (I05F, I07F):** $642 \times 450 \times 15\text{ mm}$ (2 unidades). Espesor de 15 mm para soportar vajilla y ollas pesadas sin flejar.
