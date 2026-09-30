@@ -67,3 +67,23 @@
 - **Piezas 3D Físicas Modeladas:** 56 piezas (32 inferiores + 24 superiores).
 - **Referencias Consolidadas para Taller:** 33 referencias (15 inferiores + 18 superiores).
 - **Cero Colisiones:** Todas las holguras mecánicas (Gola, bisagras, correderas y pases de tuberías) verificadas al milímetro sin interferencias.
+
+---
+
+## 4. Certificación de Auditoría Técnica de Despiece
+- **Estado:** Auditado, verificado y aprobado para producción.
+- **Conciliación 3D vs. Taller:**
+  - Módulo Inferior: 32 piezas individuales = 32 piezas en 15 referencias consolidadas.
+    - 4 Puertas batientes unificadas (`REF-I13`, 657 × 340 mm, canteadas en sus 4 lados).
+    - 2 Frentes de gaveta cacerolera (`REF-I09`, 694 × 311 mm, canteadas en sus 4 lados).
+    - 2 Fondos de cajón reforzados en melamina maciza de 15 mm (`REF-I12`, 642 × 450 mm).
+  - Módulo Superior: 24 piezas individuales = 24 piezas en 18 referencias consolidadas.
+    - 2 Puertas campana (`REF-S07`, 420 × 355 mm, canteadas en sus 4 lados).
+    - 2 Puertas alacena (`REF-S15`, 665 × 351 mm, canteadas en sus 4 lados).
+    - 2 Puertas platero (`REF-S17`, 665 × 395 mm, canteadas en sus 4 lados).
+    - 1 Frente condimentero solapado (`REF-S11`, 230 × 116 mm, canteado en sus 4 lados).
+  - **Total Proyecto:** 56 piezas físicas exactas.
+- **Archivos de Producción Listos:**
+  - `extra/despiece_consolidado_taller.csv` (Plantilla de corte optimizada para taller).
+  - `extra/despiece_individual_3d.csv` (Registro pieza a pieza con ID 3D).
+  - Aplicación interactiva (`App.jsx`) con exportación directa en `.CSV` y visor de impresión/PDF oficial.
