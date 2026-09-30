@@ -43,9 +43,10 @@
   - Repisa interior `I11` ($680 \times 460 \times 15\text{ mm}$): encajonada en esa misma profundidad ($Z \in [20, 480]$), enrasando perfectamente contra el canto interior de `I15` sin invadir el plano de puertas.
 
 ### D. Conciliación Milimétrica de Vanos:
-- Eje X: Marco izq ($15$) + Estufa ($685$) + Costado ($15$) + Cajonera ($670$) + Costado ($15$) + Poceta ($685$) + Marco der ($15$) = **$2100\text{ mm}$**.
-- Eje Y: Luz sanitaria base ($15\text{ mm}$) + Puertas batientes ($650\text{ mm}$) + Luz Gola L ($35\text{ mm}$) = **$700\text{ mm}$**.
-- Eje Z: Mesón losa ($600$) - Retranqueo gotero ($25$) = Frente en $575\text{ mm}$.
+- **Eje X:** Marco izq ($15$) + Vano Estufa ($685$) + Costado ($15$) + Vano Cajonera ($670$) + Costado ($15$) + Vano Poceta ($685$) + Marco der ($15$) = **$2100\text{ mm}$**.
+- **Eje Y (Puertas):** Luz sanitaria base ($8\text{ mm}$) + Puertas batientes ($657\text{ mm}$) + Luz canal Gola L ($35\text{ mm}$) = **$700\text{ mm}$**.
+- **Eje Y (Cajonera):** Luz sanitaria base ($8\text{ mm}$) + Gaveta Inf ($332\text{ mm}$) + Luz canal Gola C ($35\text{ mm}$) + Gaveta Sup ($290\text{ mm}$) + Luz canal Gola L ($35\text{ mm}$) = **$700\text{ mm}$**.
+- **Eje Z:** Mesón losa ($600\text{ mm}$) - Retranqueo gotero ($25\text{ mm}$) = Frente enrasa en $575\text{ mm}$ (Frentes y puertas en $Z \in [560, 575\text{ mm}]$).
 
 ---
 

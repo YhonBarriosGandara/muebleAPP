@@ -123,6 +123,23 @@ export default function CocinaApp() {
     return false;
   };
 
+  const getPartPlateDimensions = (p) => {
+    if (!p) return { largo: 0, ancho: 0, espesor: 15 };
+    if (p.largo !== undefined && p.ancho !== undefined) {
+      return {
+        largo: p.largoCustom ?? p.largo,
+        ancho: p.anchoCustom ?? p.ancho,
+        espesor: p.espesorCustom ?? p.espesor ?? 15
+      };
+    }
+    const dims = [p.w || 0, p.h || 0, p.d || 0].sort((a, b) => b - a);
+    return {
+      largo: p.largoCustom ?? dims[0],
+      ancho: p.anchoCustom ?? dims[1],
+      espesor: p.espesorCustom ?? dims[2]
+    };
+  };
+
   const updatePartDimension = (idOrIds, field, value) => {
     const ids = Array.isArray(idOrIds) ? idOrIds : [idOrIds];
     setPartsList((prev) =>
@@ -567,9 +584,7 @@ export default function CocinaApp() {
   const consolidatedParts = useMemo(() => {
     const map = new Map();
     filteredParts.forEach((p) => {
-      const largo = p.largoCustom ?? (p.w >= p.h ? p.w : p.h);
-      const ancho = p.anchoCustom ?? (p.w >= p.h ? p.h : p.w);
-      const espesor = p.espesorCustom ?? 15;
+      const { largo, ancho, espesor } = getPartPlateDimensions(p);
       const refKey = p.refCode || `${p.groupName || p.name}_${largo}x${ancho}x${espesor}_${p.canto}`;
 
       if (!map.has(refKey)) {
@@ -650,9 +665,7 @@ export default function CocinaApp() {
     } else {
       const headers = 'ID,Ref,Modulo,Pieza,Cantidad,Largo_mm,Ancho_mm,Espesor_mm,Tapacanto,Nota\n';
       const rows = filteredParts.map((p) => {
-        const largo = p.largoCustom ?? (p.w >= p.h ? p.w : p.h);
-        const ancho = p.anchoCustom ?? (p.w >= p.h ? p.h : p.w);
-        const espesor = p.espesorCustom ?? 15;
+        const { largo, ancho, espesor } = getPartPlateDimensions(p);
         return `${p.id},${p.refCode || ''},"${p.mod}","${p.name}",1,${largo},${ancho},${espesor},"${p.canto}","${p.nota || ''}"`;
       }).join('\n');
 
@@ -1156,37 +1169,42 @@ export default function CocinaApp() {
               )}
 
               {/* Medidas de Corte y Espesor */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '6px', marginBottom: '10px' }}>
-                <div>
-                  <label style={{ fontSize: '0.64rem', color: '#94a3b8', display: 'block', marginBottom: '2px' }}>Largo (mm)</label>
-                  <input
-                    type="number"
-                    value={selectedPart.largoCustom ?? selectedPart.largo ?? Math.max(selectedPart.w, selectedPart.h)}
-                    onChange={(e) => updatePartDimension(selectedPart.ids || selectedPart.id, 'largo', parseInt(e.target.value) || 0)}
-                    style={{ width: '100%', padding: '4px 6px', background: '#0f172a', border: '1px solid #334155', color: '#f8fafc', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 'bold', boxSizing: 'border-box' }}
-                  />
-                </div>
-                <div>
-                  <label style={{ fontSize: '0.64rem', color: '#94a3b8', display: 'block', marginBottom: '2px' }}>Ancho (mm)</label>
-                  <input
-                    type="number"
-                    value={selectedPart.anchoCustom ?? selectedPart.ancho ?? Math.min(selectedPart.w, selectedPart.h)}
-                    onChange={(e) => updatePartDimension(selectedPart.ids || selectedPart.id, 'ancho', parseInt(e.target.value) || 0)}
-                    style={{ width: '100%', padding: '4px 6px', background: '#0f172a', border: '1px solid #334155', color: '#f8fafc', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 'bold', boxSizing: 'border-box' }}
-                  />
-                </div>
-                <div>
-                  <label style={{ fontSize: '0.64rem', color: '#94a3b8', display: 'block', marginBottom: '2px' }}>Espesor</label>
-                  <select
-                    value={selectedPart.espesorCustom ?? selectedPart.espesor ?? 15}
-                    onChange={(e) => updatePartDimension(selectedPart.ids || selectedPart.id, 'espesor', parseInt(e.target.value))}
-                    style={{ width: '100%', padding: '4px 6px', background: '#0f172a', border: '1px solid #334155', color: '#38bdf8', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 'bold', boxSizing: 'border-box' }}
-                  >
-                    <option value={15}>15 mm</option>
-                    <option value={18}>18 mm</option>
-                  </select>
-                </div>
-              </div>
+              {(() => {
+                const selDims = getPartPlateDimensions(selectedPart);
+                return (
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '6px', marginBottom: '10px' }}>
+                    <div>
+                      <label style={{ fontSize: '0.64rem', color: '#94a3b8', display: 'block', marginBottom: '2px' }}>Largo (mm)</label>
+                      <input
+                        type="number"
+                        value={selDims.largo}
+                        onChange={(e) => updatePartDimension(selectedPart.ids || selectedPart.id, 'largo', parseInt(e.target.value) || 0)}
+                        style={{ width: '100%', padding: '4px 6px', background: '#0f172a', border: '1px solid #334155', color: '#f8fafc', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 'bold', boxSizing: 'border-box' }}
+                      />
+                    </div>
+                    <div>
+                      <label style={{ fontSize: '0.64rem', color: '#94a3b8', display: 'block', marginBottom: '2px' }}>Ancho (mm)</label>
+                      <input
+                        type="number"
+                        value={selDims.ancho}
+                        onChange={(e) => updatePartDimension(selectedPart.ids || selectedPart.id, 'ancho', parseInt(e.target.value) || 0)}
+                        style={{ width: '100%', padding: '4px 6px', background: '#0f172a', border: '1px solid #334155', color: '#f8fafc', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 'bold', boxSizing: 'border-box' }}
+                      />
+                    </div>
+                    <div>
+                      <label style={{ fontSize: '0.64rem', color: '#94a3b8', display: 'block', marginBottom: '2px' }}>Espesor</label>
+                      <select
+                        value={selDims.espesor}
+                        onChange={(e) => updatePartDimension(selectedPart.ids || selectedPart.id, 'espesor', parseInt(e.target.value))}
+                        style={{ width: '100%', padding: '4px 6px', background: '#0f172a', border: '1px solid #334155', color: '#38bdf8', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 'bold', boxSizing: 'border-box' }}
+                      >
+                        <option value={15}>15 mm</option>
+                        <option value={18}>18 mm</option>
+                      </select>
+                    </div>
+                  </div>
+                );
+              })()}
 
               {/* Tapacantos en los 4 bordes */}
               <div style={{ marginBottom: '8px' }}>
@@ -1289,9 +1307,7 @@ export default function CocinaApp() {
               <tbody>
                 {filteredParts.map((p) => {
                   const isSelected = selectedPart?.id === p.id;
-                  const largo = p.largoCustom ?? (p.w >= p.h ? p.w : p.h);
-                  const ancho = p.anchoCustom ?? (p.w >= p.h ? p.h : p.w);
-                  const espesor = p.espesorCustom ?? 15;
+                  const { largo, ancho, espesor } = getPartPlateDimensions(p);
                   return (
                     <tr
                       key={p.id}

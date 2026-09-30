@@ -23,10 +23,11 @@
 - **Módulos de carpintería:** Fondo de 500 mm para dejar cámara técnica y retranqueo de 25 mm bajo gotero de losa.
 - **Verticales estructurales unificados (700 mm de alto):** Marcos de concreto (`I15`, `I16`) y costados de cajonera (`I01`, `I02`) miden exactamente $700\text{ mm}$ de alto, apoyando directo en el poyo embaldosado ($Y \in [0, 700]$).
 - **Distribución de módulos:**
-  1. *Zona Estufa (700 mm):* 2 puertas batientes de $650 \times 340\text{ mm}$ ($Y \in [15, 665]$), dejando 15 mm de luz sanitaria al piso cerámico. Repisa interior encajonada de $680 \times 460\text{ mm}$ adosada a pared tras el marco `I15` ($Z \in [20, 480]$).
+  1. *Zona Estufa (700 mm):* 2 puertas batientes de $657 \times 340\text{ mm}$ ($Y \in [8, 665]$), dejando 8 mm de luz sanitaria al piso cerámico. Repisa interior encajonada de $680 \times 460\text{ mm}$ adosada a pared tras el marco `I15` ($Z \in [20, 480]$). Fondo diáfano sobre muro embaldosado existente (sin listones posteriores).
   2. *Torre Cajonera Central (700 mm):* Costados autoportantes de $700 \times 500\text{ mm}$ con cajeado Gola L y C.
-     - Gaveta superior (frente visto $694 \times 280\text{ mm}$, $Y \in [385, 665]$).
-     - Gaveta inferior (frente visto $694 \times 307\text{ mm}$, $Y \in [8, 315]$, enrasada a 8 mm del piso cerámico como las puertas).
-     - Base de cajonera reforzada con amarre acostado frontal `I03A1` ($670 \times 90 \times 15\text{ mm}$) que sirve directamente de tope físico de cierre y barrera anti-plagas (se elimina la pieza vertical `I18` por redundancia).
-     - Cajones interiores (2 laterales de $450 \times 180\text{ mm}$ + 2 testeros de $612 \times 180\text{ mm}$ + fondo reforzado 15 mm de $642 \times 450\text{ mm}$).
-  3. *Zona Poceta / Lavaplatos (700 mm):* 2 puertas batientes de $650 \times 340\text{ mm}$ ($Y \in [15, 665]$), interior 100% diáfano para tuberías y aseo directo sobre la baldosa.
+     - Gaveta superior: frente visto $694 \times 290\text{ mm}$ ($Y \in [375, 665]$), solapa 20 mm en Gola L y cubre labio superior de Gola C.
+     - Gaveta inferior: frente visto $694 \times 332\text{ mm}$ ($Y \in [8, 340]$), enrasada a 8 mm del piso cerámico, solapa 15 mm sobre el piso de Gola C creando la pestaña de agarre.
+     - Base de cajonera reforzada con amarre acostado frontal `I03A1` ($670 \times 90 \times 15\text{ mm}$) como tope físico y sello anti-plagas.
+     - Amarre superior trasero `I14C` ($670 \times 100 \times 15\text{ mm}$) anclado con chazos a pared de concreto.
+     - Cajones interiores (4 laterales de $450 \times 180\text{ mm}$ + 4 testeros de $612 \times 180\text{ mm}$ + 2 fondos reforzados de $642 \times 450\text{ mm}$).
+  3. *Zona Poceta / Lavaplatos (700 mm):* 2 puertas batientes de $657 \times 340\text{ mm}$ ($Y \in [8, 665]$), interior 100% diáfano para tuberías y aseo directo sobre la baldosa. Sin listones posteriores.
