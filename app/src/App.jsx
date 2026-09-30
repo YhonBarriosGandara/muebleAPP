@@ -539,9 +539,9 @@ export default function CocinaApp() {
     estufaMat.userData = { baseOpacity: 0.95 };
 
     const campanaMat = new THREE.MeshStandardMaterial({
-      color: 0x94a3b8,
-      roughness: 0.25,
-      metalness: 0.88,
+      color: 0x0f172a,
+      roughness: 0.2,
+      metalness: 0.85,
       transparent: true,
       opacity: 0.95
     });
@@ -631,9 +631,15 @@ export default function CocinaApp() {
     estufaMesh.position.set(420, 905, 300);
     concreteGroup.add(estufaMesh);
 
-    // I. Campana extractora slim de 60cm en nicho superior (Y: 1570..1710mm, 67cm sobre quemadores)
-    const campanaMesh = new THREE.Mesh(new THREE.BoxGeometry(595, 140, 300), campanaMat);
+    // I. Campana extractora slim de 60cm en nicho superior (negra como la estufa, Y: 1570..1710mm)
+    const campanaGeo = new THREE.BoxGeometry(595, 140, 300);
+    const campanaMesh = new THREE.Mesh(campanaGeo, campanaMat);
     campanaMesh.position.set(420, 1640, 160);
+    const campanaEdges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(campanaGeo),
+      new THREE.LineBasicMaterial({ color: 0x334155, transparent: true, opacity: 0.8 })
+    );
+    campanaMesh.add(campanaEdges);
     concreteGroup.add(campanaMesh);
 
     // J. Salpicadero de baldosas de 60cm en Mármol Gris Claro con Líneas Blancas (Y: 900..1500mm)
