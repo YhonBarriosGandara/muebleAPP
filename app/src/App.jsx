@@ -11,28 +11,25 @@ const PARTS_DATA = [
   // ==========================================
   // MUEBLE SUPERIOR MONOLÍTICO (2240 x 650 x 320 mm)
   // ==========================================
-  { id: 'S01', mod: 'Superior', refCode: 'REF-S01', groupName: 'Techo Corrido Superior', name: 'Cubierta / Techo Corrido', w: 2240, h: 15, d: 320, x: 1120, y: 1642.5, z: 160, exp: [0, 240, 0], col: 0x94a3b8, canto: 'Frontal', nota: 'Tapa continua superior enteriza (2240mm)' },
-  { id: 'S02', mod: 'Superior', refCode: 'REF-S02', groupName: 'Costado Exterior Superior', name: 'Lateral Ext. Izquierdo Visto', w: 15, h: 620, d: 320, x: 7.5, y: 1325, z: 160, exp: [-260, 0, 0], col: 0x64748b, canto: '4 lados', nota: 'Costado exterior visto (Minifix)' },
-  { id: 'S03', mod: 'Superior', refCode: 'REF-S03', groupName: 'Divisor Túnel Condimentero', name: 'Divisor Túnel Condimentero', w: 15, h: 620, d: 320, x: 112.5, y: 1325, z: 160, exp: [-130, 0, 0], col: 0x64748b, canto: 'Frontal', nota: 'División vertical condimentero / campana' },
-  { id: 'S04', mod: 'Superior', refCode: 'REF-S04', groupName: 'Base Túnel Condimentero', name: 'Base Túnel Condimentero', w: 90, h: 15, d: 320, x: 60, y: 1022.5, z: 160, exp: [0, -160, 0], col: 0x475569, canto: 'Frontal', nota: 'Piso fijo del túnel (vano libre 90mm)' },
-  { id: 'S05', mod: 'Superior', refCode: 'REF-S05', groupName: 'Frente Carro Condimentero', name: 'Frente Carro Condimentero', w: 114, h: 665, d: 15, x: 60, y: 1322.5, z: 327.5, exp: [0, 0, 450], col: 0x0284c7, canto: '4 lados', nota: 'Puerta carro móvil con vuelo inferior de 15mm', type: 'drawer', slideZ: 280 },
-  { id: 'S06', mod: 'Superior', refCode: 'REF-S06', groupName: 'Bandejas Móviles Condimentero', name: 'Bandejas Móviles Condimentero', w: 88, h: 15, d: 300, x: 60, y: 1120, z: 160, exp: [0, 0, 380], col: 0x38bdf8, canto: 'Vistos', nota: '2 repisas con barandillas anticaída', type: 'drawer', slideZ: 280 },
-  { id: 'S07', mod: 'Superior', refCode: 'REF-S07', groupName: 'Columna Trasera Carro', name: 'Columna Trasera Carro', w: 88, h: 580, d: 15, x: 60, y: 1340, z: 17.5, exp: [0, 0, 320], col: 0x0369a1, canto: 'Vistos', nota: 'Columna posterior de la torre extraíble', type: 'drawer', slideZ: 280 },
-  { id: 'S08', mod: 'Superior', refCode: 'REF-S08', groupName: 'Techo Nicho Campana', name: 'Techo Nicho Campana', w: 600, h: 15, d: 320, x: 420, y: 1627.5, z: 160, exp: [0, 170, 0], col: 0x64748b, canto: 'Frontal', nota: 'Tapa superior caja de campana' },
-  { id: 'S09', mod: 'Superior', refCode: 'REF-S09', groupName: 'Piso Gabinete Campana', name: 'Piso Gabinete Campana (a 400mm)', w: 600, h: 15, d: 320, x: 420, y: 1227.5, z: 160, exp: [0, -110, 0], col: 0x64748b, canto: 'Frontal', nota: 'Espacio libre inferior de 250mm para campana' },
-  { id: 'S10', mod: 'Superior', refCode: 'REF-S10', groupName: 'Puerta Abatible Campana', name: 'Puerta Abatible Campana', w: 594, h: 415, d: 15, x: 420, y: 1432.5, z: 327.5, exp: [0, 110, 340], col: 0x0ea5e9, canto: '4 lados', nota: 'Puerta elevable para pistones a gas 80N', type: 'door-up', pivotY: 1640 },
-  { id: 'S11', mod: 'Superior', refCode: 'REF-S11', groupName: 'Listones Soporte Campana', name: 'Listones Soporte Campana (x2)', w: 20, h: 250, d: 15, x: 130, y: 1140, z: 160, exp: [-70, 0, 0], col: 0xf59e0b, canto: 'Frontal', nota: 'Pestañas laterales de apoyo para la campana' },
-  { id: 'S12', mod: 'Superior', refCode: 'REF-S12', groupName: 'Divisor Vertical Superior', name: 'Divisor Campana / Alacena', w: 15, h: 620, d: 320, x: 727.5, y: 1325, z: 160, exp: [-60, 0, 0], col: 0x64748b, canto: 'Frontal', nota: 'Costado divisorio vertical' },
-  { id: 'S13', mod: 'Superior', refCode: 'REF-S12', groupName: 'Divisor Vertical Superior', name: 'Divisor Alacena / Platero', w: 15, h: 620, d: 320, x: 1432.5, y: 1325, z: 160, exp: [60, 0, 0], col: 0x64748b, canto: 'Frontal', nota: 'Costado divisorio vertical compartido' },
-  { id: 'S14', mod: 'Superior', refCode: 'REF-S13', groupName: 'Base Inferior Alacena', name: 'Base Inferior Alacena', w: 690, h: 15, d: 320, x: 1080, y: 1022.5, z: 160, exp: [0, -160, 0], col: 0x475569, canto: 'Frontal', nota: 'Piso de la alacena central' },
-  { id: 'S15', mod: 'Superior', refCode: 'REF-S14', groupName: 'Repisa Intermedia Alacena', name: 'Repisa Intermedia Alacena', w: 688, h: 15, d: 300, x: 1080, y: 1325, z: 150, exp: [0, 0, 190], col: 0x94a3b8, canto: 'Frontal', nota: 'Entrepaño regulable con pitones' },
-  { id: 'S16A', mod: 'Superior', refCode: 'REF-S15', groupName: 'Puerta Alacena Superior', name: 'Puerta Alacena Izquierda', w: 357, h: 665, d: 15, x: 911.5, y: 1322.5, z: 327.5, exp: [-70, 0, 330], col: 0x38bdf8, canto: '4 lados', nota: 'Batiente izquierda (vuelo inferior 15mm)', type: 'door-left', pivotX: 733 },
-  { id: 'S16B', mod: 'Superior', refCode: 'REF-S15', groupName: 'Puerta Alacena Superior', name: 'Puerta Alacena Derecha', w: 357, h: 665, d: 15, x: 1248.5, y: 1322.5, z: 327.5, exp: [70, 0, 330], col: 0x38bdf8, canto: '4 lados', nota: 'Batiente derecha (vuelo inferior 15mm)', type: 'door-right', pivotX: 1427 },
-  { id: 'S17', mod: 'Superior', refCode: 'REF-S02', groupName: 'Costado Exterior Superior', name: 'Lateral Ext. Derecho Visto', w: 15, h: 620, d: 320, x: 2232.5, y: 1325, z: 160, exp: [260, 0, 0], col: 0x64748b, canto: '4 lados', nota: 'Costado final visto derecho' },
-  { id: 'S18', mod: 'Superior', refCode: 'REF-S16', groupName: 'Amarre Frontal Platero', name: 'Amarre Frontal Platero', w: 785, h: 70, d: 15, x: 1832.5, y: 1050, z: 312.5, exp: [0, -130, 130], col: 0x334155, canto: 'Frontal', nota: 'Amarre frontal; fondo abierto para escurridor (vano 785mm)' },
-  { id: 'S19A', mod: 'Superior', refCode: 'REF-S17', groupName: 'Puerta Platero Superior', name: 'Puerta Platero Izquierda', w: 395, h: 665, d: 15, x: 1637.5, y: 1322.5, z: 327.5, exp: [-60, 0, 330], col: 0x0ea5e9, canto: '4 lados', nota: 'Batiente izquierda (vuelo inferior 15mm)', type: 'door-left', pivotX: 1440 },
-  { id: 'S19B', mod: 'Superior', refCode: 'REF-S17', groupName: 'Puerta Platero Superior', name: 'Puerta Platero Derecha', w: 395, h: 665, d: 15, x: 2035, y: 1322.5, z: 327.5, exp: [60, 0, 330], col: 0x0ea5e9, canto: '4 lados', nota: 'Batiente derecha (vuelo inferior 15mm)', type: 'door-right', pivotX: 2232 },
-  { id: 'S20', mod: 'Superior', refCode: 'REF-S18', groupName: 'Tiras Amarre a Muro Superior', name: 'Tiras Amarre a Muro (x5)', w: 690, h: 100, d: 15, x: 1080, y: 1550, z: 7.5, exp: [0, 0, -220], col: 0xef4444, canto: 'Sin canto', nota: 'Listones para chazar rígidamente al muro' },
+  { id: 'S01', mod: 'Superior', refCode: 'REF-S01', groupName: 'Techo Corrido Superior', name: 'Cubierta / Techo Corrido', w: 2240, h: 15, d: 320, x: 1120, y: 2127.5, z: 160, exp: [0, 240, 0], col: 0x94a3b8, canto: 'Frontal', nota: 'Tapa continua superior enteriza (2240mm)' },
+  { id: 'S02', mod: 'Superior', refCode: 'REF-S02', groupName: 'Costado Exterior Superior', name: 'Lateral Ext. Izquierdo Visto', w: 15, h: 620, d: 320, x: 7.5, y: 1810, z: 160, exp: [-260, 0, 0], col: 0x64748b, canto: '4 lados', nota: 'Costado exterior visto (Minifix)' },
+  { id: 'S03', mod: 'Superior', refCode: 'REF-S03', groupName: 'Tabique Divisor Especiero', name: 'Tabique Divisor Especiero / Campana', w: 15, h: 205, d: 320, x: 112.5, y: 1602.5, z: 160, exp: [-90, 0, 0], col: 0x64748b, canto: 'Frontal', nota: 'Tabique bajo 205mm que separa especiero abierto de nicho campana' },
+  { id: 'S04', mod: 'Superior', refCode: 'REF-S04', groupName: 'Base Especiero Abierto', name: 'Base Especiero Abierto', w: 90, h: 15, d: 320, x: 60, y: 1507.5, z: 160, exp: [0, -160, 0], col: 0x475569, canto: 'Frontal', nota: 'Piso del especiero abierto a la vista (apoya sobre salpicadero)' },
+  { id: 'S06', mod: 'Superior', refCode: 'REF-S05', groupName: 'Repisa Intermedia Especiero', name: 'Repisa Intermedia Especiero', w: 90, h: 15, d: 300, x: 60, y: 1605, z: 150, exp: [0, 0, 180], col: 0x38bdf8, canto: 'Frontal', nota: 'Repisa intermedia para frascos de especias en nicho abierto' },
+  { id: 'S09', mod: 'Superior', refCode: 'REF-S06', groupName: 'Piso Gabinete Sobre Campana', name: 'Piso Gabinete Unificado (Campana + Especiero)', w: 705, h: 15, d: 320, x: 367.5, y: 1712.5, z: 160, exp: [0, -110, 0], col: 0x64748b, canto: 'Frontal', nota: 'Estante horizontal corrido 705x320mm; techo de especiero y campana' },
+  { id: 'S10A', mod: 'Superior', refCode: 'REF-S07', groupName: 'Puerta Superior Campana (355x420)', name: 'Puerta Sup. Campana Izquierda', w: 355, h: 420, d: 15, x: 180.5, y: 1915, z: 327.5, exp: [-60, 0, 320], col: 0x0ea5e9, canto: '4 lados', nota: 'Batiente izq. módulo superior campana (vuelo inferior 10mm)', type: 'door-left', pivotX: 17 },
+  { id: 'S10B', mod: 'Superior', refCode: 'REF-S07', groupName: 'Puerta Superior Campana (355x420)', name: 'Puerta Sup. Campana Derecha', w: 355, h: 420, d: 15, x: 539.5, y: 1915, z: 327.5, exp: [60, 0, 320], col: 0x0ea5e9, canto: '4 lados', nota: 'Batiente der. módulo superior campana (vuelo inferior 10mm)', type: 'door-right', pivotX: 718 },
+  { id: 'S12', mod: 'Superior', refCode: 'REF-S08', groupName: 'Divisor Vertical Superior', name: 'Divisor Campana / Alacena', w: 15, h: 620, d: 320, x: 727.5, y: 1810, z: 160, exp: [-60, 0, 0], col: 0x64748b, canto: 'Frontal', nota: 'Costado divisorio vertical' },
+  { id: 'S13', mod: 'Superior', refCode: 'REF-S12', groupName: 'Divisor Vertical Superior', name: 'Divisor Alacena / Platero', w: 15, h: 620, d: 320, x: 1432.5, y: 1810, z: 160, exp: [60, 0, 0], col: 0x64748b, canto: 'Frontal', nota: 'Costado divisorio vertical compartido' },
+  { id: 'S14', mod: 'Superior', refCode: 'REF-S13', groupName: 'Base Inferior Alacena', name: 'Base Inferior Alacena', w: 690, h: 15, d: 320, x: 1080, y: 1507.5, z: 160, exp: [0, -160, 0], col: 0x475569, canto: 'Frontal', nota: 'Piso de la alacena central (apoya sobre salpicadero)' },
+  { id: 'S15', mod: 'Superior', refCode: 'REF-S14', groupName: 'Repisa Intermedia Alacena', name: 'Repisa Intermedia Alacena', w: 688, h: 15, d: 300, x: 1080, y: 1810, z: 150, exp: [0, 0, 190], col: 0x94a3b8, canto: 'Frontal', nota: 'Entrepaño regulable con pitones' },
+  { id: 'S16A', mod: 'Superior', refCode: 'REF-S15', groupName: 'Puerta Alacena Superior', name: 'Puerta Alacena Izquierda', w: 357, h: 665, d: 15, x: 911.5, y: 1807.5, z: 327.5, exp: [-70, 0, 330], col: 0x38bdf8, canto: '4 lados', nota: 'Batiente izquierda (vuelo inferior 15mm)', type: 'door-left', pivotX: 733 },
+  { id: 'S16B', mod: 'Superior', refCode: 'REF-S15', groupName: 'Puerta Alacena Superior', name: 'Puerta Alacena Derecha', w: 357, h: 665, d: 15, x: 1248.5, y: 1807.5, z: 327.5, exp: [70, 0, 330], col: 0x38bdf8, canto: '4 lados', nota: 'Batiente derecha (vuelo inferior 15mm)', type: 'door-right', pivotX: 1427 },
+  { id: 'S17', mod: 'Superior', refCode: 'REF-S02', groupName: 'Costado Exterior Superior', name: 'Lateral Ext. Derecho Visto', w: 15, h: 620, d: 320, x: 2232.5, y: 1810, z: 160, exp: [260, 0, 0], col: 0x64748b, canto: '4 lados', nota: 'Costado final visto derecho' },
+  { id: 'S18', mod: 'Superior', refCode: 'REF-S16', groupName: 'Amarre Frontal Platero', name: 'Amarre Frontal Platero', w: 785, h: 70, d: 15, x: 1832.5, y: 1535, z: 312.5, exp: [0, -130, 130], col: 0x334155, canto: 'Frontal', nota: 'Amarre frontal; fondo abierto para escurridor (vano 785mm)' },
+  { id: 'S19A', mod: 'Superior', refCode: 'REF-S17', groupName: 'Puerta Platero Superior', name: 'Puerta Platero Izquierda', w: 395, h: 665, d: 15, x: 1637.5, y: 1807.5, z: 327.5, exp: [-60, 0, 330], col: 0x0ea5e9, canto: '4 lados', nota: 'Batiente izquierda (vuelo inferior 15mm)', type: 'door-left', pivotX: 1440 },
+  { id: 'S19B', mod: 'Superior', refCode: 'REF-S17', groupName: 'Puerta Platero Superior', name: 'Puerta Platero Derecha', w: 395, h: 665, d: 15, x: 2035, y: 1807.5, z: 327.5, exp: [60, 0, 330], col: 0x0ea5e9, canto: '4 lados', nota: 'Batiente derecha (vuelo inferior 15mm)', type: 'door-right', pivotX: 2232 },
+  { id: 'S20', mod: 'Superior', refCode: 'REF-S18', groupName: 'Tiras Amarre a Muro Superior', name: 'Tiras Amarre a Muro (x5)', w: 690, h: 100, d: 15, x: 1080, y: 2035, z: 7.5, exp: [0, 0, -220], col: 0xef4444, canto: 'Sin canto', nota: 'Listones para chazar rígidamente al muro' },
 
   // ==========================================
   // MUEBLE INFERIOR CONCILIADO MATEMÁTICAMENTE (2100 x 700 x 600 mm)
@@ -41,65 +38,65 @@ const PARTS_DATA = [
 
   // --- 1. BASTIDOR DE MURO Y REFUERZO DE PISO ---
   // Todos los verticales (I15, I16, I01, I02) comparten la misma altura exacta de 700 mm sobre el poyo
-  { id: 'I15', mod: 'Inferior', refCode: 'REF-I01', groupName: 'Marco Lateral Muro Concreto', name: 'Marco Lateral Izq. (Concreto)', w: 15, h: 700, d: 80, x: 7.5, y: 350, z: 520, exp: [-160, 0, 0], col: 0xf59e0b, canto: 'Frontal', nota: 'Fijado a muro izq. (X: 0..15, Y: 0..700); base bisagras estufa' },
-  { id: 'I16', mod: 'Inferior', refCode: 'REF-I01', groupName: 'Marco Lateral Muro Concreto', name: 'Marco Lateral Der. (Concreto)', w: 15, h: 700, d: 80, x: 2092.5, y: 350, z: 520, exp: [160, 0, 0], col: 0xf59e0b, canto: 'Frontal', nota: 'Fijado a muro der. (X: 2085..2100, Y: 0..700); base bisagras poceta' },
+  { id: 'I15', mod: 'Inferior', refCode: 'REF-I01', groupName: 'Marco Lateral Muro Concreto', name: 'Marco Lateral Izq. (Concreto)', w: 15, h: 700, d: 80, x: 7.5, y: 450, z: 520, exp: [-160, 0, 0], col: 0xf59e0b, canto: 'Frontal', nota: 'Fijado a muro izq. (X: 0..15, Y: 0..700); base bisagras estufa' },
+  { id: 'I16', mod: 'Inferior', refCode: 'REF-I01', groupName: 'Marco Lateral Muro Concreto', name: 'Marco Lateral Der. (Concreto)', w: 15, h: 700, d: 80, x: 2092.5, y: 450, z: 520, exp: [160, 0, 0], col: 0xf59e0b, canto: 'Frontal', nota: 'Fijado a muro der. (X: 2085..2100, Y: 0..700); base bisagras poceta' },
 
   // Zocalito frontal bajo de cajonera (30 mm de alto): tope de cierre y barrera higiénica contra plagas/polvo
 
   // --- 2. SISTEMA GOLA SUPERIOR EN "L" (2100 MM) ---
-  { id: 'I08A', mod: 'Inferior', refCode: 'REF-I03', groupName: 'Gola L: Respaldo Vertical Fondo', name: 'Gola L: Respaldo Vertical de Fondo', w: 2100, h: 70, d: 15, x: 1050, y: 665, z: 512.5, exp: [0, 40, 210], col: 0x92400e, canto: 'Frontal', nota: 'Tira vertical 2100x70x15mm adosada al cajeado; sella el fondo hasta la losa' },
-  { id: 'I08B', mod: 'Inferior', refCode: 'REF-I04', groupName: 'Gola L: Piso Batea / Tope Puerta', name: 'Gola L: Piso de Batea y Tope de Puerta', w: 2100, h: 15, d: 45, x: 1050, y: 637.5, z: 542.5, exp: [0, -35, 270], col: 0xb45309, canto: 'Frontal', nota: 'Tira horizontal 2100x45x15mm; forma piso de canal y TOPE DE CIERRE para puertas' },
+  { id: 'I08A', mod: 'Inferior', refCode: 'REF-I03', groupName: 'Gola L: Respaldo Vertical Fondo', name: 'Gola L: Respaldo Vertical de Fondo', w: 2100, h: 70, d: 15, x: 1050, y: 765, z: 512.5, exp: [0, 40, 210], col: 0x92400e, canto: 'Frontal', nota: 'Tira vertical 2100x70x15mm adosada al cajeado; sella el fondo hasta la losa' },
+  { id: 'I08B', mod: 'Inferior', refCode: 'REF-I04', groupName: 'Gola L: Piso Batea / Tope Puerta', name: 'Gola L: Piso de Batea y Tope de Puerta', w: 2100, h: 15, d: 45, x: 1050, y: 737.5, z: 542.5, exp: [0, -35, 270], col: 0xb45309, canto: 'Frontal', nota: 'Tira horizontal 2100x45x15mm; forma piso de canal y TOPE DE CIERRE para puertas' },
 
   // --- 3. CAJONERA CENTRAL AUTOPORTANTE (700 MM ALTO EXACTO, X: 700..1400) ---
-  { id: 'I01', mod: 'Inferior', refCode: 'REF-I05', groupName: 'Costado Cajonero Cajeado Gola', name: 'Costado Cajonero Izq. (Cajeado)', w: 15, h: 700, d: 500, x: 707.5, y: 350, z: 310, exp: [-130, 0, 0], col: 0x64748b, canto: 'Frontal', nota: 'Costado 700x500mm apoya directo en poyo (Y: 0..700); cajeado Gola L y C' },
-  { id: 'I02', mod: 'Inferior', refCode: 'REF-I05', groupName: 'Costado Cajonero Cajeado Gola', name: 'Costado Cajonero Der. (Cajeado)', w: 15, h: 700, d: 500, x: 1392.5, y: 350, z: 310, exp: [130, 0, 0], col: 0x64748b, canto: 'Frontal', nota: 'Costado 700x500mm apoya directo en poyo (Y: 0..700); cajeado Gola L y C' },
+  { id: 'I01', mod: 'Inferior', refCode: 'REF-I05', groupName: 'Costado Cajonero Cajeado Gola', name: 'Costado Cajonero Izq. (Cajeado)', w: 15, h: 700, d: 500, x: 707.5, y: 450, z: 310, exp: [-130, 0, 0], col: 0x64748b, canto: 'Frontal', nota: 'Costado 700x500mm apoya directo en poyo (Y: 100..800); cajeado Gola L y C' },
+  { id: 'I02', mod: 'Inferior', refCode: 'REF-I05', groupName: 'Costado Cajonero Cajeado Gola', name: 'Costado Cajonero Der. (Cajeado)', w: 15, h: 700, d: 500, x: 1392.5, y: 450, z: 310, exp: [130, 0, 0], col: 0x64748b, canto: 'Frontal', nota: 'Costado 700x500mm apoya directo en poyo (Y: 100..800); cajeado Gola L y C' },
 
-  { id: 'I03A1', mod: 'Inferior', refCode: 'REF-I06', groupName: 'Amarre Cajonero (670x90)', name: 'Amarre Inf. Frontal Cajonera', w: 670, h: 15, d: 90, x: 1050, y: 7.5, z: 495, exp: [0, -70, 50], col: 0x334155, canto: 'Frontal', nota: 'Tira acostada de 670x90mm sobre el poyo frontal (X: 715..1385)' },
-  { id: 'I03A2', mod: 'Inferior', refCode: 'REF-I06', groupName: 'Amarre Cajonero (670x90)', name: 'Amarre Inf. Trasero Cajonera', w: 670, h: 15, d: 90, x: 1050, y: 7.5, z: 125, exp: [0, -70, -50], col: 0x334155, canto: 'Frontal', nota: 'Tira acostada de 670x90mm sobre el poyo trasera (X: 715..1385)' },
-  { id: 'I03B1', mod: 'Inferior', refCode: 'REF-I06', groupName: 'Amarre Cajonero (670x90)', name: 'Amarre Sup. Frontal Cajonera', w: 670, h: 15, d: 90, x: 1050, y: 622.5, z: 495, exp: [0, 70, 50], col: 0x334155, canto: 'Frontal', nota: 'Tira superior frontal bajo piso de Gola L' },
+  { id: 'I03A1', mod: 'Inferior', refCode: 'REF-I06', groupName: 'Amarre Cajonero (670x90)', name: 'Amarre Inf. Frontal Cajonera', w: 670, h: 15, d: 90, x: 1050, y: 107.5, z: 495, exp: [0, -70, 50], col: 0x334155, canto: 'Frontal', nota: 'Tira acostada de 670x90mm sobre el poyo frontal (X: 715..1385)' },
+  { id: 'I03A2', mod: 'Inferior', refCode: 'REF-I06', groupName: 'Amarre Cajonero (670x90)', name: 'Amarre Inf. Trasero Cajonera', w: 670, h: 15, d: 90, x: 1050, y: 107.5, z: 125, exp: [0, -70, -50], col: 0x334155, canto: 'Frontal', nota: 'Tira acostada de 670x90mm sobre el poyo trasera (X: 715..1385)' },
+  { id: 'I03B1', mod: 'Inferior', refCode: 'REF-I06', groupName: 'Amarre Cajonero (670x90)', name: 'Amarre Sup. Frontal Cajonera', w: 670, h: 15, d: 90, x: 1050, y: 722.5, z: 495, exp: [0, 70, 50], col: 0x334155, canto: 'Frontal', nota: 'Tira superior frontal bajo piso de Gola L' },
 
   // --- 4. GOLA INTERMEDIO EN "C" ENTRE GAVETAS (700 MM, X: 700..1400) ---
-  { id: 'I09A', mod: 'Inferior', refCode: 'REF-I07', groupName: 'Labio Horizontal Gola C', name: 'Gola C: Labio Horizontal Sup.', w: 700, h: 15, d: 45, x: 1050, y: 361.5, z: 537.5, exp: [0, 45, 280], col: 0x92400e, canto: 'Frontal', nota: 'Tira 700x45x15mm; agarre inferior gaveta alta' },
-  { id: 'I09B', mod: 'Inferior', refCode: 'REF-I08', groupName: 'Gola C: Respaldo Vertical Fondo', name: 'Gola C: Respaldo Vertical Fondo', w: 700, h: 50, d: 15, x: 1050, y: 329, z: 510, exp: [0, 0, 240], col: 0x78350f, canto: 'Sin canto', nota: 'Alma vertical 700x50x15mm de la C intermedia' },
-  { id: 'I09C', mod: 'Inferior', refCode: 'REF-I07', groupName: 'Labio Horizontal Gola C', name: 'Gola C: Labio Horizontal Inf.', w: 700, h: 15, d: 45, x: 1050, y: 296.5, z: 537.5, exp: [0, -45, 280], col: 0x92400e, canto: 'Frontal', nota: 'Tira 700x45x15mm; agarre superior gaveta baja' },
+  { id: 'I09A', mod: 'Inferior', refCode: 'REF-I07', groupName: 'Labio Horizontal Gola C', name: 'Gola C: Labio Horizontal Sup.', w: 700, h: 15, d: 45, x: 1050, y: 461.5, z: 537.5, exp: [0, 45, 280], col: 0x92400e, canto: 'Frontal', nota: 'Tira 700x45x15mm; agarre inferior gaveta alta' },
+  { id: 'I09B', mod: 'Inferior', refCode: 'REF-I08', groupName: 'Gola C: Respaldo Vertical Fondo', name: 'Gola C: Respaldo Vertical Fondo', w: 700, h: 50, d: 15, x: 1050, y: 429, z: 510, exp: [0, 0, 240], col: 0x78350f, canto: 'Sin canto', nota: 'Alma vertical 700x50x15mm de la C intermedia' },
+  { id: 'I09C', mod: 'Inferior', refCode: 'REF-I07', groupName: 'Labio Horizontal Gola C', name: 'Gola C: Labio Horizontal Inf.', w: 700, h: 15, d: 45, x: 1050, y: 396.5, z: 537.5, exp: [0, -45, 280], col: 0x92400e, canto: 'Frontal', nota: 'Tira 700x45x15mm; agarre superior gaveta baja' },
 
   // --- 5. GAVETAS CENTRALES FÍSICAS COMPLETAS (6 PIEZAS POR CAJÓN) ---
   // CAJÓN SUPERIOR (CACEROLERA ALTA):
-  { id: 'I04', mod: 'Inferior', refCode: 'REF-I09', groupName: 'Frente Gaveta Gola (694x311)', name: 'Frente Gaveta Superior Gola', w: 694, h: 311, d: 15, x: 1050, y: 509.5, z: 567.5, exp: [0, 0, 520], col: 0x0284c7, canto: '4 lados', nota: 'Frontal exterior visto 694x311mm (Y: 354..665); enrasa con puertas a Y:665 y cubre labio sup. Gola C', type: 'drawer', drawerGroupId: 'cajon-sup', slideZ: 380 },
-  { id: 'I05L1', mod: 'Inferior', refCode: 'REF-I10', groupName: 'Lateral Cajón (450x180)', name: 'Lateral Izq. Cajón Sup.', w: 15, h: 180, d: 450, x: 736.5, y: 500, z: 310, exp: [-70, 0, 440], col: 0xe2e8f0, canto: 'Superior', nota: 'Costado izquierdo de 450x180mm para riel telescópico', type: 'drawer', drawerGroupId: 'cajon-sup', slideZ: 380 },
-  { id: 'I05L2', mod: 'Inferior', refCode: 'REF-I10', groupName: 'Lateral Cajón (450x180)', name: 'Lateral Der. Cajón Sup.', w: 15, h: 180, d: 450, x: 1363.5, y: 500, z: 310, exp: [70, 0, 440], col: 0xe2e8f0, canto: 'Superior', nota: 'Costado derecho de 450x180mm para riel telescópico', type: 'drawer', drawerGroupId: 'cajon-sup', slideZ: 380 },
-  { id: 'I05T1', mod: 'Inferior', refCode: 'REF-I11', groupName: 'Testero Cajón (612x180)', name: 'Contrafrente Interior Cajón Sup.', w: 612, h: 180, d: 15, x: 1050, y: 500, z: 527.5, exp: [0, 0, 480], col: 0xe2e8f0, canto: 'Superior', nota: 'Frente interior de cajón 612x180mm atornillado al frente visto', type: 'drawer', drawerGroupId: 'cajon-sup', slideZ: 380 },
-  { id: 'I05T2', mod: 'Inferior', refCode: 'REF-I11', groupName: 'Testero Cajón (612x180)', name: 'Trasera Interior Cajón Sup.', w: 612, h: 180, d: 15, x: 1050, y: 500, z: 92.5, exp: [0, 0, 400], col: 0xe2e8f0, canto: 'Superior', nota: 'Trasera de cajón 612x180mm montada entre laterales', type: 'drawer', drawerGroupId: 'cajon-sup', slideZ: 380 },
-  { id: 'I05F', mod: 'Inferior', refCode: 'REF-I12', groupName: 'Fondo Cajón Reforzado (642x450)', name: 'Fondo Cajón Superior (15mm)', w: 642, h: 15, d: 450, x: 1050, y: 402.5, z: 310, exp: [0, -35, 440], col: 0xcfd8dc, canto: 'Sin canto', nota: 'Fondo estructural de melamina 15mm (642x450mm); alta resistencia', type: 'drawer', drawerGroupId: 'cajon-sup', slideZ: 380 },
+  { id: 'I04', mod: 'Inferior', refCode: 'REF-I09', groupName: 'Frente Gaveta Gola (694x311)', name: 'Frente Gaveta Superior Gola', w: 694, h: 311, d: 15, x: 1050, y: 609.5, z: 567.5, exp: [0, 0, 520], col: 0x0284c7, canto: '4 lados', nota: 'Frontal exterior visto 694x311mm (Y: 454..765); enrasa con puertas a Y:665 y cubre labio sup. Gola C', type: 'drawer', drawerGroupId: 'cajon-sup', slideZ: 380 },
+  { id: 'I05L1', mod: 'Inferior', refCode: 'REF-I10', groupName: 'Lateral Cajón (450x180)', name: 'Lateral Izq. Cajón Sup.', w: 15, h: 180, d: 450, x: 736.5, y: 600, z: 310, exp: [-70, 0, 440], col: 0xe2e8f0, canto: 'Superior', nota: 'Costado izquierdo de 450x180mm para riel telescópico', type: 'drawer', drawerGroupId: 'cajon-sup', slideZ: 380 },
+  { id: 'I05L2', mod: 'Inferior', refCode: 'REF-I10', groupName: 'Lateral Cajón (450x180)', name: 'Lateral Der. Cajón Sup.', w: 15, h: 180, d: 450, x: 1363.5, y: 600, z: 310, exp: [70, 0, 440], col: 0xe2e8f0, canto: 'Superior', nota: 'Costado derecho de 450x180mm para riel telescópico', type: 'drawer', drawerGroupId: 'cajon-sup', slideZ: 380 },
+  { id: 'I05T1', mod: 'Inferior', refCode: 'REF-I11', groupName: 'Testero Cajón (612x180)', name: 'Contrafrente Interior Cajón Sup.', w: 612, h: 180, d: 15, x: 1050, y: 600, z: 527.5, exp: [0, 0, 480], col: 0xe2e8f0, canto: 'Superior', nota: 'Frente interior de cajón 612x180mm atornillado al frente visto', type: 'drawer', drawerGroupId: 'cajon-sup', slideZ: 380 },
+  { id: 'I05T2', mod: 'Inferior', refCode: 'REF-I11', groupName: 'Testero Cajón (612x180)', name: 'Trasera Interior Cajón Sup.', w: 612, h: 180, d: 15, x: 1050, y: 600, z: 92.5, exp: [0, 0, 400], col: 0xe2e8f0, canto: 'Superior', nota: 'Trasera de cajón 612x180mm montada entre laterales', type: 'drawer', drawerGroupId: 'cajon-sup', slideZ: 380 },
+  { id: 'I05F', mod: 'Inferior', refCode: 'REF-I12', groupName: 'Fondo Cajón Reforzado (642x450)', name: 'Fondo Cajón Superior (15mm)', w: 642, h: 15, d: 450, x: 1050, y: 502.5, z: 310, exp: [0, -35, 440], col: 0xcfd8dc, canto: 'Sin canto', nota: 'Fondo estructural de melamina 15mm (642x450mm); alta resistencia', type: 'drawer', drawerGroupId: 'cajon-sup', slideZ: 380 },
 
   // CAJÓN INFERIOR (CACEROLERA BAJA):
-  { id: 'I06', mod: 'Inferior', refCode: 'REF-I09', groupName: 'Frente Gaveta Gola (694x311)', name: 'Frente Gaveta Inferior Gola', w: 694, h: 311, d: 15, x: 1050, y: 163.5, z: 567.5, exp: [0, 0, 600], col: 0x0369a1, canto: '4 lados', nota: 'Frontal exterior visto 694x311mm (Y: 8..319); solapa 15mm sobre labio Gola C como jalador y 7mm en base', type: 'drawer', drawerGroupId: 'cajon-inf', slideZ: 380 },
-  { id: 'I07L1', mod: 'Inferior', refCode: 'REF-I10', groupName: 'Lateral Cajón (450x180)', name: 'Lateral Izq. Cajón Inf.', w: 15, h: 180, d: 450, x: 736.5, y: 150, z: 310, exp: [-70, 0, 520], col: 0xe2e8f0, canto: 'Superior', nota: 'Costado izquierdo de 450x180mm para riel telescópico', type: 'drawer', drawerGroupId: 'cajon-inf', slideZ: 380 },
-  { id: 'I07L2', mod: 'Inferior', refCode: 'REF-I10', groupName: 'Lateral Cajón (450x180)', name: 'Lateral Der. Cajón Inf.', w: 15, h: 180, d: 450, x: 1363.5, y: 150, z: 310, exp: [70, 0, 520], col: 0xe2e8f0, canto: 'Superior', nota: 'Costado derecho de 450x180mm para riel telescópico', type: 'drawer', drawerGroupId: 'cajon-inf', slideZ: 380 },
-  { id: 'I07T1', mod: 'Inferior', refCode: 'REF-I11', groupName: 'Testero Cajón (612x180)', name: 'Contrafrente Interior Cajón Inf.', w: 612, h: 180, d: 15, x: 1050, y: 150, z: 527.5, exp: [0, 0, 560], col: 0xe2e8f0, canto: 'Superior', nota: 'Frente interior de cajón 612x180mm atornillado al frente visto', type: 'drawer', drawerGroupId: 'cajon-inf', slideZ: 380 },
-  { id: 'I07T2', mod: 'Inferior', refCode: 'REF-I11', groupName: 'Testero Cajón (612x180)', name: 'Trasera Interior Cajón Inf.', w: 612, h: 180, d: 15, x: 1050, y: 150, z: 92.5, exp: [0, 0, 480], col: 0xe2e8f0, canto: 'Superior', nota: 'Trasera de cajón 612x180mm montada entre laterales', type: 'drawer', drawerGroupId: 'cajon-inf', slideZ: 380 },
-  { id: 'I07F', mod: 'Inferior', refCode: 'REF-I12', groupName: 'Fondo Cajón Reforzado (642x450)', name: 'Fondo Cajón Inferior (15mm)', w: 642, h: 15, d: 450, x: 1050, y: 52.5, z: 310, exp: [0, -35, 520], col: 0xcfd8dc, canto: 'Sin canto', nota: 'Fondo estructural de melamina 15mm (642x450mm); alta resistencia', type: 'drawer', drawerGroupId: 'cajon-inf', slideZ: 380 },
+  { id: 'I06', mod: 'Inferior', refCode: 'REF-I09', groupName: 'Frente Gaveta Gola (694x311)', name: 'Frente Gaveta Inferior Gola', w: 694, h: 311, d: 15, x: 1050, y: 263.5, z: 567.5, exp: [0, 0, 600], col: 0x0369a1, canto: '4 lados', nota: 'Frontal exterior visto 694x311mm (Y: 108..419); solapa 15mm sobre labio Gola C como jalador y 7mm en base', type: 'drawer', drawerGroupId: 'cajon-inf', slideZ: 380 },
+  { id: 'I07L1', mod: 'Inferior', refCode: 'REF-I10', groupName: 'Lateral Cajón (450x180)', name: 'Lateral Izq. Cajón Inf.', w: 15, h: 180, d: 450, x: 736.5, y: 250, z: 310, exp: [-70, 0, 520], col: 0xe2e8f0, canto: 'Superior', nota: 'Costado izquierdo de 450x180mm para riel telescópico', type: 'drawer', drawerGroupId: 'cajon-inf', slideZ: 380 },
+  { id: 'I07L2', mod: 'Inferior', refCode: 'REF-I10', groupName: 'Lateral Cajón (450x180)', name: 'Lateral Der. Cajón Inf.', w: 15, h: 180, d: 450, x: 1363.5, y: 250, z: 310, exp: [70, 0, 520], col: 0xe2e8f0, canto: 'Superior', nota: 'Costado derecho de 450x180mm para riel telescópico', type: 'drawer', drawerGroupId: 'cajon-inf', slideZ: 380 },
+  { id: 'I07T1', mod: 'Inferior', refCode: 'REF-I11', groupName: 'Testero Cajón (612x180)', name: 'Contrafrente Interior Cajón Inf.', w: 612, h: 180, d: 15, x: 1050, y: 250, z: 527.5, exp: [0, 0, 560], col: 0xe2e8f0, canto: 'Superior', nota: 'Frente interior de cajón 612x180mm atornillado al frente visto', type: 'drawer', drawerGroupId: 'cajon-inf', slideZ: 380 },
+  { id: 'I07T2', mod: 'Inferior', refCode: 'REF-I11', groupName: 'Testero Cajón (612x180)', name: 'Trasera Interior Cajón Inf.', w: 612, h: 180, d: 15, x: 1050, y: 250, z: 92.5, exp: [0, 0, 480], col: 0xe2e8f0, canto: 'Superior', nota: 'Trasera de cajón 612x180mm montada entre laterales', type: 'drawer', drawerGroupId: 'cajon-inf', slideZ: 380 },
+  { id: 'I07F', mod: 'Inferior', refCode: 'REF-I12', groupName: 'Fondo Cajón Reforzado (642x450)', name: 'Fondo Cajón Inferior (15mm)', w: 642, h: 15, d: 450, x: 1050, y: 152.5, z: 310, exp: [0, -35, 520], col: 0xcfd8dc, canto: 'Sin canto', nota: 'Fondo estructural de melamina 15mm (642x450mm); alta resistencia', type: 'drawer', drawerGroupId: 'cajon-inf', slideZ: 380 },
 
   // --- 6. ZONA ESTUFA (VANO ÚTIL 685 MM, X: 15..700) ---
   // Puertas de 650 mm de alto (Y: 15..665 mm): dejan 15 mm de luz sanitaria al piso cerámico y 35 mm para el canal Gola L
-  { id: 'I10A', mod: 'Inferior', refCode: 'REF-I13', groupName: 'Puerta Inferior Batiente (657x340)', name: 'Puerta Estufa Izquierda', w: 340, h: 657, d: 15, x: 187, y: 336.5, z: 567.5, exp: [-130, 0, 330], col: 0x38bdf8, canto: '4 lados', nota: 'Puerta batiente 340x657mm; abre afuera izq; luz base 8mm (Y: 8..665)', type: 'door-left', pivotX: 17 },
-  { id: 'I10B', mod: 'Inferior', refCode: 'REF-I13', groupName: 'Puerta Inferior Batiente (657x340)', name: 'Puerta Estufa Derecha', w: 340, h: 657, d: 15, x: 528, y: 336.5, z: 567.5, exp: [-70, 0, 330], col: 0x38bdf8, canto: '4 lados', nota: 'Puerta batiente 340x657mm; abre afuera der; luz base 8mm (Y: 8..665)', type: 'door-right', pivotX: 698 },
+  { id: 'I10A', mod: 'Inferior', refCode: 'REF-I13', groupName: 'Puerta Inferior Batiente (657x340)', name: 'Puerta Estufa Izquierda', w: 340, h: 657, d: 15, x: 187, y: 436.5, z: 567.5, exp: [-130, 0, 330], col: 0x38bdf8, canto: '4 lados', nota: 'Puerta batiente 340x657mm; abre afuera izq; luz base 8mm (Y: 108..765)', type: 'door-left', pivotX: 17 },
+  { id: 'I10B', mod: 'Inferior', refCode: 'REF-I13', groupName: 'Puerta Inferior Batiente (657x340)', name: 'Puerta Estufa Derecha', w: 340, h: 657, d: 15, x: 528, y: 436.5, z: 567.5, exp: [-70, 0, 330], col: 0x38bdf8, canto: '4 lados', nota: 'Puerta batiente 340x657mm; abre afuera der; luz base 8mm (Y: 108..765)', type: 'door-right', pivotX: 698 },
 
   // Repisa encajonada en profundidad: arranca de la pared trasera (Z=20) hasta el borde interior de I15 (Z=480), sin solaparse al frente
-  { id: 'I11', mod: 'Inferior', refCode: 'REF-I14', groupName: 'Repisa Bajo Estufa (Entrepaño)', name: 'Repisa Bajo Estufa (Entrepaño)', w: 680, h: 15, d: 460, x: 357.5, y: 340, z: 250, exp: [0, 0, 190], col: 0x94a3b8, canto: 'Frontal', nota: 'Entrepaño interior 680x460mm encajonado de Z:20 a Z:480 (tope con marco I15)' },
+  { id: 'I11', mod: 'Inferior', refCode: 'REF-I14', groupName: 'Repisa Bajo Estufa (Entrepaño)', name: 'Repisa Bajo Estufa (Entrepaño)', w: 680, h: 15, d: 460, x: 357.5, y: 440, z: 250, exp: [0, 0, 190], col: 0x94a3b8, canto: 'Frontal', nota: 'Entrepaño interior 680x460mm encajonado de Z:20 a Z:480 (tope con marco I15)' },
   // Tira izquierda adosada directamente al muro de concreto (X: 0..15) por detrás de I15 (Z: 20..480)
-  { id: 'I12A', mod: 'Inferior', refCode: 'REF-I15', groupName: 'Tira Soporte Repisa Estufa', name: 'Tira Soporte Repisa Izq. (Pared)', w: 15, h: 45, d: 460, x: 7.5, y: 310, z: 250, exp: [-90, 0, 0], col: 0xf59e0b, canto: 'Frontal', nota: 'Listón 460x45mm fijado a pared de concreto (X: 0..15) tras marco I15 (Z: 20..480)' },
+  { id: 'I12A', mod: 'Inferior', refCode: 'REF-I15', groupName: 'Tira Soporte Repisa Estufa', name: 'Tira Soporte Repisa Izq. (Pared)', w: 15, h: 45, d: 460, x: 7.5, y: 410, z: 250, exp: [-90, 0, 0], col: 0xf59e0b, canto: 'Frontal', nota: 'Listón 460x45mm fijado a pared de concreto (X: 0..15) tras marco I15 (Z: 20..480)' },
   // Tira derecha adosada a la cara exterior de I01 (X: 685..700) con la misma profundidad (Z: 20..480)
-  { id: 'I12B', mod: 'Inferior', refCode: 'REF-I15', groupName: 'Tira Soporte Repisa Estufa', name: 'Tira Soporte Repisa Der. (Cajonera)', w: 15, h: 45, d: 460, x: 692.5, y: 310, z: 250, exp: [90, 0, 0], col: 0xf59e0b, canto: 'Frontal', nota: 'Listón 460x45mm atornillado a costado exterior de cajonera I01 (Z: 20..480)' },
+  { id: 'I12B', mod: 'Inferior', refCode: 'REF-I15', groupName: 'Tira Soporte Repisa Estufa', name: 'Tira Soporte Repisa Der. (Cajonera)', w: 15, h: 45, d: 460, x: 692.5, y: 410, z: 250, exp: [90, 0, 0], col: 0xf59e0b, canto: 'Frontal', nota: 'Listón 460x45mm atornillado a costado exterior de cajonera I01 (Z: 20..480)' },
 
   // --- 7. ZONA POCETA / LAVAPLATOS (VANO ÚTIL 685 MM, X: 1400..2085) ---
   // Puertas de 650 mm de alto: simétricas con las de estufa, dejan despejado el piso para tuberías y aseo
-  { id: 'I13A', mod: 'Inferior', refCode: 'REF-I13', groupName: 'Puerta Inferior Batiente (657x340)', name: 'Puerta Poceta Izquierda', w: 340, h: 657, d: 15, x: 1572, y: 336.5, z: 567.5, exp: [70, 0, 330], col: 0x38bdf8, canto: '4 lados', nota: 'Puerta batiente 340x657mm; abre afuera izq; luz base 8mm (Y: 8..665)', type: 'door-left', pivotX: 1402 },
-  { id: 'I13B', mod: 'Inferior', refCode: 'REF-I13', groupName: 'Puerta Inferior Batiente (657x340)', name: 'Puerta Poceta Derecha', w: 340, h: 657, d: 15, x: 1913, y: 336.5, z: 567.5, exp: [130, 0, 330], col: 0x38bdf8, canto: '4 lados', nota: 'Puerta batiente 340x657mm; abre afuera der; luz base 8mm (Y: 8..665)', type: 'door-right', pivotX: 2083 },
+  { id: 'I13A', mod: 'Inferior', refCode: 'REF-I13', groupName: 'Puerta Inferior Batiente (657x340)', name: 'Puerta Poceta Izquierda', w: 340, h: 657, d: 15, x: 1572, y: 436.5, z: 567.5, exp: [70, 0, 330], col: 0x38bdf8, canto: '4 lados', nota: 'Puerta batiente 340x657mm; abre afuera izq; luz base 8mm (Y: 108..765)', type: 'door-left', pivotX: 1402 },
+  { id: 'I13B', mod: 'Inferior', refCode: 'REF-I13', groupName: 'Puerta Inferior Batiente (657x340)', name: 'Puerta Poceta Derecha', w: 340, h: 657, d: 15, x: 1913, y: 436.5, z: 567.5, exp: [130, 0, 330], col: 0x38bdf8, canto: '4 lados', nota: 'Puerta batiente 340x657mm; abre afuera der; luz base 8mm (Y: 108..765)', type: 'door-right', pivotX: 2083 },
 
   // --- 8. AMARRE TRASERO CAJONERA A MURO ---
   // Único refuerzo trasero vertical necesario para anclar la cajonera a pared de concreto con chazos
-  { id: 'I14C', mod: 'Inferior', refCode: 'REF-I16', groupName: 'Amarre Trasero Cajonera (670x100)', name: 'Amarre Muro Cajonera Sup.', w: 670, h: 100, d: 15, x: 1050, y: 580, z: 7.5, exp: [0, 0, -200], col: 0xef4444, canto: 'Sin canto', nota: 'Listón superior 670x100mm para fijación estructural con chazos a pared' }
+  { id: 'I14C', mod: 'Inferior', refCode: 'REF-I16', groupName: 'Amarre Trasero Cajonera (670x100)', name: 'Amarre Muro Cajonera Sup.', w: 670, h: 100, d: 15, x: 1050, y: 680, z: 7.5, exp: [0, 0, -200], col: 0xef4444, canto: 'Sin canto', nota: 'Listón superior 670x100mm para fijación estructural con chazos a pared' }
 ];
 
 export default function CocinaApp() {
@@ -259,7 +256,7 @@ export default function CocinaApp() {
     sceneRef.current = scene;
 
     const camera = new THREE.PerspectiveCamera(40, width / height, 1, 15000);
-    camera.position.set(1050, 800, 3600);
+    camera.position.set(1120, 1100, 3800);
     cameraRef.current = camera;
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -275,7 +272,7 @@ export default function CocinaApp() {
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
-    controls.target.set(1050, 750, 300);
+    controls.target.set(1120, 1100, 300);
     controls.maxDistance = 8000;
     controls.minDistance = 300;
     controlsRef.current = controls;
@@ -293,13 +290,13 @@ export default function CocinaApp() {
     dirLight2.position.set(-1500, 1000, -1000);
     scene.add(dirLight2);
 
-    // Grid Floor
+    // Grid Floor exactamente a nivel de piso real Y = 0
     const grid = new THREE.GridHelper(5000, 50, 0x334155, 0x1e293b);
-    grid.position.y = -5;
+    grid.position.y = 0;
     scene.add(grid);
 
     // ==========================================
-    // ENTORNO DE OBRA CIVIL (LOSA Y MUROS DE CONCRETO)
+    // ENTORNO DE OBRA CIVIL (ORIGEN Y = 0 PISO REAL)
     // ==========================================
     const concreteGroup = new THREE.Group();
     concreteGroupRef.current = concreteGroup;
@@ -326,39 +323,172 @@ export default function CocinaApp() {
       opacity: 0.7
     });
 
-    concreteMaterialsRef.current = [concreteMat, floorTileMat, murTrasMat];
+    // Materiales para referencias de obra y electrodomésticos
+    const murTransMat = new THREE.MeshStandardMaterial({
+      color: 0x38bdf8,
+      roughness: 0.5,
+      transparent: true,
+      opacity: 0.18,
+      depthWrite: false
+    });
+    const estufaMat = new THREE.MeshStandardMaterial({
+      color: 0x0f172a,
+      roughness: 0.2,
+      metalness: 0.8,
+      transparent: true,
+      opacity: 0.9
+    });
+    const campanaMat = new THREE.MeshStandardMaterial({
+      color: 0x94a3b8,
+      roughness: 0.3,
+      metalness: 0.85,
+      transparent: true,
+      opacity: 0.9
+    });
 
-    // 1. Piso cerámico nivelado
-    const floorTileMesh = new THREE.Mesh(new THREE.BoxGeometry(3200, 10, 1600), floorTileMat);
-    floorTileMesh.position.set(1050, -5, 600);
+    // 1. Piso cerámico nivelado de la casa (a Y = 0mm)
+    const floorTileMesh = new THREE.Mesh(new THREE.BoxGeometry(3400, 10, 2200), floorTileMat);
+    floorTileMesh.position.set(1200, -5, 900);
     concreteGroup.add(floorTileMesh);
 
-    // 2. Muros laterales de concreto
-    const murIzq = new THREE.Mesh(new THREE.BoxGeometry(100, 700, 600), concreteMat);
-    murIzq.position.set(-50, 350, 300);
+    // 1B. Pollito / Poyo de mampostería bajo mueble inferior (10cm alto x 60cm fondo x 210cm ancho, Y: 0..100mm)
+    const pollitoGeo = new THREE.BoxGeometry(2100, 100, 600);
+    const pollitoMesh = new THREE.Mesh(pollitoGeo, concreteMat);
+    pollitoMesh.position.set(1050, 50, 300);
+    const pollitoEdges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(pollitoGeo),
+      new THREE.LineBasicMaterial({ color: 0x475569, transparent: true, opacity: 0.8 })
+    );
+    pollitoMesh.add(pollitoEdges);
+    concreteGroup.add(pollitoMesh);
+
+    // 2. Muro izquierdo maestro / mocheta de la estufa (144 cm de fondo x 221.5 cm de alto desde piso real a drywall, Y: 0..2215mm)
+    const murIzqGeo = new THREE.BoxGeometry(100, 2215, 1440);
+    const murIzq = new THREE.Mesh(murIzqGeo, murTransMat);
+    murIzq.position.set(-50, 1107.5, 720);
+    const murIzqEdges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(murIzqGeo),
+      new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.7 })
+    );
+    murIzq.add(murIzqEdges);
     concreteGroup.add(murIzq);
 
-    const murDer = new THREE.Mesh(new THREE.BoxGeometry(100, 700, 600), concreteMat);
-    murDer.position.set(2150, 350, 300);
+    // Muro derecho de apoyo bajo la losa (arranca en piso real Y: 0 y sube a cara inferior losa Y: 800mm, X: 2100..2240)
+    const murDerGeo = new THREE.BoxGeometry(140, 800, 600);
+    const murDer = new THREE.Mesh(murDerGeo, murTransMat);
+    murDer.position.set(2170, 400, 300);
+    const murDerEdges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(murDerGeo),
+      new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.6 })
+    );
+    murDer.add(murDerEdges);
     concreteGroup.add(murDer);
 
-    // 3. Mesón / Losa de Concreto
-    const mesonLosa = new THREE.Mesh(new THREE.BoxGeometry(2300, 100, 600), concreteMat);
-    mesonLosa.position.set(1050, 750, 300);
+    // 3. Mesón / Losa de Concreto (10cm espesor, Y: 800..900mm, X: 0..2240mm): arranca en pared izq (X=0) y corona sobre muro der hasta 2.24m
+    const mesonLosa = new THREE.Mesh(new THREE.BoxGeometry(2240, 100, 600), concreteMat);
+    mesonLosa.position.set(1120, 850, 300);
     concreteGroup.add(mesonLosa);
 
-    // Cajeado ranura Gola L en losa
+    // Cajeado ranura Gola L en losa (X: 0..2100 en vano de puertas, Y: 800..830mm)
     const golaCutLosa = new THREE.Mesh(
       new THREE.BoxGeometry(2100, 30, 45),
       new THREE.MeshBasicMaterial({ color: 0x0f172a, wireframe: true })
     );
-    golaCutLosa.position.set(1050, 715, 542.5);
+    golaCutLosa.position.set(1050, 815, 542.5);
     concreteGroup.add(golaCutLosa);
 
-    // 4. Muro Trasero de Apoyo
-    const murTras = new THREE.Mesh(new THREE.BoxGeometry(2600, 2200, 20), murTrasMat);
-    murTras.position.set(1050, 1100, -10);
+    // 4. Muro Trasero Real (2.44 m de ancho x 2.215 m de alto desde piso real hasta drywall, X: 0..2440, Y: 0..2215mm)
+    const murTrasGeo = new THREE.BoxGeometry(2440, 2215, 20);
+    const murTras = new THREE.Mesh(murTrasGeo, murTrasMat);
+    murTras.position.set(1220, 1107.5, -10);
+    const murTrasEdges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(murTrasGeo),
+      new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.8 })
+    );
+    murTras.add(murTrasEdges);
     concreteGroup.add(murTras);
+
+    // Cielo Raso de Drywall (Referencia física a Y: 2215mm desde piso real)
+    const ceilingGeo = new THREE.BoxGeometry(2640, 15, 750);
+    const drywallCeiling = new THREE.Mesh(ceilingGeo, murTransMat);
+    drywallCeiling.position.set(1200, 2222.5, 300);
+    const ceilingEdges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(ceilingGeo),
+      new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.6 })
+    );
+    drywallCeiling.add(ceilingEdges);
+    concreteGroup.add(drywallCeiling);
+
+    // 5. Estufa a gas empotrada (600 x 510 mm, sobre mesón a Y: 900..910mm, centrada en X: 120..720 a 12cm del muro)
+    const estufaMesh = new THREE.Mesh(new THREE.BoxGeometry(600, 10, 510), estufaMat);
+    estufaMesh.position.set(420, 905, 300);
+    concreteGroup.add(estufaMesh);
+
+    // 6. Campana extractora slim de 60cm en nicho superior (elevada a Y: 1570..1710mm, 67cm sobre quemadores)
+    const campanaMesh = new THREE.Mesh(new THREE.BoxGeometry(595, 140, 300), campanaMat);
+    campanaMesh.position.set(420, 1640, 160);
+    concreteGroup.add(campanaMesh);
+
+    // 7. Salpicadero de baldosas de 60cm de alto (Y: 900..1500mm, desde superficie mesón a base mueble superior)
+    const salpicaderoMat = new THREE.MeshStandardMaterial({
+      color: 0xf1f5f9,
+      roughness: 0.25,
+      metalness: 0.05,
+      transparent: true,
+      opacity: 0.95
+    });
+    // Salpicadero en muro trasero (X: 0..2240)
+    const salpicaderoTras = new THREE.Mesh(new THREE.BoxGeometry(2240, 600, 6), salpicaderoMat);
+    salpicaderoTras.position.set(1120, 1200, 3);
+    const salpEdges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(2240, 600, 6)),
+      new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.4 })
+    );
+    salpicaderoTras.add(salpEdges);
+    concreteGroup.add(salpicaderoTras);
+
+    // Salpicadero en mocheta lateral izquierda (Z: 0..600)
+    const salpicaderoLat = new THREE.Mesh(new THREE.BoxGeometry(6, 600, 600), salpicaderoMat);
+    salpicaderoLat.position.set(3, 1200, 300);
+    const salpLatEdges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(6, 600, 600)),
+      new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.4 })
+    );
+    salpicaderoLat.add(salpLatEdges);
+    concreteGroup.add(salpicaderoLat);
+
+    // 8. Poceta / Lavaplatos en acero inoxidable (X: 1500..2040, centrada en vano de poceta)
+    const inoxMat = new THREE.MeshStandardMaterial({
+      color: 0xe2e8f0,
+      roughness: 0.18,
+      metalness: 0.92,
+      transparent: true,
+      opacity: 0.95
+    });
+    // Reborde superior poceta (apoya sobre mesón a Y: 900mm)
+    const pocetaRim = new THREE.Mesh(new THREE.BoxGeometry(540, 6, 440), inoxMat);
+    pocetaRim.position.set(1770, 903, 300);
+    concreteGroup.add(pocetaRim);
+
+    // Pozo profundo empotrado (cuelga dentro del mesón Y: 760..900mm)
+    const pocetaPozo = new THREE.Mesh(new THREE.BoxGeometry(470, 140, 370), new THREE.MeshStandardMaterial({
+      color: 0x64748b,
+      roughness: 0.3,
+      metalness: 0.85
+    }));
+    pocetaPozo.position.set(1770, 830, 300);
+    concreteGroup.add(pocetaPozo);
+
+    // Grifo monomando cromado
+    const grifoBase = new THREE.Mesh(new THREE.CylinderGeometry(15, 18, 40, 16), inoxMat);
+    grifoBase.position.set(1770, 925, 120);
+    concreteGroup.add(grifoBase);
+    const grifoSpout = new THREE.Mesh(new THREE.CylinderGeometry(8, 8, 120, 16), inoxMat);
+    grifoSpout.rotation.x = Math.PI * 0.15;
+    grifoSpout.position.set(1770, 980, 150);
+    concreteGroup.add(grifoSpout);
+
+    concreteMaterialsRef.current = [concreteMat, floorTileMat, murTrasMat, murTransMat, estufaMat, campanaMat, salpicaderoMat, inoxMat];
 
     // Generar Mallas de Carpintería
     meshesRef.current = PARTS_DATA.map((part) => {
@@ -617,17 +747,17 @@ export default function CocinaApp() {
     const ctrl = controlsRef.current;
 
     if (preset === 'top') {
-      cam.position.set(1050, 4200, 300);
-      ctrl.target.set(1050, 750, 300);
+      cam.position.set(1120, 4500, 300);
+      ctrl.target.set(1120, 1100, 300);
     } else if (preset === 'front') {
-      cam.position.set(1050, 750, 3800);
-      ctrl.target.set(1050, 750, 300);
+      cam.position.set(1120, 1100, 3800);
+      ctrl.target.set(1120, 1100, 300);
     } else if (preset === 'side') {
-      cam.position.set(-2800, 750, 300);
-      ctrl.target.set(1050, 750, 300);
+      cam.position.set(-2800, 1100, 300);
+      ctrl.target.set(1120, 1100, 300);
     } else if (preset === 'iso') {
-      cam.position.set(2800, 2200, 2600);
-      ctrl.target.set(1050, 750, 300);
+      cam.position.set(2800, 2200, 2800);
+      ctrl.target.set(1120, 1100, 300);
     }
     ctrl.update();
   };
