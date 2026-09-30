@@ -1,0 +1,34 @@
+Referencia,Modulo,Descripcion,Cantidad,Largo_mm,Ancho_mm,Espesor_mm,Tapacanto,Piezas_IDs,Nota
+REF-S01,Superior,Cubierta / Techo Corrido,1,2240,320,15,Frontal,S01,Tapa continua superior enteriza (2240mm)
+REF-S02,Superior,Lateral Ext. Izquierdo Visto,2,620,320,15,4 lados,"S02, S17",Costado exterior visto (Minifix)
+REF-S03,Superior,Tabique Divisor Condimentero / Campana,1,320,205,15,Frontal,S03,Tabique vertical 205mm que aísla el condimentero del nicho de campana
+REF-S04,Superior,Base Fija Nicho Condimentero,1,320,90,15,Frontal,S04,Piso fijo del nicho 90x320mm; base de fijación para corredera inferior
+REF-S11,Superior,Frente Exterior Condimentero Solapado,1,230,116,15,4 lados,S05A,Frente visto 116x230mm solapado; cubre cantos de S02 y S03 con 2mm de luz; vuelo inferior 25mm gola
+REF-S05,Superior,Contrafrente Interior Carrito,2,80,56,15,Superior,"S05T1, S05T2",Testero frontal interior 80x56mm; fija la caja al frente visto con tornillos ciegos
+REF-S09,Superior,Piso Carrito Condimentero,1,270,56,15,Sin canto,S05B,Base interna 270x56mm elevada 20mm; aloja la corredera oculta en el fondo
+REF-S10,Superior,Costado Izq. Carrito (300x80),2,300,80,15,Superior,"S05L1, S05L2",Costado lateral izq. 300x80mm; oculta la corredera inferior y hace de barandilla
+REF-S06,Superior,Piso Gabinete Unificado (Campana + Especiero),1,705,320,15,Frontal,S09,Estante horizontal corrido 705x320mm; techo de especiero y campana
+REF-S07,Superior,Puerta Sup. Campana Izquierda,2,420,355,15,4 lados,"S10A, S10B",Batiente izq. módulo superior campana (vuelo inferior 10mm)
+REF-S08,Superior,Divisor Campana / Alacena,1,620,320,15,Frontal,S12,Costado divisorio vertical; cajeado superior trasero de 100x15mm para tira corrida
+REF-S12,Superior,Divisor Alacena / Platero,1,605,320,15,Frontal,S13,Costado divisorio (605mm) sobre base; cajeado superior trasero de 100x15mm para tira corrida
+REF-S13,Superior,Base Corrida Inferior Enteriza,1,1490,320,15,Frontal,S14,Piso continuo enterizo de 1490x320mm para Alacena y Platero (X: 735..2225)
+REF-S14,Superior,Repisa Intermedia Alacena,1,688,300,15,Frontal,S15,Entrepaño regulable con pitones (vano 690mm)
+REF-S15,Superior,Puerta Alacena Izquierda,2,665,351,15,4 lados,"S16A, S16B",Batiente izquierda (vuelo inferior 25mm)
+REF-S16,Superior,Repisa Intermedia Platero,1,783,300,15,Frontal,S21,Entrepaño interior para vajilla/vasos en módulo sobre lavaplatos (vano 785mm)
+REF-S17,Superior,Puerta Platero Izquierda,2,665,395,15,4 lados,"S19A, S19B",Batiente izquierda (vuelo inferior 15mm)
+REF-S18,Superior,Tira Amarre a Muro Corrida (2210x100),1,2210,100,15,Sin canto,S20,Listón corrido estructural 2210x100x15mm bajo cubierta; pasa por bocaos en divisores para chazar a pared
+REF-I01,Inferior,Marco Lateral Izq. (Concreto),2,700,80,15,Frontal,"I15, I16","Fijado a muro izq. (X: 0..15, Y: 0..700); base bisagras estufa"
+REF-I03,Inferior,Gola L: Respaldo Vertical de Fondo,1,2100,70,15,Frontal,I08A,Tira vertical 2100x70x15mm adosada al cajeado; sella el fondo hasta la losa
+REF-I04,Inferior,Gola L: Piso de Batea y Tope de Puerta,1,2100,45,15,Frontal,I08B,Tira horizontal 2100x45x15mm; forma piso de canal y TOPE DE CIERRE para puertas
+REF-I05,Inferior,Costado Cajonero Izq. (Cajeado),2,700,500,15,Frontal,"I01, I02",Costado 700x500mm apoya directo en poyo (Y: 100..800); cajeado Gola L y C
+REF-I06,Inferior,Amarre Inf. Frontal Cajonera,3,670,90,15,Frontal,"I03A1, I03A2, I03B1",Tira acostada de 670x90mm sobre el poyo frontal (X: 715..1385)
+REF-I07,Inferior,Gola C: Labio Horizontal Sup.,2,700,45,15,Frontal,"I09A, I09C",Tira 700x45x15mm; agarre inferior gaveta alta
+REF-I08,Inferior,Gola C: Respaldo Vertical Fondo,1,700,50,15,Sin canto,I09B,Alma vertical 700x50x15mm de la C intermedia
+REF-I09,Inferior,Frente Gaveta Superior Gola,2,694,311,15,4 lados,"I04, I06",Frontal exterior visto 694x311mm (Y: 454..765); enrasa con puertas a Y:665 y cubre labio sup. Gola C
+REF-I10,Inferior,Lateral Izq. Cajón Sup.,4,450,180,15,Superior,"I05L1, I05L2, I07L1, I07L2",Costado izquierdo de 450x180mm para riel telescópico
+REF-I11,Inferior,Contrafrente Interior Cajón Sup.,4,612,180,15,Superior,"I05T1, I05T2, I07T1, I07T2",Frente interior de cajón 612x180mm atornillado al frente visto
+REF-I12,Inferior,Fondo Cajón Superior (15mm),2,642,450,15,Sin canto,"I05F, I07F",Fondo estructural de melamina 15mm (642x450mm); alta resistencia
+REF-I13,Inferior,Puerta Estufa Izquierda,4,657,340,15,4 lados,"I10A, I10B, I13A, I13B",Puerta batiente 340x657mm; abre afuera izq; luz base 8mm (Y: 108..765)
+REF-I14,Inferior,Repisa Bajo Estufa (Entrepaño),1,680,460,15,Frontal,I11,Entrepaño interior 680x460mm encajonado de Z:20 a Z:480 (tope con marco I15)
+REF-I15,Inferior,Tira Soporte Repisa Izq. (Pared),2,460,45,15,Frontal,"I12A, I12B",Listón 460x45mm fijado a pared de concreto (X: 0..15) tras marco I15 (Z: 20..480)
+REF-I16,Inferior,Amarre Muro Cajonera Sup.,1,670,100,15,Sin canto,I14C,Listón superior 670x100mm para fijación estructural con chazos a pared
