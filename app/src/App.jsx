@@ -1008,13 +1008,7 @@ export default function CocinaApp() {
         'L2',
         'A1',
         'A2',
-        'PERF_LADO',
-        'PERF_CANT',
-        'RANURA_LADO',
-        'RANURA_DIST',
-        'RANURA_PROF',
-        'RANURA_ES',
-        'REF_INTERNA',
+        'REF_TALLER',
         'OBSERVACIONES'
       ].join(sep) + '\n';
 
@@ -1036,12 +1030,6 @@ export default function CocinaApp() {
           cL2,
           cA1,
           cA2,
-          '', // PERF_LADO
-          '', // PERF_CANT
-          '', // RANURA_LADO
-          '', // RANURA_DIST
-          '', // RANURA_PROF
-          '', // RANURA_ES
           item.refCode || `REF-${idx + 1}`,
           `"${item.nota || ''}"`
         ].join(sep);
@@ -1066,12 +1054,6 @@ export default function CocinaApp() {
         'L2',
         'A1',
         'A2',
-        'PERF_LADO',
-        'PERF_CANT',
-        'RANURA_LADO',
-        'RANURA_DIST',
-        'RANURA_PROF',
-        'RANURA_ES',
         'ID_PIEZA',
         'OBSERVACIONES'
       ].join(sep) + '\n';
@@ -1090,12 +1072,6 @@ export default function CocinaApp() {
           c[1] ? 'D' : '',
           c[2] ? 'D' : '',
           c[3] ? 'D' : '',
-          '',
-          '',
-          '',
-          '',
-          '',
-          '',
           p.id,
           `"${p.nota || ''}"`
         ].join(sep);
@@ -1129,13 +1105,8 @@ export default function CocinaApp() {
           <td style="text-align:center; font-weight:${c[1] ? 'bold' : 'normal'}; background:${c[1] ? '#f1f5f9' : '#fff'};">${c[1] ? 'D' : ''}</td>
           <td style="text-align:center; font-weight:${c[2] ? 'bold' : 'normal'}; background:${c[2] ? '#f1f5f9' : '#fff'};">${c[2] ? 'D' : ''}</td>
           <td style="text-align:center; font-weight:${c[3] ? 'bold' : 'normal'}; background:${c[3] ? '#f1f5f9' : '#fff'};">${c[3] ? 'D' : ''}</td>
-          <td style="text-align:center;"></td>
-          <td style="text-align:center;"></td>
-          <td style="text-align:center;"></td>
-          <td style="text-align:center;"></td>
-          <td style="text-align:center;"></td>
-          <td style="text-align:center;"></td>
-          <td style="font-size:0.7rem; color:#475569;"><span style="color:#0f172a; font-weight:bold;">[${item.refCode || 'REF'}]</span> ${item.nota || ''}</td>
+          <td style="text-align:center; font-weight:bold; color:#0f172a;">${item.refCode || 'REF'}</td>
+          <td style="font-size:0.72rem; color:#475569;">${item.nota || ''}</td>
         </tr>
       `;
     }).join('');
@@ -1157,10 +1128,10 @@ export default function CocinaApp() {
           .meta-table td { padding: 3px 6px; border: 1px solid #cbd5e1; }
           .meta-label { font-weight: bold; background: #f8fafc; width: 13%; }
           table.main-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 10.5px; }
-          table.main-table th, table.main-table td { border: 1px solid #0f172a; padding: 3px 5px; }
+          table.main-table th, table.main-table td { border: 1px solid #0f172a; padding: 4px 6px; }
           table.main-table th { background: #f1f5f9; font-weight: bold; text-align: center; }
           .th-group { background: #e2e8f0; font-size: 10px; letter-spacing: 0.5px; }
-          .legend { font-size: 9.5px; color: #475569; line-height: 1.4; border-top: 1px dashed #cbd5e1; padding-top: 6px; }
+          .legend { font-size: 9.5px; color: #475569; line-height: 1.45; border-top: 1px dashed #cbd5e1; padding-top: 6px; }
           @media print {
             body { margin: 0; }
           }
@@ -1197,29 +1168,22 @@ export default function CocinaApp() {
         <table class="main-table">
           <thead>
             <tr>
-              <th rowspan="2" style="width: 25px;">N</th>
-              <th rowspan="2" style="width: 14%;">MATERIAL</th>
-              <th rowspan="2" style="width: 20%;">DESCRIPCION</th>
-              <th colspan="3" class="th-group">PIEZAS A CORTAR</th>
-              <th colspan="4" class="th-group">CANTOS</th>
-              <th colspan="2" class="th-group">PERFORACIONES</th>
-              <th colspan="4" class="th-group">RANURAS</th>
+              <th rowspan="2" style="width: 28px;">N</th>
+              <th rowspan="2" style="width: 15%;">MATERIAL</th>
+              <th rowspan="2" style="width: 25%;">DESCRIPCION</th>
+              <th colspan="3" class="th-group">PIEZAS A CORTAR (mm)</th>
+              <th colspan="4" class="th-group">TAPACANTOS</th>
+              <th rowspan="2" style="width: 11%;">REF. TALLER</th>
               <th rowspan="2">OBSERVACIONES</th>
             </tr>
             <tr>
-              <th style="width: 35px;">CANT</th>
-              <th style="width: 45px;">LARGO</th>
-              <th style="width: 45px;">ANCHO</th>
-              <th style="width: 25px;">L1</th>
-              <th style="width: 25px;">L2</th>
-              <th style="width: 25px;">A1</th>
-              <th style="width: 25px;">A2</th>
-              <th style="width: 32px;">LADO</th>
-              <th style="width: 32px;">CANT</th>
-              <th style="width: 32px;">LADO</th>
-              <th style="width: 32px;">DIST</th>
-              <th style="width: 32px;">PROF</th>
-              <th style="width: 32px;">ES</th>
+              <th style="width: 45px;">CANT</th>
+              <th style="width: 55px;">LARGO</th>
+              <th style="width: 55px;">ANCHO</th>
+              <th style="width: 30px;">L1</th>
+              <th style="width: 30px;">L2</th>
+              <th style="width: 30px;">A1</th>
+              <th style="width: 30px;">A2</th>
             </tr>
           </thead>
           <tbody>
@@ -1229,9 +1193,9 @@ export default function CocinaApp() {
 
         <div class="legend">
           <strong>Convenciones de Taller:</strong><br/>
-          • <strong>CANTOS:</strong> L1 y L2 (cantos a lo largo de la veta) | A1 y A2 (cantos a lo ancho). Valor <strong>D</strong> = Canto Delgado (0.5 mm) | Valor <strong>G</strong> = Canto Grueso (2.0 mm) | Vacío = Sin canto.<br/>
-          • <strong>RANURAS:</strong> LADO = borde fresado (L1/L2/A1/A2); <strong>DIST</strong> = distancia desde el borde exterior al inicio de la ranura; <strong>PROF</strong> = profundidad que entra la fresa (6-8 mm estándar); <strong>ES</strong> = espesor/ancho de la fresa (3.5-4 mm para fondo de 3 mm).<br/>
-          • <strong>PERFORACIONES:</strong> LADO = cara/borde a perforar; CANT = número de cazoletas para bisagras (35 mm).
+          • <strong>TAPACANTOS:</strong> L1 y L2 (cantos longitudinales a lo largo de la veta) | A1 y A2 (cantos transversales a lo ancho). Valor <strong>D</strong> = Canto Delgado (0.5 mm) | Vacío = Sin canto.<br/>
+          • <strong>FONDOS DE CAJÓN:</strong> Se cortan en melamina maciza de 15 mm fijados directamente a los laterales (no requieren ranuras de 3 mm para garantizar resistencia y evitar pandeo en caceroleras de 70 cm).<br/>
+          • <strong>MECANIZADOS / BISAGRAS:</strong> Perforaciones de cazoletas (35 mm) y ensamble se realizan en banco de trabajo según replanteo físico.
         </div>
 
         <script>

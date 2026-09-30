@@ -1,34 +1,34 @@
-﻿N;MATERIAL;DESCRIPCION;CANT;LARGO;ANCHO;L1;L2;A1;A2;PERF_LADO;PERF_CANT;RANURA_LADO;RANURA_DIST;RANURA_PROF;RANURA_ES;REF_INTERNA;OBSERVACIONES
-1;Melamina 15 mm;Cubierta / Techo Corrido;1;2240;320;D;;D;;;;;;;;REF-S01;"Tapa continua superior enteriza (2240mm); cantos frontal y lateral izq. visto"
-2;Melamina 15 mm;Lateral Ext. Izquierdo Visto;2;620;320;D;D;D;D;;;;;;;REF-S02;Costado exterior visto (Minifix)
-3;Melamina 15 mm;Tabique Divisor Condimentero / Campana;1;320;205;D;;;;;;;;;;REF-S03;Tabique vertical 205mm que aísla el condimentero del nicho de campana
-4;Melamina 15 mm;Base Fija Nicho Condimentero;1;320;90;D;;;;;;;;;;REF-S04;"Piso fijo del nicho 90x320mm; base de fijación para corredera inferior"
-5;Melamina 15 mm;Frente Exterior Condimentero Solapado;1;230;116;D;D;D;D;;;;;;;REF-S11;"Frente visto 116x230mm solapado; cubre cantos de S02 y S03 con 2mm de luz; vuelo inferior 25mm gola"
-6;Melamina 15 mm;Contrafrente Interior Carrito;2;80;56;D;;;;;;;;;;REF-S05;"Testero frontal interior 80x56mm; fija la caja al frente visto con tornillos ciegos"
-7;Melamina 15 mm;Piso Carrito Condimentero;1;270;56;;;;;;;;;;;REF-S09;"Base interna 270x56mm elevada 20mm; aloja la corredera oculta en el fondo"
-8;Melamina 15 mm;Costado Izq. Carrito (300x80);2;300;80;D;D;;;;;;;;;REF-S10;"Costado lateral izq. 300x80mm; cantos superior e inferior canteados"
-9;Melamina 15 mm;Piso Gabinete Unificado (Campana + Especiero);1;705;320;D;;;;;;;;;;REF-S06;"Estante horizontal corrido 705x320mm; techo de especiero y campana"
-10;Melamina 15 mm;Puerta Sup. Campana Izquierda;2;420;355;D;D;D;D;;;;;;;REF-S07;Batiente izq. módulo superior campana (vuelo inferior 10mm)
-11;Melamina 15 mm;Divisor Campana / Alacena;1;620;320;D;;;;;;;;;;REF-S08;"Costado divisorio vertical; cajeado superior trasero de 100x15mm para tira corrida"
-12;Melamina 15 mm;Divisor Alacena / Platero;1;605;320;D;;;;;;;;;;REF-S12;"Costado divisorio (605mm) sobre base; cajeado superior trasero de 100x15mm para tira corrida"
-13;Melamina 15 mm;Base Corrida Inferior Enteriza;1;1490;320;D;;;;;;;;;;REF-S13;Piso continuo enterizo de 1490x320mm para Alacena y Platero (X: 735..2225)
-14;Melamina 15 mm;Repisa Intermedia Alacena;1;688;300;D;;;;;;;;;;REF-S14;Entrepaño regulable con pitones (vano 690mm)
-15;Melamina 15 mm;Puerta Alacena Izquierda;2;665;351;D;D;D;D;;;;;;;REF-S15;Batiente izquierda (vuelo inferior 25mm)
-16;Melamina 15 mm;Repisa Intermedia Platero;1;783;300;D;;;;;;;;;;REF-S16;Entrepaño interior para vajilla/vasos en módulo sobre lavaplatos (vano 785mm)
-17;Melamina 15 mm;Puerta Platero Izquierda;2;665;395;D;D;D;D;;;;;;;REF-S17;Batiente izquierda (vuelo inferior 15mm)
-18;Melamina 15 mm;Tira Amarre a Muro Corrida (2210x100);1;2210;100;;;;;;;;;;;REF-S18;"Listón corrido estructural 2210x100x15mm bajo cubierta; pasa por bocaos en divisores para chazar a pared"
-19;Melamina 15 mm;Marco Lateral Izq. (Concreto);2;700;80;D;D;;;;;;;;;REF-I01;"Fijado a muro izq. (X: 0..15); cantos frontal y trasero vistos (700mm); extremos tocan losa y poyo"
-20;Melamina 15 mm;Gola L: Respaldo Vertical de Fondo;1;2100;70;D;;;;;;;;;;REF-I03;"Tira vertical 2100x70x15mm adosada al cajeado; sella el fondo hasta la losa"
-21;Melamina 15 mm;Gola L: Piso de Batea y Tope de Puerta;1;2100;45;D;;;;;;;;;;REF-I04;"Tira horizontal 2100x45x15mm; forma piso de canal y TOPE DE CIERRE para puertas"
-22;Melamina 15 mm;Costado Cajonero Izq. (Cajeado);2;700;500;D;;;;;;;;;;REF-I05;"Costado 700x500mm apoya directo en poyo (Y: 100..800); cajeado Gola L y C"
-23;Melamina 15 mm;Amarre Inf. Frontal Cajonera;3;670;90;D;;;;;;;;;;REF-I06;Tira acostada de 670x90mm sobre el poyo frontal (X: 715..1385)
-24;Melamina 15 mm;Gola C: Labio Horizontal Sup.;2;700;45;D;;;;;;;;;;REF-I07;"Tira 700x45x15mm; agarre inferior gaveta alta"
-25;Melamina 15 mm;Gola C: Respaldo Vertical Fondo;1;700;50;;;;;;;;;;;REF-I08;Alma vertical 700x50x15mm de la C intermedia
-26;Melamina 15 mm;Frente Gaveta Superior Gola;2;694;311;D;D;D;D;;;;;;;REF-I09;"Frontal exterior visto 694x311mm (Y: 454..765); enrasa con puertas a Y:665 y cubre labio sup. Gola C"
-27;Melamina 15 mm;Lateral Izq. Cajón Sup.;4;450;180;D;;;;;;;;;;REF-I10;Costado izquierdo de 450x180mm para riel telescópico
-28;Melamina 15 mm;Contrafrente Interior Cajón Sup.;4;612;180;D;;;;;;;;;;REF-I11;Frente interior de cajón 612x180mm atornillado al frente visto
-29;Melamina 15 mm;Fondo Cajón Superior (15mm);2;642;450;;;;;;;;;;;REF-I12;"Fondo estructural de melamina 15mm (642x450mm); alta resistencia"
-30;Melamina 15 mm;Puerta Estufa Izquierda;4;657;340;D;D;D;D;;;;;;;REF-I13;"Puerta batiente 340x657mm; abre afuera izq; luz base 8mm (Y: 108..765)"
-31;Melamina 15 mm;Repisa Bajo Estufa (Entrepaño);1;680;460;D;;;;;;;;;;REF-I14;Entrepaño interior 680x460mm encajonado de Z:20 a Z:480 (tope con marco I15)
-32;Melamina 15 mm;Tira Soporte Repisa Izq. (Pared);2;460;45;D;;;;;;;;;;REF-I15;Listón 460x45mm fijado a pared de concreto (X: 0..15) tras marco I15 (Z: 20..480)
-33;Melamina 15 mm;Amarre Muro Cajonera Sup.;1;670;100;;;;;;;;;;;REF-I16;Listón superior 670x100mm para fijación estructural con chazos a pared
+N;MATERIAL;DESCRIPCION;CANT;LARGO;ANCHO;L1;L2;A1;A2;REF_TALLER;OBSERVACIONES
+1;Melamina 15 mm;Cubierta / Techo Corrido;1;2240;320;D;;D;;REF-S01;"Tapa continua superior enteriza (2240mm); cantos frontal y lateral izq. visto"
+2;Melamina 15 mm;Lateral Ext. Izquierdo Visto;2;620;320;D;D;D;D;REF-S02;Costado exterior visto (Minifix)
+3;Melamina 15 mm;Tabique Divisor Condimentero / Campana;1;320;205;D;;;;REF-S03;Tabique vertical 205mm que aísla el condimentero del nicho de campana
+4;Melamina 15 mm;Base Fija Nicho Condimentero;1;320;90;D;;;;REF-S04;"Piso fijo del nicho 90x320mm; base de fijación para corredera inferior"
+5;Melamina 15 mm;Frente Exterior Condimentero Solapado;1;230;116;D;D;D;D;REF-S11;"Frente visto 116x230mm solapado; cubre cantos de S02 y S03 con 2mm de luz; vuelo inferior 25mm gola"
+6;Melamina 15 mm;Contrafrente Interior Carrito;2;80;56;D;;;;REF-S05;"Testero frontal interior 80x56mm; fija la caja al frente visto con tornillos ciegos"
+7;Melamina 15 mm;Piso Carrito Condimentero;1;270;56;;;;;REF-S09;"Base interna 270x56mm elevada 20mm; aloja la corredera oculta en el fondo"
+8;Melamina 15 mm;Costado Izq. Carrito (300x80);2;300;80;D;D;;;REF-S10;"Costado lateral izq. 300x80mm; cantos superior e inferior canteados"
+9;Melamina 15 mm;Piso Gabinete Unificado (Campana + Especiero);1;705;320;D;;;;REF-S06;"Estante horizontal corrido 705x320mm; techo de especiero y campana"
+10;Melamina 15 mm;Puerta Sup. Campana Izquierda;2;420;355;D;D;D;D;REF-S07;Batiente izq. módulo superior campana (vuelo inferior 10mm)
+11;Melamina 15 mm;Divisor Campana / Alacena;1;620;320;D;;;;REF-S08;"Costado divisorio vertical; cajeado superior trasero de 100x15mm para tira corrida"
+12;Melamina 15 mm;Divisor Alacena / Platero;1;605;320;D;;;;REF-S12;"Costado divisorio (605mm) sobre base; cajeado superior trasero de 100x15mm para tira corrida"
+13;Melamina 15 mm;Base Corrida Inferior Enteriza;1;1490;320;D;;;;REF-S13;Piso continuo enterizo de 1490x320mm para Alacena y Platero (X: 735..2225)
+14;Melamina 15 mm;Repisa Intermedia Alacena;1;688;300;D;;;;REF-S14;Entrepaño regulable con pitones (vano 690mm)
+15;Melamina 15 mm;Puerta Alacena Izquierda;2;665;351;D;D;D;D;REF-S15;Batiente izquierda (vuelo inferior 25mm)
+16;Melamina 15 mm;Repisa Intermedia Platero;1;783;300;D;;;;REF-S16;Entrepaño interior para vajilla/vasos en módulo sobre lavaplatos (vano 785mm)
+17;Melamina 15 mm;Puerta Platero Izquierda;2;665;395;D;D;D;D;REF-S17;Batiente izquierda (vuelo inferior 15mm)
+18;Melamina 15 mm;Tira Amarre a Muro Corrida (2210x100);1;2210;100;;;;;REF-S18;"Listón corrido estructural 2210x100x15mm bajo cubierta; pasa por bocaos en divisores para chazar a pared"
+19;Melamina 15 mm;Marco Lateral Izq. (Concreto);2;700;80;D;D;;;REF-I01;"Fijado a muro izq. (X: 0..15); cantos frontal y trasero vistos (700mm); extremos tocan losa y poyo"
+20;Melamina 15 mm;Gola L: Respaldo Vertical de Fondo;1;2100;70;D;;;;REF-I03;"Tira vertical 2100x70x15mm adosada al cajeado; sella el fondo hasta la losa"
+21;Melamina 15 mm;Gola L: Piso de Batea y Tope de Puerta;1;2100;45;D;;;;REF-I04;"Tira horizontal 2100x45x15mm; forma piso de canal y TOPE DE CIERRE para puertas"
+22;Melamina 15 mm;Costado Cajonero Izq. (Cajeado);2;700;500;D;;;;REF-I05;"Costado 700x500mm apoya directo en poyo (Y: 100..800); cajeado Gola L y C"
+23;Melamina 15 mm;Amarre Inf. Frontal Cajonera;3;670;90;D;;;;REF-I06;Tira acostada de 670x90mm sobre el poyo frontal (X: 715..1385)
+24;Melamina 15 mm;Gola C: Labio Horizontal Sup.;2;700;45;D;;;;REF-I07;"Tira 700x45x15mm; agarre inferior gaveta alta"
+25;Melamina 15 mm;Gola C: Respaldo Vertical Fondo;1;700;50;;;;;REF-I08;Alma vertical 700x50x15mm de la C intermedia
+26;Melamina 15 mm;Frente Gaveta Superior Gola;2;694;311;D;D;D;D;REF-I09;"Frontal exterior visto 694x311mm (Y: 454..765); enrasa con puertas a Y:665 y cubre labio sup. Gola C"
+27;Melamina 15 mm;Lateral Izq. Cajón Sup.;4;450;180;D;;;;REF-I10;Costado izquierdo de 450x180mm para riel telescópico
+28;Melamina 15 mm;Contrafrente Interior Cajón Sup.;4;612;180;D;;;;REF-I11;Frente interior de cajón 612x180mm atornillado al frente visto
+29;Melamina 15 mm;Fondo Cajón Superior (15mm);2;642;450;;;;;REF-I12;"Fondo estructural de melamina 15mm (642x450mm); alta resistencia"
+30;Melamina 15 mm;Puerta Estufa Izquierda;4;657;340;D;D;D;D;REF-I13;"Puerta batiente 340x657mm; abre afuera izq; luz base 8mm (Y: 108..765)"
+31;Melamina 15 mm;Repisa Bajo Estufa (Entrepaño);1;680;460;D;;;;REF-I14;Entrepaño interior 680x460mm encajonado de Z:20 a Z:480 (tope con marco I15)
+32;Melamina 15 mm;Tira Soporte Repisa Izq. (Pared);2;460;45;D;;;;REF-I15;Listón 460x45mm fijado a pared de concreto (X: 0..15) tras marco I15 (Z: 20..480)
+33;Melamina 15 mm;Amarre Muro Cajonera Sup.;1;670;100;;;;;REF-I16;Listón superior 670x100mm para fijación estructural con chazos a pared
