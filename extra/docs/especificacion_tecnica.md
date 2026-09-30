@@ -1,33 +1,69 @@
-# Especificación Técnica de Carpintería - Cocina Integral
+# Especificación Técnica de Carpintería - Cocina Integral Completa
 
-## 1. Materiales y Criterios Constructivos
-- **Espesor general de tableros:** Melamina de 15 mm en todos los cascos, divisiones, repisas, frentes y fondos de cajón.
+## 1. Materiales y Criterios Constructivos Generales
+- **Espesor general de tableros:** Melamina de 15 mm en cascos, divisiones, repisas, frentes y fondos de cajón.
 - **Sistema de apertura:**
-  - Mueble superior: Puertas con vuelo inferior de 15 mm respecto a la base para tirador integrado (sin jaladera externa).
-  - Mueble inferior: Sistema de perfil Gola de aluminio continuo en "L" bajo cubierta y en "C" intermedio entre gavetas.
-- **Costados y vistas:** Ensamble oculto mediante pernos Minifix / tarugos y tornillería interna. Sin cabezas vistas en laterales exteriores.
-- **Fondo:** Sin trasera completa continua. Se emplean tiras de amarre estructural traseras de 100 mm de altura ancladas con chazos al muro.
+  - *Mueble superior:* Sistema Gola integrado con vuelo inferior de la melamina de 25 mm (`Y = 1475 mm`, cubriendo la base `S14` y base condimentero `S04`). En las puertas sobre campana (`S10A`, `S10B`) se emplea sistema **Push-to-Open (Tip-on)** enrasado a `Y = 1705 mm` con 2 mm de luz para evitar roces con la visera de la campana.
+  - *Mueble inferior:* Sistema Gola de melamina continuo en "L" bajo losa (`I08A`, `I08B`) y en "C" intermedio (`I09A`, `I09B`, `I09C`) entre gavetas.
+- **Herrajes y Bisagras:**
+  - Bisagras cazoleta 35 mm estándar: **20 unidades exactas** en todo el proyecto:
+    - Mueble Inferior: 4 en puertas estufa (`I10A/B`) + 4 en puertas poceta (`I13A/B`) = 8 bisagras.
+    - Mueble Superior: 4 en campana (`S10A/B`) + 4 en alacena (`S16A/B`) + 4 en platero (`S19A/B`) = 12 bisagras.
+  - Correderas telescópicas pesadas:
+    - Mueble Inferior: 2 pares de correderas de 450 mm para gavetas caceroleras.
+    - Mueble Superior: 1 corredera de 300 mm de montaje en piso para el condimentero extraíble.
+- **Fijación a Muro:**
+  - Mueble superior: Tira corrida estructural monolítica de $2210 \times 100 \times 15\text{ mm}$ (`S20`) con fijación ciega superior desde la cubierta `S01` y chazos a pared de concreto/estuco.
+  - Mueble inferior: Amarre superior trasero `I14C` ($670 \times 100 \times 15\text{ mm}$) en torre cajonera; zonas de estufa y poceta diáfanas para mantenimiento directo sobre baldosa.
 
-## 2. Dimensiones y Vanos Mueble Superior (2240 × 650 × 320 mm)
-- **Cubierta superior continua (S01):** 2240 × 320 mm.
-- **Costados y divisiones verticales:** 650 × 320 mm.
-- **Distribución de vanos (Izquierda a Derecha):**
-  1. *Condimentero extraíble (120 mm exterior):* Vano útil interior de 90 mm ($120 - 2 \times 15$).
-  2. *Nicho de campana (600 mm):* Vano útil interior de 600 mm. Puerta abatible superior de 400 mm y nicho libre inferior de 250 mm para campana.
-  3. *Alacena central (720 mm exterior):* Vano interior de 690 mm ($720 - 2 \times 15$).
-  4. *Módulo platero (800 mm exterior):* Al compartir división de 15 mm con la alacena y rematar en lateral derecho exterior de 15 mm, el vano libre interior es de **785 mm** ($2240 - 1440 - 15$).
-     - *Nota técnica:* La pieza S18 (amarre frontal platero) y el kit escurridor deben ajustarse al vano real (785 mm o modularse con doble pared de 15 mm si el kit de escurridor exige estrictamente 770 mm).
+---
 
-## 3. Dimensiones y Mueble Inferior (2100 × 700 × 500 mm en Vano de Concreto)
-- **Mesón de concreto existente:** 2100 × 600 mm sobre poyo ("pollito") embaldosado de 10 cm. Vano libre vertical exacto: 700 mm.
-- **Módulos de carpintería:** Fondo de 500 mm para dejar cámara técnica y retranqueo de 25 mm bajo gotero de losa.
-- **Verticales estructurales unificados (700 mm de alto):** Marcos de concreto (`I15`, `I16`) y costados de cajonera (`I01`, `I02`) miden exactamente $700\text{ mm}$ de alto, apoyando directo en el poyo embaldosado ($Y \in [0, 700]$).
-- **Distribución de módulos:**
-  1. *Zona Estufa (700 mm):* 2 puertas batientes de $657 \times 340\text{ mm}$ ($Y \in [8, 665]$), dejando 8 mm de luz sanitaria al piso cerámico. Repisa interior encajonada de $680 \times 460\text{ mm}$ adosada a pared tras el marco `I15` ($Z \in [20, 480]$). Fondo diáfano sobre muro embaldosado existente (sin listones posteriores).
-  2. *Torre Cajonera Central (700 mm):* Costados autoportantes de $700 \times 500\text{ mm}$ con cajeado Gola L y C.
-     - Gaveta superior (`I04`): frente visto $694 \times 311\text{ mm}$ ($Y \in [354, 665]$), enrasa a $Y = 665\text{ mm}$ con las puertas, solapa 20 mm en Gola L y cubre labio superior de Gola C.
-     - Gaveta inferior (`I06`): frente visto $694 \times 311\text{ mm}$ ($Y \in [8, 319]$), enrasada a 8 mm del piso cerámico, solapa 15 mm sobre el piso de Gola C creando pestaña de agarre y 7 mm sobre base.
-     - Amarres horizontales de cajonera: 3 tiras acostadas de $670 \times 90 \times 15\text{ mm}$ (`I03A1` frontal base como tope físico y sello anti-plagas, `I03A2` trasera base, `I03B1` frontal superior bajo Gola L).
-     - Amarre superior trasero `I14C` ($670 \times 100 \times 15\text{ mm}$) anclado con chazos a pared de concreto.
-     - Cajones interiores (4 laterales de $450 \times 180\text{ mm}$ + 4 testeros de $612 \times 180\text{ mm}$ + 2 fondos reforzados de $642 \times 450\text{ mm}$).
-  3. *Zona Poceta / Lavaplatos (700 mm):* 2 puertas batientes de $657 \times 340\text{ mm}$ ($Y \in [8, 665]$), interior 100% diáfano para tuberías y aseo directo sobre la baldosa. Sin listones posteriores.
+## 2. Resumen de Despiece y Consolidación de Taller (OpenCutList)
+
+### A. Mueble Superior (24 Piezas Físicas / 18 Referencias Consolidadas)
+- Vano total: $2240 \times 650 \times 320\text{ mm}$.
+- Enrasa en $X = 2240\text{ mm}$ con mesón y muro lateral de mocheta.
+- 1 Techo corrido ($2240 \times 320$, `REF-S01`)
+- 2 Costados exteriores vistos ($620 \times 320$, `REF-S02`)
+- 1 Tabique especiero/campana ($320 \times 205$, `REF-S03`)
+- 1 Base fija nicho condimentero ($320 \times 90$, `REF-S04`)
+- 1 Frente exterior condimentero solapado ($230 \times 116$, `REF-S11`)
+- 2 Testeros carrito condimentero ($80 \times 56$, `REF-S05`)
+- 1 Piso elevado carrito condimentero ($270 \times 56$, `REF-S09`)
+- 2 Costados carrito condimentero con faldón ($300 \times 80$, `REF-S10`)
+- 1 Piso gabinete sobre campana ($705 \times 320$, `REF-S06`)
+- 2 Puertas superiores campana ($420 \times 355$, `REF-S07`)
+- 1 Divisor vertical campana/alacena ($620 \times 320$, `REF-S08`)
+- 1 Divisor vertical alacena/platero ($605 \times 320$, `REF-S12`)
+- 1 Base corrida unificada alacena-platero ($1490 \times 320$, `REF-S13`)
+- 1 Repisa intermedia alacena ($688 \times 300$, `REF-S14`)
+- 2 Puertas batientes alacena ($665 \times 351$, `REF-S15`)
+- 1 Repisa intermedia platero ($783 \times 300$, `REF-S16`)
+- 2 Puertas batientes platero ($665 \times 395$, `REF-S17`)
+- 1 Tira de amarre a muro corrida ($2210 \times 100$, `REF-S18`)
+
+### B. Mueble Inferior (32 Piezas Físicas / 15 Referencias Consolidadas)
+- Vano total: $2100 \times 700 \times 500\text{ mm}$ bajo mesón de losa de $600\text{ mm}$ de profundidad.
+- 2 Marcos laterales contra muro de concreto ($700 \times 80$, `REF-I01`)
+- 1 Gola L: Respaldo vertical de fondo ($2100 \times 70$, `REF-I03`)
+- 1 Gola L: Piso de batea y tope de puerta ($2100 \times 45$, `REF-I04`)
+- 2 Costados cajonera cajeados ($700 \times 500$, `REF-I05`)
+- 3 Amarres cajonera horizontales ($670 \times 90$, `REF-I06`)
+- 2 Labios horizontales Gola C ($700 \times 45$, `REF-I07`)
+- 1 Alma vertical Gola C ($700 \times 50$, `REF-I08`)
+- 2 Frentes gaveta Gola cacerolera ($694 \times 311$, `REF-I09`)
+- 4 Laterales de cajón ($450 \times 180$, `REF-I10`)
+- 4 Testeros de cajón ($612 \times 180$, `REF-I11`)
+- 2 Fondos de cajón reforzados 15mm ($642 \times 450$, `REF-I12`)
+- 4 Puertas batientes estufa/poceta ($657 \times 340$, `REF-I13`)
+- 1 Repisa bajo estufa encajonada ($680 \times 460$, `REF-I14`)
+- 2 Tiras soporte repisa bajo estufa ($460 \times 45$, `REF-I15`)
+- 1 Amarre trasero cajonera a muro ($670 \times 100$, `REF-I16`)
+
+---
+
+## 3. Total General del Proyecto
+
+- **Piezas 3D Físicas Modeladas:** 56 piezas (32 inferiores + 24 superiores).
+- **Referencias Consolidadas para Taller:** 33 referencias (15 inferiores + 18 superiores).
+- **Cero Colisiones:** Todas las holguras mecánicas (Gola, bisagras, correderas y pases de tuberías) verificadas al milímetro sin interferencias.
