@@ -604,10 +604,10 @@ export default function CocinaApp() {
     golaCutLosa.position.set(1050, 815, 542.5);
     concreteGroup.add(golaCutLosa);
 
-    // F. Muro Trasero Real (2.44 m de ancho x 2.215 m de alto, Y: 0..2215mm)
-    const murTrasGeo = new THREE.BoxGeometry(2440, 2215, 20);
+    // F. Muro Trasero Real (2.24 m de ancho x 2.215 m de alto, X: 0..2240mm enrasado exacto)
+    const murTrasGeo = new THREE.BoxGeometry(2240, 2215, 20);
     const murTras = new THREE.Mesh(murTrasGeo, murTrasMat);
-    murTras.position.set(1220, 1107.5, -10);
+    murTras.position.set(1120, 1107.5, -10);
     const murTrasEdges = new THREE.LineSegments(
       new THREE.EdgesGeometry(murTrasGeo),
       new THREE.LineBasicMaterial({ color: 0x64748b, transparent: true, opacity: 0.8 })
@@ -615,10 +615,10 @@ export default function CocinaApp() {
     murTras.add(murTrasEdges);
     concreteGroup.add(murTras);
 
-    // G. Cielo Raso de Drywall (Referencia física a Y: 2215mm desde piso real)
-    const ceilingGeo = new THREE.BoxGeometry(2640, 15, 750);
+    // G. Cielo Raso de Drywall (Referencia física a Y: 2215mm, ancho exacto 2.24 m, X: 0..2240mm)
+    const ceilingGeo = new THREE.BoxGeometry(2240, 15, 750);
     const drywallCeiling = new THREE.Mesh(ceilingGeo, murTransMat);
-    drywallCeiling.position.set(1200, 2222.5, 300);
+    drywallCeiling.position.set(1120, 2222.5, 300);
     const ceilingEdges = new THREE.LineSegments(
       new THREE.EdgesGeometry(ceilingGeo),
       new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.6 })
