@@ -298,6 +298,7 @@ export default function CocinaApp() {
   const [selectedPart, setSelectedPart] = useState(null);
   const [filterMod, setFilterMod] = useState('Inferior');
   const [viewMode, setViewMode] = useState('individual'); // 'individual' | 'consolidated'
+  const [projectMaterial, setProjectMaterial] = useState('Melamina 15 mm');
 
   const getInitialCantoState = (part, idx) => {
     if (part.canto === '4 lados') return true;
@@ -994,42 +995,113 @@ export default function CocinaApp() {
   };
 
   const exportCSV = (mode = viewMode) => {
+    const sep = ';';
     if (mode === 'consolidated') {
-      const headers = 'Ref,Modulo,Componente,Cantidad,Largo_mm,Ancho_mm,Espesor_mm,Tapacanto,Area_Total_m2,Metros_Canto_Total_m,Piezas_IDs,Nota\n';
-      const rows = consolidatedParts.map((item) => {
-        const areaM2 = ((item.largo * item.ancho) / 1000000 * item.cant).toFixed(2);
-        let cantoMPerPiece = 0;
-        if (item.cantosCustom) {
-          const lM = item.largo / 1000;
-          const aM = item.ancho / 1000;
-          if (item.cantosCustom[0]) cantoMPerPiece += lM;
-          if (item.cantosCustom[1]) cantoMPerPiece += lM;
-          if (item.cantosCustom[2]) cantoMPerPiece += aM;
-          if (item.cantosCustom[3]) cantoMPerPiece += aM;
-        } else {
-          if (item.canto === '4 lados') cantoMPerPiece = (item.largo * 2 + item.ancho * 2) / 1000;
-          else if (item.canto === 'Superior' || item.canto === 'Frontal') cantoMPerPiece = item.largo / 1000;
-          else if (item.canto === 'Vistos') cantoMPerPiece = (item.largo + item.ancho) / 1000;
-        }
-        const metrosCanto = (cantoMPerPiece * item.cant).toFixed(2);
-        return `${item.refCode},"${item.mod}","${item.name}",${item.cant},${item.largo},${item.ancho},${item.espesor},"${item.canto}",${areaM2},${metrosCanto},"${item.ids.join(' ')}","${item.nota || ''}"`;
+      const headers = [
+        'N',
+        'MATERIAL',
+        'DESCRIPCION',
+        'CANT',
+        'LARGO',
+        'ANCHO',
+        'L1',
+        'L2',
+        'A1',
+        'A2',
+        'PERF_LADO',
+        'PERF_CANT',
+        'RANURA_LADO',
+        'RANURA_DIST',
+        'RANURA_PROF',
+        'RANURA_ES',
+        'REF_INTERNA',
+        'OBSERVACIONES'
+      ].join(sep) + '\n';
+
+      const rows = consolidatedParts.map((item, idx) => {
+        const c = item.cantosCustom || [0, 1, 2, 3].map((i) => getInitialCantoState(item, i));
+        const cL1 = c[0] ? 'D' : '';
+        const cL2 = c[1] ? 'D' : '';
+        const cA1 = c[2] ? 'D' : '';
+        const cA2 = c[3] ? 'D' : '';
+
+        return [
+          idx + 1,
+          `"${projectMaterial}"`,
+          `"${item.name}"`,
+          item.cant,
+          item.largo,
+          item.ancho,
+          cL1,
+          cL2,
+          cA1,
+          cA2,
+          '', // PERF_LADO
+          '', // PERF_CANT
+          '', // RANURA_LADO
+          '', // RANURA_DIST
+          '', // RANURA_PROF
+          '', // RANURA_ES
+          item.refCode || `REF-${idx + 1}`,
+          `"${item.nota || ''}"`
+        ].join(sep);
       }).join('\n');
 
-      const blob = new Blob([headers + rows], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(['\uFEFF' + headers + rows], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
-      link.setAttribute('download', `Despiece_Consolidado_Taller_${filterMod}.csv`);
+      link.setAttribute('download', `Plantilla_Corte_${filterMod}_${projectMaterial.replace(/\s+/g, '_')}.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
     } else {
-      const headers = 'ID,Ref,Modulo,Pieza,Cantidad,Largo_mm,Ancho_mm,Espesor_mm,Tapacanto,Nota\n';
-      const rows = filteredParts.map((p) => {
-        const { largo, ancho, espesor } = getPartPlateDimensions(p);
-        return `${p.id},${p.refCode || ''},"${p.mod}","${p.name}",1,${largo},${ancho},${espesor},"${p.canto}","${p.nota || ''}"`;
+      const headers = [
+        'N',
+        'MATERIAL',
+        'DESCRIPCION',
+        'CANT',
+        'LARGO',
+        'ANCHO',
+        'L1',
+        'L2',
+        'A1',
+        'A2',
+        'PERF_LADO',
+        'PERF_CANT',
+        'RANURA_LADO',
+        'RANURA_DIST',
+        'RANURA_PROF',
+        'RANURA_ES',
+        'ID_PIEZA',
+        'OBSERVACIONES'
+      ].join(sep) + '\n';
+
+      const rows = filteredParts.map((p, idx) => {
+        const { largo, ancho } = getPartPlateDimensions(p);
+        const c = p.cantosCustom || [0, 1, 2, 3].map((i) => getInitialCantoState(p, i));
+        return [
+          idx + 1,
+          `"${projectMaterial}"`,
+          `"${p.name}"`,
+          1,
+          largo,
+          ancho,
+          c[0] ? 'D' : '',
+          c[1] ? 'D' : '',
+          c[2] ? 'D' : '',
+          c[3] ? 'D' : '',
+          '',
+          '',
+          '',
+          '',
+          '',
+          '',
+          p.id,
+          `"${p.nota || ''}"`
+        ].join(sep);
       }).join('\n');
 
-      const blob = new Blob([headers + rows], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(['\uFEFF' + headers + rows], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
       link.setAttribute('download', `Despiece_Individual_${filterMod}.csv`);
@@ -1037,6 +1109,138 @@ export default function CocinaApp() {
       link.click();
       document.body.removeChild(link);
     }
+  };
+
+  const printOfficialSheet = () => {
+    const printWin = window.open('', '_blank');
+    if (!printWin) return;
+
+    const rowsHtml = consolidatedParts.map((item, idx) => {
+      const c = item.cantosCustom || [0, 1, 2, 3].map((i) => getInitialCantoState(item, i));
+      return `
+        <tr>
+          <td style="text-align:center; font-weight:bold;">${idx + 1}</td>
+          <td>${projectMaterial}</td>
+          <td><strong>${item.name}</strong></td>
+          <td style="text-align:center; font-weight:bold;">${item.cant}</td>
+          <td style="text-align:right;">${item.largo}</td>
+          <td style="text-align:right;">${item.ancho}</td>
+          <td style="text-align:center; font-weight:${c[0] ? 'bold' : 'normal'}; background:${c[0] ? '#f1f5f9' : '#fff'};">${c[0] ? 'D' : ''}</td>
+          <td style="text-align:center; font-weight:${c[1] ? 'bold' : 'normal'}; background:${c[1] ? '#f1f5f9' : '#fff'};">${c[1] ? 'D' : ''}</td>
+          <td style="text-align:center; font-weight:${c[2] ? 'bold' : 'normal'}; background:${c[2] ? '#f1f5f9' : '#fff'};">${c[2] ? 'D' : ''}</td>
+          <td style="text-align:center; font-weight:${c[3] ? 'bold' : 'normal'}; background:${c[3] ? '#f1f5f9' : '#fff'};">${c[3] ? 'D' : ''}</td>
+          <td style="text-align:center;"></td>
+          <td style="text-align:center;"></td>
+          <td style="text-align:center;"></td>
+          <td style="text-align:center;"></td>
+          <td style="text-align:center;"></td>
+          <td style="text-align:center;"></td>
+          <td style="font-size:0.7rem; color:#475569;"><span style="color:#0f172a; font-weight:bold;">[${item.refCode || 'REF'}]</span> ${item.nota || ''}</td>
+        </tr>
+      `;
+    }).join('');
+
+    const totalPiezas = consolidatedParts.reduce((acc, it) => acc + it.cant, 0);
+
+    printWin.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <title>Plantilla Oficial de Corte - ${filterMod}</title>
+        <style>
+          @page { size: landscape; margin: 10mm; }
+          body { font-family: 'Segoe UI', Arial, sans-serif; margin: 15px; color: #0f172a; font-size: 11px; }
+          .header-box { border: 2px solid #0f172a; padding: 10px 14px; margin-bottom: 12px; background: #ffffff; }
+          .header-title { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px; margin-bottom: 8px; }
+          .header-title h1 { margin: 0; font-size: 18px; text-transform: uppercase; letter-spacing: 0.5px; }
+          .meta-table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+          .meta-table td { padding: 3px 6px; border: 1px solid #cbd5e1; }
+          .meta-label { font-weight: bold; background: #f8fafc; width: 13%; }
+          table.main-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 10.5px; }
+          table.main-table th, table.main-table td { border: 1px solid #0f172a; padding: 3px 5px; }
+          table.main-table th { background: #f1f5f9; font-weight: bold; text-align: center; }
+          .th-group { background: #e2e8f0; font-size: 10px; letter-spacing: 0.5px; }
+          .legend { font-size: 9.5px; color: #475569; line-height: 1.4; border-top: 1px dashed #cbd5e1; padding-top: 6px; }
+          @media print {
+            body { margin: 0; }
+          }
+        </style>
+      </head>
+      <body>
+        <div class="header-box">
+          <div class="header-title">
+            <div>
+              <h1>PLANILLA DE DESPIECE Y CORTE PROFESIONAL</h1>
+              <div style="font-size: 11px; color: #475569;">Proyecto: Cocina Integral Monolítica | Módulo: <strong>${filterMod}</strong></div>
+            </div>
+            <div style="text-align: right; font-size: 11px;">
+              <div>Fecha: <strong>${new Date().toLocaleDateString('es-CO')}</strong></div>
+              <div>Total: <strong>${totalPiezas} piezas (${consolidatedParts.length} referencias)</strong></div>
+            </div>
+          </div>
+          <table class="meta-table">
+            <tr>
+              <td class="meta-label">CLIENTE:</td>
+              <td style="width: 37%;">Proyecto Residencial</td>
+              <td class="meta-label">CELULAR:</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td class="meta-label">MATERIAL:</td>
+              <td><strong>${projectMaterial}</strong></td>
+              <td class="meta-label">FIRMA CLIENTE:</td>
+              <td style="border-bottom: 1px solid #000;"></td>
+            </tr>
+          </table>
+        </div>
+
+        <table class="main-table">
+          <thead>
+            <tr>
+              <th rowspan="2" style="width: 25px;">N</th>
+              <th rowspan="2" style="width: 14%;">MATERIAL</th>
+              <th rowspan="2" style="width: 20%;">DESCRIPCION</th>
+              <th colspan="3" class="th-group">PIEZAS A CORTAR</th>
+              <th colspan="4" class="th-group">CANTOS</th>
+              <th colspan="2" class="th-group">PERFORACIONES</th>
+              <th colspan="4" class="th-group">RANURAS</th>
+              <th rowspan="2">OBSERVACIONES</th>
+            </tr>
+            <tr>
+              <th style="width: 35px;">CANT</th>
+              <th style="width: 45px;">LARGO</th>
+              <th style="width: 45px;">ANCHO</th>
+              <th style="width: 25px;">L1</th>
+              <th style="width: 25px;">L2</th>
+              <th style="width: 25px;">A1</th>
+              <th style="width: 25px;">A2</th>
+              <th style="width: 32px;">LADO</th>
+              <th style="width: 32px;">CANT</th>
+              <th style="width: 32px;">LADO</th>
+              <th style="width: 32px;">DIST</th>
+              <th style="width: 32px;">PROF</th>
+              <th style="width: 32px;">ES</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rowsHtml}
+          </tbody>
+        </table>
+
+        <div class="legend">
+          <strong>Convenciones de Taller:</strong><br/>
+          • <strong>CANTOS:</strong> L1 y L2 (cantos a lo largo de la veta) | A1 y A2 (cantos a lo ancho). Valor <strong>D</strong> = Canto Delgado (0.5 mm) | Valor <strong>G</strong> = Canto Grueso (2.0 mm) | Vacío = Sin canto.<br/>
+          • <strong>RANURAS:</strong> LADO = borde fresado (L1/L2/A1/A2); <strong>DIST</strong> = distancia desde el borde exterior al inicio de la ranura; <strong>PROF</strong> = profundidad que entra la fresa (6-8 mm estándar); <strong>ES</strong> = espesor/ancho de la fresa (3.5-4 mm para fondo de 3 mm).<br/>
+          • <strong>PERFORACIONES:</strong> LADO = cara/borde a perforar; CANT = número de cazoletas para bisagras (35 mm).
+        </div>
+
+        <script>
+          window.onload = function() { window.print(); }
+        </script>
+      </body>
+      </html>
+    `);
+    printWin.document.close();
   };
 
   return (
@@ -1465,27 +1669,72 @@ export default function CocinaApp() {
             ))}
           </div>
 
-          {/* Botón de Descarga CSV adaptado al modo activo */}
-          <button
-            onClick={() => exportCSV(viewMode)}
-            style={{
-              width: '100%',
-              padding: '8px',
-              background: '#059669',
-              color: 'white',
-              border: 'none',
-              borderRadius: '6px',
-              cursor: 'pointer',
-              fontWeight: 'bold',
-              fontSize: '0.8rem',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '6px'
-            }}
-          >
-            <span>⬇️</span> Descargar {viewMode === 'consolidated' ? 'Despiece Taller (.CSV)' : 'Despiece Individual (.CSV)'}
-          </button>
+          {/* Campo editable de Material para Taller */}
+          <div style={{ marginBottom: '8px' }}>
+            <label style={{ fontSize: '0.66rem', color: '#94a3b8', display: 'block', marginBottom: '3px' }}>
+              Material de corte (editable):
+            </label>
+            <input
+              type="text"
+              value={projectMaterial}
+              onChange={(e) => setProjectMaterial(e.target.value)}
+              placeholder="Ej: Melamina 15 mm"
+              style={{
+                width: '100%',
+                padding: '6px 8px',
+                background: '#1e293b',
+                border: '1px solid #334155',
+                borderRadius: '5px',
+                color: '#f8fafc',
+                fontSize: '0.74rem',
+                boxSizing: 'border-box'
+              }}
+            />
+          </div>
+
+          {/* Botones de Descarga CSV y Planilla Oficial PDF */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+            <button
+              onClick={() => exportCSV(viewMode)}
+              style={{
+                padding: '9px 6px',
+                background: '#059669',
+                color: 'white',
+                border: 'none',
+                borderRadius: '6px',
+                cursor: 'pointer',
+                fontWeight: 'bold',
+                fontSize: '0.74rem',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '4px'
+              }}
+              title="Descargar plantilla compatible con Excel / Centros de corte (.CSV)"
+            >
+              <span>⬇️</span> Excel (.CSV)
+            </button>
+            <button
+              onClick={printOfficialSheet}
+              style={{
+                padding: '9px 6px',
+                background: '#0284c7',
+                color: 'white',
+                border: 'none',
+                borderRadius: '6px',
+                cursor: 'pointer',
+                fontWeight: 'bold',
+                fontSize: '0.74rem',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '4px'
+              }}
+              title="Abrir plantilla oficial formateada para imprimir o guardar como PDF"
+            >
+              <span>📄</span> Planilla / PDF
+            </button>
+          </div>
 
           {/* FICHA TÉCNICA DE DETALLE Y CANTOS (INTEGRADA EN EL PANEL LATERAL) */}
           {selectedPart && (
