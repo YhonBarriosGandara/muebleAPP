@@ -10,7 +10,7 @@
     - Mueble Inferior: 4 en puertas estufa (`I10A/B`) + 4 en puertas poceta (`I13A/B`) = 8 bisagras.
     - Mueble Superior: 4 en campana (`S10A/B`) + 4 en alacena (`S16A/B`) + 4 en platero (`S19A/B`) = 12 bisagras.
   - Correderas telescópicas pesadas:
-    - Mueble Inferior: 2 pares de correderas de 450 mm para gavetas caceroleras.
+    - Mueble Inferior: 2 pares de correderas de 500 mm para gavetas caceroleras.
     - Mueble Superior: 1 corredera de 300 mm de montaje en piso para el condimentero extraíble.
 - **Fijación a Muro:**
   - Mueble superior: Tira corrida estructural monolítica de $2210 \times 100 \times 15\text{ mm}$ (`S20`) con fijación ciega superior desde la cubierta `S01` y chazos a pared de concreto/estuco.
@@ -36,25 +36,25 @@
 - 1 Divisor vertical campana/alacena ($620 \times 320$, `REF-S08`)
 - 1 Divisor vertical alacena/platero ($605 \times 320$, `REF-S12`)
 - 1 Base corrida unificada alacena-platero ($1490 \times 320$, `REF-S13`)
-- 1 Repisa intermedia alacena ($688 \times 300$, `REF-S14`)
-- 2 Puertas batientes alacena ($665 \times 351$, `REF-S15`)
-- 1 Repisa intermedia platero ($783 \times 300$, `REF-S16`)
-- 2 Puertas batientes platero ($665 \times 395$, `REF-S17`)
+- 1 Repisa intermedia alacena ($708 \times 300$, `REF-S14`)
+- 2 Puertas batientes alacena ($665 \times 361$, `REF-S15`)
+- 1 Repisa intermedia platero ($763 \times 300$, `REF-S16`)
+- 2 Puertas batientes platero ($665 \times 385$, `REF-S17`)
 - 1 Tira de amarre a muro corrida ($2210 \times 100$, `REF-S18`)
 
 ### B. Mueble Inferior (32 Piezas Físicas / 15 Referencias Consolidadas)
-- Vano total: $2100 \times 700 \times 500\text{ mm}$ bajo mesón de losa de $600\text{ mm}$ de profundidad.
+- Vano total: $2100 \times 700 \times 540\text{ mm}$ bajo mesón de losa de $600\text{ mm}$ de profundidad.
 - 2 Marcos laterales contra muro de concreto ($700 \times 80$, `REF-I01`)
 - 1 Gola L: Respaldo vertical de fondo ($2100 \times 70$, `REF-I03`)
 - 1 Gola L: Piso de batea y tope de puerta ($2100 \times 45$, `REF-I04`)
-- 2 Costados cajonera cajeados ($700 \times 500$, `REF-I05`)
+- 2 Costados cajonera cajeados ($700 \times 540$, `REF-I05`)
 - 3 Amarres cajonera horizontales ($670 \times 90$, `REF-I06`)
 - 2 Labios horizontales Gola C ($700 \times 45$, `REF-I07`)
 - 1 Alma vertical Gola C ($700 \times 50$, `REF-I08`)
 - 2 Frentes gaveta Gola cacerolera ($694 \times 311$, `REF-I09`)
-- 4 Laterales de cajón ($450 \times 180$, `REF-I10`)
+- 4 Laterales de cajón ($500 \times 180$, `REF-I10`)
 - 4 Testeros de cajón ($612 \times 180$, `REF-I11`)
-- 2 Fondos de cajón reforzados 15mm ($642 \times 450$, `REF-I12`)
+- 2 Fondos de cajón reforzados 15mm ($642 \times 500$, `REF-I12`)
 - 4 Puertas batientes estufa/poceta ($657 \times 340$, `REF-I13`)
 - 1 Repisa bajo estufa encajonada ($680 \times 460$, `REF-I14`)
 - 2 Tiras soporte repisa bajo estufa ($460 \times 45$, `REF-I15`)
@@ -76,11 +76,11 @@
   - Módulo Inferior: 32 piezas individuales = 32 piezas en 15 referencias consolidadas.
     - 4 Puertas batientes unificadas (`REF-I13`, 657 × 340 mm, canteadas en sus 4 lados).
     - 2 Frentes de gaveta cacerolera (`REF-I09`, 694 × 311 mm, canteadas en sus 4 lados).
-    - 2 Fondos de cajón reforzados en melamina maciza de 15 mm (`REF-I12`, 642 × 450 mm).
+    - 2 Fondos de cajón reforzados en melamina maciza de 15 mm (`REF-I12`, 642 × 500 mm).
   - Módulo Superior: 24 piezas individuales = 24 piezas en 18 referencias consolidadas.
     - 2 Puertas campana (`REF-S07`, 420 × 355 mm, canteadas en sus 4 lados).
-    - 2 Puertas alacena (`REF-S15`, 665 × 351 mm, canteadas en sus 4 lados).
-    - 2 Puertas platero (`REF-S17`, 665 × 395 mm, canteadas en sus 4 lados).
+    - 2 Puertas alacena (`REF-S15`, 665 × 361 mm, canteadas en sus 4 lados).
+    - 2 Puertas platero (`REF-S17`, 665 × 385 mm, canteadas en sus 4 lados).
     - 1 Frente condimentero solapado (`REF-S11`, 230 × 116 mm, canteado en sus 4 lados).
   - **Total Proyecto:** 56 piezas físicas exactas.
 - **Archivos de Producción Listos:**

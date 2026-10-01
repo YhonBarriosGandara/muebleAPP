@@ -41,16 +41,17 @@
 ### C. Alacena Central y Platero con Base Corrida Unificada (X: 735..2225 mm)
 - **Base Corrida Enteriza (`S14` - REF-S13):**
   - Pieza única de $1490 \times 320 \times 15\text{ mm}$ a $Y = 1500..1515\text{ mm}$.
-  - Soporta simultáneamente la alacena central ($690\text{ mm}$ vano) y el platero ($785\text{ mm}$ vano).
-  - El divisor intermedio `S13` asienta directamente sobre esta base con una altura de $605\text{ mm}$ ($Y \in [1515, 2120\text{ mm}]$).
-- **Alacena Central (Vano 690 mm):**
-  - Repisa intermedia regulable (`S15` - REF-S14): $688 \times 300 \times 15\text{ mm}$ con pitones.
-  - Puertas batientes (`S16A`, `S16B` - REF-S15): 2 puertas de $665 \times 351 \times 15\text{ mm}$ ($Y \in [1475, 2140\text{ mm}]$).
+  - Soporta simultáneamente la alacena central ($710\text{ mm}$ vano) y el platero ($765\text{ mm}$ vano).
+  - El divisor intermedio `S13` asienta directamente sobre esta base con una altura de $605\text{ mm}$ ($Y \in [1515, 2120\text{ mm}]$) posicionado en $X \in [1445, 1460\text{ mm}]$.
+- **Alacena Central (Vano 710 mm):**
+  - Repisa intermedia regulable (`S15` - REF-S14): $708 \times 300 \times 15\text{ mm}$ con pitones.
+  - Puertas batientes (`S16A`, `S16B` - REF-S15): 2 puertas de $665 \times 361 \times 15\text{ mm}$ ($Y \in [1475, 2140\text{ mm}]$).
   - Vuelo inferior de $25\text{ mm}$ bajo la base `S14` para tirador Gola integrado.
   - Solape de $7.5\text{ mm}$ (semicodo) sobre divisores `S12` y `S13`, con $3\text{ mm}$ de luz central entre puertas.
-- **Módulo Platero sobre Poceta (Vano 785 mm):**
-  - Repisa interior de vajilla (`S21` - REF-S16): $783 \times 300 \times 15\text{ mm}$.
-  - Puertas batientes (`S19A`, `S19B` - REF-S17): 2 puertas de $665 \times 395 \times 15\text{ mm}$ ($Y \in [1475, 2140\text{ mm}]$).
+- **Módulo Platero sobre Poceta (Vano 765 mm):**
+  - Vano interno libre de $765\text{ mm}$ calibrado exactamente para compatibilidad con herraje escurridor empotrable de acero inoxidable de $80\text{ cm}$ (rango requerido por herraje: $740\text{ a }770\text{ mm}$).
+  - Repisa interior de vajilla / entrepaño alternativo (`S21` - REF-S16): $763 \times 300 \times 15\text{ mm}$.
+  - Puertas batientes (`S19A`, `S19B` - REF-S17): 2 puertas de $665 \times 385 \times 15\text{ mm}$ ($Y \in [1475, 2140\text{ mm}]$).
   - Vuelo inferior de $25\text{ mm}$ bajo la base `S14` para tirador Gola integrado.
   - 4 bisagras estándar de cazoleta $35\text{ mm}$.
 
@@ -73,8 +74,8 @@
 | **REF-S08** | Divisor Campana / Alacena | 1 | 620 | 320 | 15 | Frontal | Costado divisorio `S12` con bocao $100 \times 15\text{ mm}$ |
 | **REF-S12** | Divisor Alacena / Platero | 1 | 605 | 320 | 15 | Frontal | Costado `S13` sobre base corrida con bocao |
 | **REF-S13** | Base Corrida Inferior | 1 | 1490 | 320 | 15 | Frontal | Piso enterizo para Alacena y Platero |
-| **REF-S14** | Repisa Intermedia Alacena | 1 | 688 | 300 | 15 | Frontal | Entrepaño regulable con pitones |
-| **REF-S15** | Puertas Alacena Superior | 2 | 665 | 351 | 15 | 4 lados | Batientes alacena con vuelo Gola de 25mm |
-| **REF-S16** | Repisa Intermedia Platero | 1 | 783 | 300 | 15 | Frontal | Entrepaño para vajilla / vasos |
-| **REF-S17** | Puertas Platero Superior | 2 | 665 | 395 | 15 | 4 lados | Batientes platero con vuelo Gola de 25mm |
+| **REF-S14** | Repisa Intermedia Alacena | 1 | 708 | 300 | 15 | Frontal | Entrepaño regulable con pitones |
+| **REF-S15** | Puertas Alacena Superior | 2 | 665 | 361 | 15 | 4 lados | Batientes alacena con vuelo Gola de 25mm |
+| **REF-S16** | Repisa Intermedia Platero | 1 | 763 | 300 | 15 | Frontal | Entrepaño para vajilla / vasos |
+| **REF-S17** | Puertas Platero Superior | 2 | 665 | 385 | 15 | 4 lados | Batientes platero con vuelo Gola de 25mm |
 | **REF-S18** | Tira Amarre a Muro Corrida | 1 | 2210 | 100 | 15 | Sin canto | Listón estructural corrido bajo cubierta |
