@@ -289,6 +289,199 @@ function createGreyMarbleTexture() {
   return texture;
 }
 
+// Clasificador de frentes vistos (puertas, frentes de gaveta y condimentero)
+const isPieceFront = (p) => {
+  if (!p) return false;
+  const frontRefs = ['REF-I09', 'REF-I13', 'REF-S07', 'REF-S11', 'REF-S15', 'REF-S17'];
+  if (p.refCode && frontRefs.includes(p.refCode)) return true;
+  if (p.id && (
+    p.id.startsWith('I04') || p.id.startsWith('I06') ||
+    p.id.startsWith('I10') || p.id.startsWith('I13') ||
+    p.id.startsWith('S05A') || p.id.startsWith('S10') ||
+    p.id.startsWith('S16') || p.id.startsWith('S19')
+  )) return true;
+  return false;
+};
+
+// Generador procedural de texturas de melamina en canvas (mate, satinada y veta madera)
+function createMelamineTexture(type, colorHex) {
+  if (typeof document === 'undefined') return null;
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = colorHex;
+  ctx.fillRect(0, 0, 512, 512);
+
+  if (type === 'wood-rovere') {
+    ctx.fillStyle = '#78461e';
+    for (let i = 0; i < 350; i++) {
+      const x = Math.random() * 512;
+      const y = Math.random() * 512;
+      ctx.globalAlpha = 0.03 + Math.random() * 0.06;
+      ctx.fillRect(x, y, 1 + Math.random() * 2, 25 + Math.random() * 120);
+    }
+    ctx.strokeStyle = '#5a3110';
+    for (let l = 0; l < 25; l++) {
+      const x = Math.random() * 512;
+      ctx.beginPath();
+      ctx.lineWidth = 0.6 + Math.random() * 1.0;
+      ctx.globalAlpha = 0.05 + Math.random() * 0.06;
+      ctx.moveTo(x, 0);
+      ctx.bezierCurveTo(x + (Math.random() - 0.5) * 12, 170, x + (Math.random() - 0.5) * 12, 340, x + (Math.random() - 0.5) * 10, 512);
+      ctx.stroke();
+    }
+  } else if (type === 'wood-nogal') {
+    ctx.fillStyle = '#26180f';
+    for (let i = 0; i < 400; i++) {
+      const x = Math.random() * 512;
+      const y = Math.random() * 512;
+      ctx.globalAlpha = 0.04 + Math.random() * 0.08;
+      ctx.fillRect(x, y, 1 + Math.random() * 1.5, 30 + Math.random() * 140);
+    }
+    ctx.strokeStyle = '#180e09';
+    for (let l = 0; l < 30; l++) {
+      const x = Math.random() * 512;
+      ctx.beginPath();
+      ctx.lineWidth = 0.5 + Math.random() * 1.2;
+      ctx.globalAlpha = 0.06 + Math.random() * 0.07;
+      ctx.moveTo(x, 0);
+      ctx.bezierCurveTo(x + (Math.random() - 0.5) * 15, 170, x + (Math.random() - 0.5) * 15, 340, x + (Math.random() - 0.5) * 12, 512);
+      ctx.stroke();
+    }
+  } else {
+    ctx.fillStyle = '#ffffff';
+    for (let i = 0; i < 350; i++) {
+      const x = Math.random() * 512;
+      const y = Math.random() * 512;
+      ctx.globalAlpha = 0.018;
+      ctx.fillRect(x, y, 2, 2);
+    }
+    ctx.fillStyle = '#000000';
+    for (let i = 0; i < 350; i++) {
+      const x = Math.random() * 512;
+      const y = Math.random() * 512;
+      ctx.globalAlpha = 0.018;
+      ctx.fillRect(x, y, 2, 2);
+    }
+  }
+
+  ctx.globalAlpha = 1.0;
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(1, 1);
+  return texture;
+}
+
+// Catálogo interactivo de temas para la cocina
+const MELAMINE_THEMES = [
+  // ================= BICOLOR / COMBINADOS =================
+  {
+    id: 'bicolor-grafito',
+    category: 'bicolor',
+    name: 'Grafito & Blanco',
+    subtitle: 'Frentes Gris Grafito + Casco Blanco Glacial',
+    tag: 'Recomendado',
+    front: { name: 'Gris Grafito Mate', hex: '#334155', colorNum: 0x334155, textureType: 'matte', roughness: 0.45, metalness: 0.05 },
+    carcass: { name: 'Blanco Glacial', hex: '#f1f5f9', colorNum: 0xf1f5f9, textureType: 'satin-white', roughness: 0.35, metalness: 0.02 },
+    defaultMaterialText: 'Melamina Bicolor Grafito / Blanco 15 mm'
+  },
+  {
+    id: 'bicolor-negro',
+    category: 'bicolor',
+    name: 'Negro Mate & Blanco',
+    subtitle: 'Frentes Negro Carbono + Casco Blanco Glacial',
+    tag: 'Moderno',
+    front: { name: 'Negro Carbono', hex: '#1e293b', colorNum: 0x1e293b, textureType: 'matte-black', roughness: 0.5, metalness: 0.04 },
+    carcass: { name: 'Blanco Glacial', hex: '#f1f5f9', colorNum: 0xf1f5f9, textureType: 'satin-white', roughness: 0.35, metalness: 0.02 },
+    defaultMaterialText: 'Melamina Bicolor Negro Mate / Blanco 15 mm'
+  },
+  {
+    id: 'bicolor-humo',
+    category: 'bicolor',
+    name: 'Gris Humo & Blanco',
+    subtitle: 'Frentes Gris Ceniza + Casco Blanco Glacial',
+    tag: 'Equilibrado',
+    front: { name: 'Gris Humo Suave', hex: '#64748b', colorNum: 0x64748b, textureType: 'matte', roughness: 0.4, metalness: 0.04 },
+    carcass: { name: 'Blanco Glacial', hex: '#f1f5f9', colorNum: 0xf1f5f9, textureType: 'satin-white', roughness: 0.35, metalness: 0.02 },
+    defaultMaterialText: 'Melamina Bicolor Gris Humo / Blanco 15 mm'
+  },
+  {
+    id: 'bicolor-rovere',
+    category: 'bicolor',
+    name: 'Roble Miel & Blanco',
+    subtitle: 'Frentes Madera Rovere + Casco Blanco Glacial',
+    tag: 'Nórdico',
+    front: { name: 'Roble Rovere Cálido', hex: '#a26e3f', colorNum: 0xa26e3f, textureType: 'wood-rovere', roughness: 0.55, metalness: 0.02 },
+    carcass: { name: 'Blanco Glacial', hex: '#f1f5f9', colorNum: 0xf1f5f9, textureType: 'satin-white', roughness: 0.35, metalness: 0.02 },
+    defaultMaterialText: 'Melamina Bicolor Rovere / Blanco 15 mm'
+  },
+  {
+    id: 'bicolor-nogal',
+    category: 'bicolor',
+    name: 'Nogal Oscuro & Blanco',
+    subtitle: 'Frentes Madera Nogal + Casco Blanco Glacial',
+    tag: 'Elegante',
+    front: { name: 'Nogal Ceniza', hex: '#4e382b', colorNum: 0x4e382b, textureType: 'wood-nogal', roughness: 0.5, metalness: 0.02 },
+    carcass: { name: 'Blanco Glacial', hex: '#f1f5f9', colorNum: 0xf1f5f9, textureType: 'satin-white', roughness: 0.35, metalness: 0.02 },
+    defaultMaterialText: 'Melamina Bicolor Nogal / Blanco 15 mm'
+  },
+
+  // ================= MONOCROMÁTICO / COLOR ÚNICO =================
+  {
+    id: 'mono-blanco',
+    category: 'unicolor',
+    name: 'Blanco Glacial Total',
+    subtitle: 'Todo el mueble en Blanco Mate uniforme',
+    tag: 'Luminoso',
+    front: { name: 'Blanco Glacial', hex: '#f1f5f9', colorNum: 0xf1f5f9, textureType: 'satin-white', roughness: 0.35, metalness: 0.02 },
+    carcass: { name: 'Blanco Glacial', hex: '#f1f5f9', colorNum: 0xf1f5f9, textureType: 'satin-white', roughness: 0.35, metalness: 0.02 },
+    defaultMaterialText: 'Melamina Blanca Glacial 15 mm'
+  },
+  {
+    id: 'mono-rovere',
+    category: 'unicolor',
+    name: 'Roble Rovere Total',
+    subtitle: 'Todo el mueble en Madera Rovere Miel',
+    tag: 'Cálido',
+    front: { name: 'Roble Rovere Cálido', hex: '#a26e3f', colorNum: 0xa26e3f, textureType: 'wood-rovere', roughness: 0.55, metalness: 0.02 },
+    carcass: { name: 'Roble Rovere Cálido', hex: '#a26e3f', colorNum: 0xa26e3f, textureType: 'wood-rovere', roughness: 0.55, metalness: 0.02 },
+    defaultMaterialText: 'Melamina Roble Rovere 15 mm'
+  },
+  {
+    id: 'mono-nogal',
+    category: 'unicolor',
+    name: 'Nogal Oscuro Total',
+    subtitle: 'Todo el mueble en Madera Nogal Ceniza',
+    tag: 'Boutique',
+    front: { name: 'Nogal Ceniza', hex: '#4e382b', colorNum: 0x4e382b, textureType: 'wood-nogal', roughness: 0.5, metalness: 0.02 },
+    carcass: { name: 'Nogal Ceniza', hex: '#4e382b', colorNum: 0x4e382b, textureType: 'wood-nogal', roughness: 0.5, metalness: 0.02 },
+    defaultMaterialText: 'Melamina Nogal Ceniza 15 mm'
+  },
+  {
+    id: 'mono-grafito',
+    category: 'unicolor',
+    name: 'Gris Grafito Total',
+    subtitle: 'Todo el mueble en Gris Grafito Plomo',
+    tag: 'Industrial',
+    front: { name: 'Gris Grafito Mate', hex: '#334155', colorNum: 0x334155, textureType: 'matte', roughness: 0.45, metalness: 0.05 },
+    carcass: { name: 'Gris Grafito Mate', hex: '#334155', colorNum: 0x334155, textureType: 'matte', roughness: 0.45, metalness: 0.05 },
+    defaultMaterialText: 'Melamina Gris Grafito 15 mm'
+  },
+  {
+    id: 'mono-negro',
+    category: 'unicolor',
+    name: 'Total Black Mate',
+    subtitle: 'Todo el mueble en Negro Carbono Profundo',
+    tag: 'Vanguardia',
+    front: { name: 'Negro Carbono', hex: '#1e293b', colorNum: 0x1e293b, textureType: 'matte-black', roughness: 0.5, metalness: 0.04 },
+    carcass: { name: 'Negro Carbono', hex: '#1e293b', colorNum: 0x1e293b, textureType: 'matte-black', roughness: 0.5, metalness: 0.04 },
+    defaultMaterialText: 'Melamina Negro Carbono 15 mm'
+  }
+];
+
 export default function CocinaApp() {
   const mountRef = useRef(null);
 
@@ -299,7 +492,34 @@ export default function CocinaApp() {
   const [selectedPart, setSelectedPart] = useState(null);
   const [filterMod, setFilterMod] = useState('Inferior');
   const [viewMode, setViewMode] = useState('individual'); // 'individual' | 'consolidated'
-  const [projectMaterial, setProjectMaterial] = useState('Melamina 15 mm');
+  const [projectMaterial, setProjectMaterial] = useState('Melamina Bicolor Grafito / Blanco 15 mm');
+  const [currentThemeId, setCurrentThemeId] = useState('bicolor-grafito');
+  const [themeCategory, setThemeCategory] = useState('bicolor'); // 'bicolor' | 'unicolor'
+  const [themePickerOpen, setThemePickerOpen] = useState(false);
+  const texturesRef = useRef({});
+
+  const activeTheme = useMemo(() => {
+    return MELAMINE_THEMES.find((t) => t.id === currentThemeId) || MELAMINE_THEMES[0];
+  }, [currentThemeId]);
+
+  const filteredThemes = useMemo(() => {
+    return MELAMINE_THEMES.filter((t) => t.category === themeCategory);
+  }, [themeCategory]);
+
+  const handleSelectTheme = (theme) => {
+    setCurrentThemeId(theme.id);
+    setProjectMaterial(theme.defaultMaterialText);
+  };
+
+  useEffect(() => {
+    texturesRef.current = {
+      'wood-rovere': createMelamineTexture('wood-rovere', '#a26e3f'),
+      'wood-nogal': createMelamineTexture('wood-nogal', '#4e382b'),
+      'satin-white': createMelamineTexture('satin-white', '#f1f5f9'),
+      'matte': createMelamineTexture('matte', '#334155'),
+      'matte-black': createMelamineTexture('matte-black', '#1e293b')
+    };
+  }, []);
 
   const getInitialCantoState = (part, idx) => {
     if (part.canto === '4 lados') return true;
@@ -922,9 +1142,11 @@ export default function CocinaApp() {
     };
   }, []);
 
-  // Actualización reactiva de materiales (resaltado en rojo y rayos X)
+  // Actualización reactiva de materiales (temas de acabado, texturas, resaltado en rojo y rayos X)
   useEffect(() => {
     if (!meshesRef.current.length) return;
+
+    const currentTheme = MELAMINE_THEMES.find((t) => t.id === currentThemeId) || MELAMINE_THEMES[0];
 
     meshesRef.current.forEach(({ mesh, part }) => {
       const isSelected = selectedPart && (
@@ -932,13 +1154,60 @@ export default function CocinaApp() {
         (selectedPart.ids && selectedPart.ids.includes(part.id))
       );
 
-      mesh.material.color.setHex(isSelected ? 0xff0000 : (part.canto === 'Aluminio' ? 0xe2e8f0 : part.col));
-      if (mesh.material.emissive) {
-        mesh.material.emissive.setHex(isSelected ? 0x660000 : 0x000000);
+      const isAlu = part.canto === 'Aluminio';
+      const isFront = isPieceFront(part);
+      const styleConfig = isFront ? currentTheme.front : currentTheme.carcass;
+
+      if (isSelected) {
+        mesh.material.color.setHex(0xff0000);
+        if (mesh.material.emissive) mesh.material.emissive.setHex(0x660000);
+        mesh.material.roughness = 0.4;
+        mesh.material.metalness = 0.1;
+        if (mesh.material.map) {
+          mesh.material.map = null;
+          mesh.material.needsUpdate = true;
+        }
+      } else if (isAlu) {
+        mesh.material.color.setHex(0xe2e8f0);
+        if (mesh.material.emissive) mesh.material.emissive.setHex(0x000000);
+        mesh.material.roughness = 0.15;
+        mesh.material.metalness = 0.95;
+        if (mesh.material.map) {
+          mesh.material.map = null;
+          mesh.material.needsUpdate = true;
+        }
+      } else {
+        mesh.material.color.setHex(styleConfig.colorNum);
+        if (mesh.material.emissive) mesh.material.emissive.setHex(0x000000);
+        mesh.material.roughness = styleConfig.roughness;
+        mesh.material.metalness = styleConfig.metalness;
+
+        const tex = texturesRef.current ? texturesRef.current[styleConfig.textureType] : null;
+        if (tex && mesh.material.map !== tex) {
+          mesh.material.map = tex;
+          mesh.material.needsUpdate = true;
+        } else if (!tex && mesh.material.map) {
+          mesh.material.map = null;
+          mesh.material.needsUpdate = true;
+        }
       }
       mesh.material.wireframe = xray;
+
+      // Definición nítida de aristas según el tono de la pieza
+      const lineObj = mesh.children.find((c) => c.isLineSegments);
+      if (lineObj && lineObj.material) {
+        if (isSelected) {
+          lineObj.material.color.setHex(0xffffff);
+        } else if (isAlu) {
+          lineObj.material.color.setHex(0x0284c7);
+        } else if (styleConfig.colorNum === 0x1e293b || styleConfig.colorNum === 0x334155 || styleConfig.colorNum === 0x4e382b) {
+          lineObj.material.color.setHex(0x64748b);
+        } else {
+          lineObj.material.color.setHex(0x94a3b8);
+        }
+      }
     });
-  }, [xray, selectedPart]);
+  }, [xray, selectedPart, currentThemeId]);
 
   const filteredParts = filterMod === 'Todos' ? partsList : partsList.filter((p) => p.mod === filterMod);
 
@@ -1630,6 +1899,139 @@ export default function CocinaApp() {
             >
               ⌂ Reset
             </button>
+            <div style={{ width: '1px', height: '18px', background: '#334155', margin: '0 2px' }} />
+            <div style={{ position: 'relative' }}>
+              <button
+                onClick={() => setThemePickerOpen(!themePickerOpen)}
+                title="Cambiar acabado y textura de melamina (Render 3D)"
+                style={{
+                  padding: '6px 12px',
+                  background: themePickerOpen ? '#0284c7' : '#1e293b',
+                  color: themePickerOpen ? 'white' : '#38bdf8',
+                  border: '1px solid #0284c7',
+                  borderRadius: '6px',
+                  cursor: 'pointer',
+                  fontSize: '0.74rem',
+                  fontWeight: 'bold',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px'
+                }}
+              >
+                <span>🎨</span>
+                <span>{activeTheme.name}</span>
+                <span style={{ fontSize: '0.62rem' }}>{themePickerOpen ? '▲' : '▼'}</span>
+              </button>
+
+              {/* Popover Flotante de Selección Rápida de Temas */}
+              {themePickerOpen && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    bottom: '42px',
+                    right: '0',
+                    width: '320px',
+                    background: '#090d16',
+                    border: '1px solid #38bdf8',
+                    borderRadius: '10px',
+                    padding: '12px',
+                    boxShadow: '0 12px 32px rgba(0,0,0,0.85)',
+                    zIndex: 250,
+                    backdropFilter: 'blur(12px)'
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+                    <span style={{ fontSize: '0.78rem', fontWeight: 'bold', color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                      <span>🎨</span> Acabado de Melamina
+                    </span>
+                    <button
+                      onClick={() => setThemePickerOpen(false)}
+                      style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer', fontSize: '0.8rem' }}
+                    >
+                      ✕
+                    </button>
+                  </div>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px', marginBottom: '8px', background: '#020617', padding: '3px', borderRadius: '6px' }}>
+                    <button
+                      onClick={() => setThemeCategory('bicolor')}
+                      style={{
+                        padding: '4px 6px',
+                        fontSize: '0.66rem',
+                        borderRadius: '4px',
+                        border: 'none',
+                        background: themeCategory === 'bicolor' ? '#0284c7' : 'transparent',
+                        color: themeCategory === 'bicolor' ? 'white' : '#94a3b8',
+                        cursor: 'pointer',
+                        fontWeight: themeCategory === 'bicolor' ? 'bold' : 'normal'
+                      }}
+                    >
+                      🎨 Combinados
+                    </button>
+                    <button
+                      onClick={() => setThemeCategory('unicolor')}
+                      style={{
+                        padding: '4px 6px',
+                        fontSize: '0.66rem',
+                        borderRadius: '4px',
+                        border: 'none',
+                        background: themeCategory === 'unicolor' ? '#0284c7' : 'transparent',
+                        color: themeCategory === 'unicolor' ? 'white' : '#94a3b8',
+                        cursor: 'pointer',
+                        fontWeight: themeCategory === 'unicolor' ? 'bold' : 'normal'
+                      }}
+                    >
+                      🪵 Color Único
+                    </button>
+                  </div>
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', maxHeight: '200px', overflowY: 'auto' }}>
+                    {filteredThemes.map((t) => {
+                      const isActive = t.id === currentThemeId;
+                      return (
+                        <div
+                          key={t.id}
+                          onClick={() => {
+                            handleSelectTheme(t);
+                            setThemePickerOpen(false);
+                          }}
+                          style={{
+                            padding: '6px 8px',
+                            background: isActive ? '#1e293b' : '#0f172a',
+                            border: isActive ? '1.5px solid #38bdf8' : '1px solid #1e293b',
+                            borderRadius: '6px',
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '8px'
+                          }}
+                        >
+                          {t.category === 'bicolor' ? (
+                            <div style={{ width: '20px', height: '20px', borderRadius: '50%', overflow: 'hidden', display: 'flex', border: '1px solid #64748b', flexShrink: 0 }}>
+                              <div style={{ width: '50%', height: '100%', background: t.front.hex }} />
+                              <div style={{ width: '50%', height: '100%', background: t.carcass.hex }} />
+                            </div>
+                          ) : (
+                            <div style={{ width: '20px', height: '20px', borderRadius: '50%', background: t.front.hex, border: '1px solid #64748b', flexShrink: 0 }} />
+                          )}
+                          <div style={{ flex: 1, minWidth: 0 }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                              <span style={{ fontSize: '0.72rem', fontWeight: isActive ? 'bold' : 'normal', color: isActive ? '#38bdf8' : '#f8fafc' }}>
+                                {t.name}
+                              </span>
+                              <span style={{ fontSize: '0.56rem', color: '#94a3b8' }}>{t.tag}</span>
+                            </div>
+                            <div style={{ fontSize: '0.60rem', color: '#94a3b8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                              {t.subtitle}
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
@@ -1721,6 +2123,99 @@ export default function CocinaApp() {
                 {m}
               </button>
             ))}
+          </div>
+
+          {/* SELECCIÓN DE TEMAS Y ACABADOS (RENDER 3D) */}
+          <div style={{ marginBottom: '12px', background: '#090d16', padding: '10px', borderRadius: '8px', border: '1px solid #1e293b' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+              <span style={{ fontSize: '0.76rem', fontWeight: 'bold', color: '#38bdf8', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                <span>🎨</span> Acabados y Texturas (Render 3D)
+              </span>
+              <span style={{ fontSize: '0.62rem', background: '#0284c7', color: 'white', padding: '1px 6px', borderRadius: '4px', fontWeight: 'bold' }}>
+                {activeTheme.tag}
+              </span>
+            </div>
+
+            {/* Selector de Categoría: Bicolor vs Unicolor */}
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px', marginBottom: '8px', background: '#020617', padding: '3px', borderRadius: '6px' }}>
+              <button
+                onClick={() => setThemeCategory('bicolor')}
+                style={{
+                  padding: '5px 4px',
+                  fontSize: '0.68rem',
+                  borderRadius: '4px',
+                  border: 'none',
+                  background: themeCategory === 'bicolor' ? '#0284c7' : 'transparent',
+                  color: themeCategory === 'bicolor' ? 'white' : '#94a3b8',
+                  cursor: 'pointer',
+                  fontWeight: themeCategory === 'bicolor' ? 'bold' : 'normal'
+                }}
+              >
+                🎨 Combinados (Bicolor)
+              </button>
+              <button
+                onClick={() => setThemeCategory('unicolor')}
+                style={{
+                  padding: '5px 4px',
+                  fontSize: '0.68rem',
+                  borderRadius: '4px',
+                  border: 'none',
+                  background: themeCategory === 'unicolor' ? '#0284c7' : 'transparent',
+                  color: themeCategory === 'unicolor' ? 'white' : '#94a3b8',
+                  cursor: 'pointer',
+                  fontWeight: themeCategory === 'unicolor' ? 'bold' : 'normal'
+                }}
+              >
+                🪵 Color Único
+              </button>
+            </div>
+
+            {/* Listado de temas */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', maxHeight: '180px', overflowY: 'auto', paddingRight: '2px' }}>
+              {filteredThemes.map((t) => {
+                const isActive = t.id === currentThemeId;
+                return (
+                  <div
+                    key={t.id}
+                    onClick={() => handleSelectTheme(t)}
+                    style={{
+                      padding: '6px 8px',
+                      background: isActive ? '#1e293b' : '#0f172a',
+                      border: isActive ? '1.5px solid #38bdf8' : '1px solid #1e293b',
+                      borderRadius: '6px',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      transition: 'all 0.15s ease'
+                    }}
+                  >
+                    {t.category === 'bicolor' ? (
+                      <div style={{ width: '22px', height: '22px', borderRadius: '50%', overflow: 'hidden', display: 'flex', border: '1px solid #64748b', flexShrink: 0 }}>
+                        <div style={{ width: '50%', height: '100%', background: t.front.hex }} title={`Frentes: ${t.front.name}`} />
+                        <div style={{ width: '50%', height: '100%', background: t.carcass.hex }} title={`Casco: ${t.carcass.name}`} />
+                      </div>
+                    ) : (
+                      <div style={{ width: '22px', height: '22px', borderRadius: '50%', background: t.front.hex, border: '1px solid #64748b', flexShrink: 0 }} />
+                    )}
+
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <span style={{ fontSize: '0.72rem', fontWeight: isActive ? 'bold' : 'normal', color: isActive ? '#38bdf8' : '#f8fafc' }}>
+                          {t.name}
+                        </span>
+                        <span style={{ fontSize: '0.58rem', background: isActive ? '#0284c7' : '#1e293b', color: '#cbd5e1', padding: '1px 4px', borderRadius: '3px' }}>
+                          {t.tag}
+                        </span>
+                      </div>
+                      <div style={{ fontSize: '0.62rem', color: '#94a3b8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {t.subtitle}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
           {/* Campo editable de Material para Taller */}
