@@ -25,10 +25,17 @@ N;MATERIAL;DESCRIPCION;CANT;LARGO;ANCHO;L1;L2;A1;A2;REF_TALLER;OBSERVACIONES
 24;Melamina 15 mm;Gola C: Labio Horizontal Sup.;2;700;45;D;;;;REF-I07;"Tira 700x45x15mm; agarre inferior gaveta alta"
 25;Melamina 15 mm;Gola C: Respaldo Vertical Fondo;1;700;50;;;;;REF-I08;Alma vertical 700x50x15mm de la C intermedia
 26;Melamina 15 mm;Frente Gaveta Superior Gola;2;694;311;D;D;D;D;REF-I09;"Frontal exterior visto 694x311mm (Y: 454..765); enrasa con puertas a Y:665 y cubre labio sup. Gola C"
-27;Melamina 15 mm;Lateral Izq. Cajón Sup.;4;500;180;D;;;;REF-I10;Costado de 500x180mm para riel telescópico de 500mm
-28;Melamina 15 mm;Contrafrente Interior Cajón Sup.;4;612;180;D;;;;REF-I11;Frente interior de cajón 612x180mm atornillado al frente visto
-29;Melamina 15 mm;Fondo Cajón Superior (15mm);2;642;500;;;;;REF-I12;"Fondo estructural de melamina 15mm (642x500mm); alta resistencia"
-30;Melamina 15 mm;Puerta Estufa Izquierda;4;657;340;D;D;D;D;REF-I13;"Puerta batiente 340x657mm; abre afuera izq; luz base 8mm (Y: 108..765)"
-31;Melamina 15 mm;Repisa Bajo Estufa (Entrepaño);1;680;460;D;;;;REF-I14;Entrepaño interior 680x460mm encajonado de Z:20 a Z:480 (tope con marco I15)
-32;Melamina 15 mm;Tira Soporte Repisa Izq. (Pared);2;460;45;D;;;;REF-I15;Listón 460x45mm fijado a pared de concreto (X: 0..15) tras marco I15 (Z: 20..480)
-33;Melamina 15 mm;Amarre Muro Cajonera Sup.;1;670;100;;;;;REF-I16;Listón superior 670x100mm para fijación estructural con chazos a pared
+27;Melamina 15 mm;Lateral Cajón Alto (500x110);2;500;110;D;;;;REF-I10A;"Costado izquierdo/derecho 500x110mm rebajado para alojar cajón cubertero superior"
+28;Melamina 15 mm;Testero Cajón Alto (612x110);2;612;110;D;;;;REF-I11A;"Testeros contrafrente/trasera 612x110mm para gaveta superior adaptada a cubertero"
+29;Melamina 15 mm;Lateral Cajón Bajo (500x180);2;500;180;D;;;;REF-I10B;"Costado de 500x180mm para riel telescópico de 500mm (cacerolera baja)"
+30;Melamina 15 mm;Testero Cajón Bajo (612x180);2;612;180;D;;;;REF-I11B;"Testeros contrafrente/trasera 612x180mm para cacerolera baja"
+31;Melamina 15 mm;Fondo Cajón Superior (15mm);2;642;500;;;;;REF-I12;"Fondo estructural de melamina 15mm (642x500mm); alta resistencia"
+32;Melamina 15 mm;Puerta Estufa Izquierda;4;657;340;D;D;D;D;REF-I13;"Puerta batiente 340x657mm; abre afuera izq; luz base 8mm (Y: 108..765)"
+33;Melamina 15 mm;Repisa Bajo Estufa (Entrepaño);1;680;460;D;;;;REF-I14;Entrepaño interior 680x460mm encajonado de Z:20 a Z:480 (tope con marco I15)
+34;Melamina 15 mm;Tira Soporte Repisa Izq. (Pared);2;460;45;D;;;;REF-I15;Listón 460x45mm fijado a pared de concreto (X: 0..15) tras marco I15 (Z: 20..480)
+35;Melamina 15 mm;Amarre Muro Cajonera Sup.;1;670;100;;;;;REF-I16;Listón superior 670x100mm para fijación estructural con chazos a pared
+---;Melamina 15 mm;--- PIEZAS OPCIONALES: CAJÓN INGLÉS CUBERTERO ---;---;---;---;-;-;-;-;OPCIONAL;"Fabricar solo si se aprueba presupuesto"
+36;Melamina 15 mm;[OPCIONAL] Lateral Cajón Inglés (500x70);2;500;70;D;;;;REF-OP01;"[OPCIONAL] Costado 500x70mm para cajón cubertero interior con riel de 500mm"
+37;Melamina 15 mm;[OPCIONAL] Frente Cajón Inglés Rebajado (612x50);1;612;50;D;;;;REF-OP02;"[OPCIONAL] Frente interior rebajado 50mm para uñero / agarre de mano"
+38;Melamina 15 mm;[OPCIONAL] Trasera Cajón Inglés (612x70);1;612;70;D;;;;REF-OP03;"[OPCIONAL] Trasera de cajón cubertero 612x70mm montada entre laterales"
+39;Melamina 15 mm;[OPCIONAL] Fondo Cajón Inglés (642x500);1;642;500;;;;;REF-OP04;"[OPCIONAL] Fondo melamina 15mm (642x500mm) para cubertero plástico de 612x470mm"

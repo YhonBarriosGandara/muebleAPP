@@ -36,16 +36,16 @@ I09A,Inferior,REF-I07,Gola C: Labio Horizontal Sup.,700,45,15,Frontal,Tira 700x4
 I09B,Inferior,REF-I08,Gola C: Respaldo Vertical Fondo,700,50,15,Sin canto,Alma vertical 700x50x15mm de la C intermedia
 I09C,Inferior,REF-I07,Gola C: Labio Horizontal Inf.,700,45,15,Frontal,Tira 700x45x15mm; agarre superior gaveta baja
 I04,Inferior,REF-I09,Frente Gaveta Superior Gola,694,311,15,4 lados,Frontal exterior visto 694x311mm (Y: 454..765); enrasa con puertas a Y:665 y cubre labio sup. Gola C
-I05L1,Inferior,REF-I10,Lateral Izq. Cajón Sup.,500,180,15,Superior,Costado de 500x180mm para riel telescópico de 500mm
-I05L2,Inferior,REF-I10,Lateral Der. Cajón Sup.,500,180,15,Superior,Costado de 500x180mm para riel telescópico de 500mm
-I05T1,Inferior,REF-I11,Contrafrente Interior Cajón Sup.,612,180,15,Superior,Frente interior de cajón 612x180mm atornillado al frente visto
-I05T2,Inferior,REF-I11,Trasera Interior Cajón Sup.,612,180,15,Superior,Trasera de cajón 612x180mm montada entre laterales
+I05L1,Inferior,REF-I10A,Lateral Izq. Cajón Sup.,500,110,15,Superior,Costado izquierdo 500x110mm rebajado para alojar cajón cubertero superior
+I05L2,Inferior,REF-I10A,Lateral Der. Cajón Sup.,500,110,15,Superior,Costado derecho 500x110mm rebajado para alojar cajón cubertero superior
+I05T1,Inferior,REF-I11A,Contrafrente Interior Cajón Sup.,612,110,15,Superior,Frente interior de cajón 612x110mm atornillado al frente visto
+I05T2,Inferior,REF-I11A,Trasera Interior Cajón Sup.,612,110,15,Superior,Trasera de cajón 612x110mm montada entre laterales
 I05F,Inferior,REF-I12,Fondo Cajón Superior (15mm),642,500,15,Sin canto,Fondo estructural de melamina 15mm (642x500mm); alta resistencia
 I06,Inferior,REF-I09,Frente Gaveta Inferior Gola,694,311,15,4 lados,Frontal exterior visto 694x311mm (Y: 108..419); solapa 15mm sobre labio Gola C como jalador y 7mm en base
-I07L1,Inferior,REF-I10,Lateral Izq. Cajón Inf.,500,180,15,Superior,Costado de 500x180mm para riel telescópico de 500mm
-I07L2,Inferior,REF-I10,Lateral Der. Cajón Inf.,500,180,15,Superior,Costado de 500x180mm para riel telescópico de 500mm
-I07T1,Inferior,REF-I11,Contrafrente Interior Cajón Inf.,612,180,15,Superior,Frente interior de cajón 612x180mm atornillado al frente visto
-I07T2,Inferior,REF-I11,Trasera Interior Cajón Inf.,612,180,15,Superior,Trasera de cajón 612x180mm montada entre laterales
+I07L1,Inferior,REF-I10B,Lateral Izq. Cajón Inf.,500,180,15,Superior,Costado izquierdo de 500x180mm para riel telescópico de 500mm
+I07L2,Inferior,REF-I10B,Lateral Der. Cajón Inf.,500,180,15,Superior,Costado derecho de 500x180mm para riel telescópico de 500mm
+I07T1,Inferior,REF-I11B,Contrafrente Interior Cajón Inf.,612,180,15,Superior,Frente interior de cajón 612x180mm atornillado al frente visto
+I07T2,Inferior,REF-I11B,Trasera Interior Cajón Inf.,612,180,15,Superior,Trasera de cajón 612x180mm montada entre laterales
 I07F,Inferior,REF-I12,Fondo Cajón Inferior (15mm),642,500,15,Sin canto,Fondo estructural de melamina 15mm (642x500mm); alta resistencia
 I10A,Inferior,REF-I13,Puerta Estufa Izquierda,657,340,15,4 lados,Puerta batiente 340x657mm; abre afuera izq; luz base 8mm (Y: 108..765)
 I10B,Inferior,REF-I13,Puerta Estufa Derecha,657,340,15,4 lados,Puerta batiente 340x657mm; abre afuera der; luz base 8mm (Y: 108..765)
@@ -55,3 +55,8 @@ I12B,Inferior,REF-I15,Tira Soporte Repisa Der. (Cajonera),460,45,15,Frontal,List
 I13A,Inferior,REF-I13,Puerta Poceta Izquierda,657,340,15,4 lados,Puerta batiente 340x657mm; abre afuera izq; luz base 8mm (Y: 108..765)
 I13B,Inferior,REF-I13,Puerta Poceta Derecha,657,340,15,4 lados,Puerta batiente 340x657mm; abre afuera der; luz base 8mm (Y: 108..765)
 I14C,Inferior,REF-I16,Amarre Muro Cajonera Sup.,670,100,15,Sin canto,Listón superior 670x100mm para fijación estructural con chazos a pared
+I17L1,Inferior,REF-OP01,Lateral Izq. Cajón Inglés Cubertero,500,70,15,Superior,[OPCIONAL] Costado 500x70mm para cajón cubertero interior con riel de 500mm
+I17L2,Inferior,REF-OP01,Lateral Der. Cajón Inglés Cubertero,500,70,15,Superior,[OPCIONAL] Costado 500x70mm para cajón cubertero interior con riel de 500mm
+I17T1,Inferior,REF-OP02,Frente Interior Rebajado Cubertero,612,50,15,Superior,[OPCIONAL] Frente interior rebajado 50mm para uñero / agarre de mano
+I17T2,Inferior,REF-OP03,Trasera Interior Cajón Cubertero,612,70,15,Superior,[OPCIONAL] Trasera de cajón cubertero 612x70mm montada entre laterales
+I17F,Inferior,REF-OP04,Fondo Cajón Cubertero (15mm),642,500,15,Sin canto,[OPCIONAL] Fondo melamina 15mm (642x500mm) para cubertero plástico de 612x470mm

@@ -52,21 +52,32 @@
 
 ## 3. Anatomía de Cajones y Consolidación de Corte (Patrón OpenCutList)
 
-### A. Estructura Real de Gaveta Cacerolera (6 Piezas por Cajón):
+### A. Estructura Real de Gavetas Caceroleras y Cajón Inglés:
 1. **Frentes Exteriores Vistos:**
    - **I04 e I06 (Gavetas Simétricas - REF-I09):** $694 \times 311 \times 15\text{ mm}$ (2 unidades idénticas con tapacanto en 4 lados).
      - **I04 (Gaveta Sup., $Y \in [354, 665]$):** Enrasa arriba a $Y = 665\text{ mm}$ alineada con las 4 puertas batientes, solapa 20 mm sobre el piso de Gola L (`I08B`) y cubre 100% el labio superior de Gola C (`I09A`). Deja 35 mm de canal superior bajo la losa.
      - **I06 (Gaveta Inf., $Y \in [8, 319]$):** Enrasa abajo a $8\text{ mm}$ del piso cerámico alineada con las puertas batientes, solapa 7 mm sobre el amarre frontal de base `I03A1` (sello antipolvo/antiplagas y tope de cierre). Sube 15 mm por encima del labio inferior de Gola C (`I09C`, $Y \in [289, 304]$), ocultándolo de la vista frontal y creando la pestaña/jalador ergonómico de 15 mm dentro del canal central de 35 mm ($Y \in [319, 354]$).
-2. **Laterales de Cajón (I05L1, I05L2, I07L1, I07L2):** $500 \times 180 \times 15\text{ mm}$ (4 unidades idénticas). Diseñados para correderas telescópicas pesadas de 500 mm. Canto superior.
-3. **Testeros (Contrafrente y Trasera) (I05T1, I05T2, I07T1, I07T2):** $612 \times 180 \times 15\text{ mm}$ (4 unidades idénticas). Montados entre laterales dejando ancho exterior de cajón de $642\text{ mm}$ ($14\text{ mm}$ de holgura por riel en luz de $670\text{ mm}$).
-4. **Fondo de Melamina Reforzado (I05F, I07F):** $642 \times 500 \times 15\text{ mm}$ (2 unidades). Espesor de 15 mm para soportar vajilla y ollas pesadas sin flejar.
-5. **Amarre Base Frontal como Tope Físico (I03A1) y Eliminación de I18:**
-   - Se eliminó el zocalito vertical `I18` por ser redundante.
-   - El amarre estructural acostado `I03A1` ($670 \times 90 \times 15\text{ mm}$, $Y \in [0, 15]$) se colocó enrasado al frente ($Z \in [470, 560]$).
-   - Su canto frontal de 15 mm de altura sirve directamente de **TOPE FÍSICO** para la cara trasera del frente `I06`, y el solape de 7 mm ($Y \in [8, 15]$) bloquea 100% el ingreso de roedores y suciedad.
-   - La cajonera cuenta exactamente con 3 amarres horizontales de $670 \times 90\text{ mm}$ (`I03A1` base frontal, `I03A2` base trasera, `I03B1` superior frontal bajo Gola L) más el amarre vertical a muro `I14C` ($670 \times 100\text{ mm}$). Se eliminó la tira superior trasera plana `I03B2` por innecesaria.
+2. **Cacerolera Superior Rebajada a 110 mm (I05):**
+   - **Laterales (I05L1, I05L2 - REF-I10A):** $500 \times 110 \times 15\text{ mm}$ (2 unidades). Altura rebajada de 180 a 110 mm para liberar un vano superior de 95 mm de luz libre, permitiendo la instalación del cajón cubertero interior. Canto superior.
+   - **Testeros (I05T1, I05T2 - REF-I11A):** $612 \times 110 \times 15\text{ mm}$ (2 unidades). Montados entre laterales. Canto superior.
+   - **Fondo (I05F - REF-I12):** $642 \times 500 \times 15\text{ mm}$ en melamina reforzada de 15 mm.
+3. **Cacerolera Inferior Estándar de 180 mm (I07):**
+   - **Laterales (I07L1, I07L2 - REF-I10B):** $500 \times 180 \times 15\text{ mm}$ (2 unidades). Altura completa para ollas y cacerolas pesadas. Canto superior.
+   - **Testeros (I07T1, I07T2 - REF-I11B):** $612 \times 180 \times 15\text{ mm}$ (2 unidades). Canto superior.
+   - **Fondo (I07F - REF-I12):** $642 \times 500 \times 15\text{ mm}$ en melamina reforzada de 15 mm.
+4. **Cajón Inglés Interior Cubertero Opcional (I17 - REF-OP01 a REF-OP04):**
+   - Módulo independiente oculto tras el frente exterior `I04`, ubicado a $Y \in [630, 715\text{ mm}]$.
+   - **Laterales (I17L1, I17L2 - REF-OP01):** $500 \times 70 \times 15\text{ mm}$ (2 unidades). Canto superior.
+   - **Frente Interior Rebajado (I17T1 - REF-OP02):** $612 \times 50 \times 15\text{ mm}$ (1 unidad). 20 mm más bajo que los laterales para uñero ergonómico de agarre frontal. Canto superior.
+   - **Trasera Interior (I17T2 - REF-OP03):** $612 \times 70 \times 15\text{ mm}$ (1 unidad). Canto superior.
+   - **Fondo Estructural (I17F - REF-OP04):** $642 \times 500 \times 15\text{ mm}$ en melamina 15 mm.
+   - **Hueco útil interior:** $612\text{ mm}$ (ancho) $\times 470\text{ mm}$ (profundidad) $\times 70\text{ mm}$ (altura).
+   - **Compatibilidad con organizador PVC:** Bandeja comercial de $630 \times 480 \times 40\text{ mm}$ con aletas perimetrales recortables (se refila a $612 \times 470\text{ mm}$ con exactitud milimétrica).
+5. **Amarre Base Frontal como Tope Físico (I03A1) y Estructura:**
+   - La cajonera cuenta con 3 amarres horizontales de $670 \times 90\text{ mm}$ (`I03A1` base frontal, `I03A2` base trasera, `I03B1` superior frontal bajo Gola L) más el amarre vertical a muro `I14C` ($670 \times 100\text{ mm}$).
 
 ### B. Consolidación de Taller vs. Instancias 3D:
-- **Instancias 3D (32 piezas físicas):** Cada placa se posiciona y anima individualmente en el espacio para inspección técnica, apertura independiente y explosión CAD.
-- **Lista de Corte Taller (16 referencias agrupadas):** Agrupa automáticamente piezas con dimensiones, espesor y cantos idénticos sumando la columna `Cantidad` (ej. 4 Puertas Inferiores $657 \times 340$, 2 Frentes Gaveta Gola $694 \times 311$, 4 Laterales Cajón $500 \times 180$, 4 Testeros $612 \times 180$, 2 Fondos Cajón $642 \times 500$, 3 Amarres Cajonero $670 \times 90$, 1 Amarre Trasero Cajonera $670 \times 100$). Las zonas de estufa y poceta quedan sin listones posteriores para apoyar directo en el fondo embaldosado existente.
+- **Instancias 3D (37 piezas físicas):** 32 piezas base del mueble inferior + 5 piezas del cajón inglés interior.
+- **Lista de Corte Base (35 referencias consolidadas):** 18 referencias del Mueble Superior + 17 referencias del Mueble Inferior.
+- **Referencias Opcionales (4 referencias al pie de lista):** `REF-OP01` a `REF-OP04`, agrupadas y separadas al final con el prefijo `[OPCIONAL]`, listas para fabricarse si se aprueba el presupuesto o descartarse sin afectar el resto de la modulación.
 

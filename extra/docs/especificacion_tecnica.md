@@ -52,20 +52,29 @@
 - 2 Labios horizontales Gola C ($700 \times 45$, `REF-I07`)
 - 1 Alma vertical Gola C ($700 \times 50$, `REF-I08`)
 - 2 Frentes gaveta Gola cacerolera ($694 \times 311$, `REF-I09`)
-- 4 Laterales de cajón ($500 \times 180$, `REF-I10`)
-- 4 Testeros de cajón ($612 \times 180$, `REF-I11`)
+- 2 Laterales gaveta alta rebajada ($500 \times 110$, `REF-I10A`)
+- 2 Testeros gaveta alta rebajada ($612 \times 110$, `REF-I11A`)
+- 2 Laterales gaveta baja estándar ($500 \times 180$, `REF-I10B`)
+- 2 Testeros gaveta baja estándar ($612 \times 180$, `REF-I11B`)
 - 2 Fondos de cajón reforzados 15mm ($642 \times 500$, `REF-I12`)
 - 4 Puertas batientes estufa/poceta ($657 \times 340$, `REF-I13`)
 - 1 Repisa bajo estufa encajonada ($680 \times 460$, `REF-I14`)
 - 2 Tiras soporte repisa bajo estufa ($460 \times 45$, `REF-I15`)
 - 1 Amarre trasero cajonera a muro ($670 \times 100$, `REF-I16`)
 
+### Adicional Opcional: Cajón Inglés Interior Cubertero
+- 2 Laterales cajón inglés ($500 \times 70$, `REF-OP01`)
+- 1 Frente interior rebajado uñero ($612 \times 50$, `REF-OP02`)
+- 1 Trasera interior cajón inglés ($612 \times 70$, `REF-OP03`)
+- 1 Fondo cajón inglés melamina 15mm ($642 \times 500$, `REF-OP04`)
+- *Hueco libre interior:* $612 \times 470 \times 70\text{ mm}$, calibrado para cubertero PVC de $630 \times 480\text{ mm}$ recortable.
+
 ---
 
 ## 3. Total General del Proyecto
 
-- **Piezas 3D Físicas Modeladas:** 56 piezas (32 inferiores + 24 superiores).
-- **Referencias Consolidadas para Taller:** 33 referencias (15 inferiores + 18 superiores).
+- **Piezas 3D Físicas Modeladas:** 61 piezas (32 inferiores base + 5 cajón inglés opcional + 24 superiores).
+- **Referencias Consolidadas para Taller:** 35 referencias base (17 inferiores + 18 superiores) + 4 referencias opcionales al pie de lista.
 - **Cero Colisiones:** Todas las holguras mecánicas (Gola, bisagras, correderas y pases de tuberías) verificadas al milímetro sin interferencias.
 
 ---
@@ -73,16 +82,16 @@
 ## 4. Certificación de Auditoría Técnica de Despiece
 - **Estado:** Auditado, verificado y aprobado para producción.
 - **Conciliación 3D vs. Taller:**
-  - Módulo Inferior: 32 piezas individuales = 32 piezas en 15 referencias consolidadas.
+  - Módulo Inferior: 32 piezas individuales base (17 referencias consolidadas) + 5 piezas opcionales de cajón inglés (4 referencias `REF-OP`).
     - 4 Puertas batientes unificadas (`REF-I13`, 657 × 340 mm, canteadas en sus 4 lados).
     - 2 Frentes de gaveta cacerolera (`REF-I09`, 694 × 311 mm, canteadas en sus 4 lados).
-    - 2 Fondos de cajón reforzados en melamina maciza de 15 mm (`REF-I12`, 642 × 500 mm).
+    - 2 Fondos de cajón cacerolero reforzados en melamina maciza de 15 mm (`REF-I12`, 642 × 500 mm).
   - Módulo Superior: 24 piezas individuales = 24 piezas en 18 referencias consolidadas.
     - 2 Puertas campana (`REF-S07`, 420 × 355 mm, canteadas en sus 4 lados).
     - 2 Puertas alacena (`REF-S15`, 665 × 361 mm, canteadas en sus 4 lados).
     - 2 Puertas platero (`REF-S17`, 665 × 385 mm, canteadas en sus 4 lados).
     - 1 Frente condimentero solapado (`REF-S11`, 230 × 116 mm, canteado en sus 4 lados).
-  - **Total Proyecto:** 56 piezas físicas exactas.
+  - **Total Proyecto:** 56 piezas físicas base + 5 piezas opcionales = 61 piezas 3D.
 - **Archivos de Producción Listos:**
   - `extra/despiece_consolidado_taller.csv` (Plantilla de corte optimizada para taller).
   - `extra/despiece_individual_3d.csv` (Registro pieza a pieza con ID 3D).

@@ -75,20 +75,20 @@ const PARTS_DATA = [
   { id: 'I09C', mod: 'Inferior', refCode: 'REF-I07', groupName: 'Labio Horizontal Gola C', name: 'Gola C: Labio Horizontal Inf.', w: 700, h: 15, d: 45, x: 1050, y: 396.5, z: 537.5, exp: [0, -45, 280], col: 0x92400e, canto: 'Frontal', nota: 'Tira 700x45x15mm; agarre superior gaveta baja' },
 
   // --- 5. GAVETAS CENTRALES FÍSICAS COMPLETAS (6 PIEZAS POR CAJÓN) ---
-  // CAJÓN SUPERIOR (CACEROLERA ALTA):
+  // CAJÓN SUPERIOR (CACEROLERA ALTA REBAJADA A 110 MM PARA CABIDA DE CUBERTERO):
   { id: 'I04', mod: 'Inferior', refCode: 'REF-I09', groupName: 'Frente Gaveta Gola (694x311)', name: 'Frente Gaveta Superior Gola', w: 694, h: 311, d: 15, x: 1050, y: 609.5, z: 567.5, exp: [0, 0, 520], col: 0x0284c7, canto: '4 lados', nota: 'Frontal exterior visto 694x311mm (Y: 454..765); enrasa con puertas a Y:665 y cubre labio sup. Gola C', type: 'drawer', drawerGroupId: 'cajon-sup', slideZ: 380 },
-  { id: 'I05L1', mod: 'Inferior', refCode: 'REF-I10', groupName: 'Lateral Cajón (500x180)', name: 'Lateral Izq. Cajón Sup.', w: 15, h: 180, d: 500, x: 736.5, y: 600, z: 285, exp: [-70, 0, 440], col: 0xe2e8f0, canto: 'Superior', nota: 'Costado izquierdo de 500x180mm para riel telescópico de 500mm', type: 'drawer', drawerGroupId: 'cajon-sup', slideZ: 380 },
-  { id: 'I05L2', mod: 'Inferior', refCode: 'REF-I10', groupName: 'Lateral Cajón (500x180)', name: 'Lateral Der. Cajón Sup.', w: 15, h: 180, d: 500, x: 1363.5, y: 600, z: 285, exp: [70, 0, 440], col: 0xe2e8f0, canto: 'Superior', nota: 'Costado derecho de 500x180mm para riel telescópico de 500mm', type: 'drawer', drawerGroupId: 'cajon-sup', slideZ: 380 },
-  { id: 'I05T1', mod: 'Inferior', refCode: 'REF-I11', groupName: 'Testero Cajón (612x180)', name: 'Contrafrente Interior Cajón Sup.', w: 612, h: 180, d: 15, x: 1050, y: 600, z: 527.5, exp: [0, 0, 480], col: 0xe2e8f0, canto: 'Superior', nota: 'Frente interior de cajón 612x180mm atornillado al frente visto', type: 'drawer', drawerGroupId: 'cajon-sup', slideZ: 380 },
-  { id: 'I05T2', mod: 'Inferior', refCode: 'REF-I11', groupName: 'Testero Cajón (612x180)', name: 'Trasera Interior Cajón Sup.', w: 612, h: 180, d: 15, x: 1050, y: 600, z: 42.5, exp: [0, 0, 400], col: 0xe2e8f0, canto: 'Superior', nota: 'Trasera de cajón 612x180mm montada entre laterales', type: 'drawer', drawerGroupId: 'cajon-sup', slideZ: 380 },
+  { id: 'I05L1', mod: 'Inferior', refCode: 'REF-I10A', groupName: 'Lateral Cajón Alto (500x110)', name: 'Lateral Izq. Cajón Sup.', w: 15, h: 110, d: 500, x: 736.5, y: 565, z: 285, exp: [-70, 0, 440], col: 0xe2e8f0, canto: 'Superior', nota: 'Costado izquierdo 500x110mm rebajado para alojar cajón cubertero superior', type: 'drawer', drawerGroupId: 'cajon-sup', slideZ: 380 },
+  { id: 'I05L2', mod: 'Inferior', refCode: 'REF-I10A', groupName: 'Lateral Cajón Alto (500x110)', name: 'Lateral Der. Cajón Sup.', w: 15, h: 110, d: 500, x: 1363.5, y: 565, z: 285, exp: [70, 0, 440], col: 0xe2e8f0, canto: 'Superior', nota: 'Costado derecho 500x110mm rebajado para alojar cajón cubertero superior', type: 'drawer', drawerGroupId: 'cajon-sup', slideZ: 380 },
+  { id: 'I05T1', mod: 'Inferior', refCode: 'REF-I11A', groupName: 'Testero Cajón Alto (612x110)', name: 'Contrafrente Interior Cajón Sup.', w: 612, h: 110, d: 15, x: 1050, y: 565, z: 527.5, exp: [0, 0, 480], col: 0xe2e8f0, canto: 'Superior', nota: 'Frente interior de cajón 612x110mm atornillado al frente visto', type: 'drawer', drawerGroupId: 'cajon-sup', slideZ: 380 },
+  { id: 'I05T2', mod: 'Inferior', refCode: 'REF-I11A', groupName: 'Testero Cajón Alto (612x110)', name: 'Trasera Interior Cajón Sup.', w: 612, h: 110, d: 15, x: 1050, y: 565, z: 42.5, exp: [0, 0, 400], col: 0xe2e8f0, canto: 'Superior', nota: 'Trasera de cajón 612x110mm montada entre laterales', type: 'drawer', drawerGroupId: 'cajon-sup', slideZ: 380 },
   { id: 'I05F', mod: 'Inferior', refCode: 'REF-I12', groupName: 'Fondo Cajón Reforzado (642x500)', name: 'Fondo Cajón Superior (15mm)', w: 642, h: 15, d: 500, x: 1050, y: 502.5, z: 285, exp: [0, -35, 440], col: 0xcfd8dc, canto: 'Sin canto', nota: 'Fondo estructural de melamina 15mm (642x500mm); alta resistencia', type: 'drawer', drawerGroupId: 'cajon-sup', slideZ: 380 },
 
-  // CAJÓN INFERIOR (CACEROLERA BAJA):
+  // CAJÓN INFERIOR (CACEROLERA BAJA ESTÁNDAR 180 MM):
   { id: 'I06', mod: 'Inferior', refCode: 'REF-I09', groupName: 'Frente Gaveta Gola (694x311)', name: 'Frente Gaveta Inferior Gola', w: 694, h: 311, d: 15, x: 1050, y: 263.5, z: 567.5, exp: [0, 0, 600], col: 0x0369a1, canto: '4 lados', nota: 'Frontal exterior visto 694x311mm (Y: 108..419); solapa 15mm sobre labio Gola C como jalador y 7mm en base', type: 'drawer', drawerGroupId: 'cajon-inf', slideZ: 380 },
-  { id: 'I07L1', mod: 'Inferior', refCode: 'REF-I10', groupName: 'Lateral Cajón (500x180)', name: 'Lateral Izq. Cajón Inf.', w: 15, h: 180, d: 500, x: 736.5, y: 250, z: 285, exp: [-70, 0, 520], col: 0xe2e8f0, canto: 'Superior', nota: 'Costado izquierdo de 500x180mm para riel telescópico de 500mm', type: 'drawer', drawerGroupId: 'cajon-inf', slideZ: 380 },
-  { id: 'I07L2', mod: 'Inferior', refCode: 'REF-I10', groupName: 'Lateral Cajón (500x180)', name: 'Lateral Der. Cajón Inf.', w: 15, h: 180, d: 500, x: 1363.5, y: 250, z: 285, exp: [70, 0, 520], col: 0xe2e8f0, canto: 'Superior', nota: 'Costado derecho de 500x180mm para riel telescópico de 500mm', type: 'drawer', drawerGroupId: 'cajon-inf', slideZ: 380 },
-  { id: 'I07T1', mod: 'Inferior', refCode: 'REF-I11', groupName: 'Testero Cajón (612x180)', name: 'Contrafrente Interior Cajón Inf.', w: 612, h: 180, d: 15, x: 1050, y: 250, z: 527.5, exp: [0, 0, 560], col: 0xe2e8f0, canto: 'Superior', nota: 'Frente interior de cajón 612x180mm atornillado al frente visto', type: 'drawer', drawerGroupId: 'cajon-inf', slideZ: 380 },
-  { id: 'I07T2', mod: 'Inferior', refCode: 'REF-I11', groupName: 'Testero Cajón (612x180)', name: 'Trasera Interior Cajón Inf.', w: 612, h: 180, d: 15, x: 1050, y: 250, z: 42.5, exp: [0, 0, 480], col: 0xe2e8f0, canto: 'Superior', nota: 'Trasera de cajón 612x180mm montada entre laterales', type: 'drawer', drawerGroupId: 'cajon-inf', slideZ: 380 },
+  { id: 'I07L1', mod: 'Inferior', refCode: 'REF-I10B', groupName: 'Lateral Cajón Bajo (500x180)', name: 'Lateral Izq. Cajón Inf.', w: 15, h: 180, d: 500, x: 736.5, y: 250, z: 285, exp: [-70, 0, 520], col: 0xe2e8f0, canto: 'Superior', nota: 'Costado izquierdo de 500x180mm para riel telescópico de 500mm', type: 'drawer', drawerGroupId: 'cajon-inf', slideZ: 380 },
+  { id: 'I07L2', mod: 'Inferior', refCode: 'REF-I10B', groupName: 'Lateral Cajón Bajo (500x180)', name: 'Lateral Der. Cajón Inf.', w: 15, h: 180, d: 500, x: 1363.5, y: 250, z: 285, exp: [70, 0, 520], col: 0xe2e8f0, canto: 'Superior', nota: 'Costado derecho de 500x180mm para riel telescópico de 500mm', type: 'drawer', drawerGroupId: 'cajon-inf', slideZ: 380 },
+  { id: 'I07T1', mod: 'Inferior', refCode: 'REF-I11B', groupName: 'Testero Cajón Bajo (612x180)', name: 'Contrafrente Interior Cajón Inf.', w: 612, h: 180, d: 15, x: 1050, y: 250, z: 527.5, exp: [0, 0, 560], col: 0xe2e8f0, canto: 'Superior', nota: 'Frente interior de cajón 612x180mm atornillado al frente visto', type: 'drawer', drawerGroupId: 'cajon-inf', slideZ: 380 },
+  { id: 'I07T2', mod: 'Inferior', refCode: 'REF-I11B', groupName: 'Testero Cajón Bajo (612x180)', name: 'Trasera Interior Cajón Inf.', w: 612, h: 180, d: 15, x: 1050, y: 250, z: 42.5, exp: [0, 0, 480], col: 0xe2e8f0, canto: 'Superior', nota: 'Trasera de cajón 612x180mm montada entre laterales', type: 'drawer', drawerGroupId: 'cajon-inf', slideZ: 380 },
   { id: 'I07F', mod: 'Inferior', refCode: 'REF-I12', groupName: 'Fondo Cajón Reforzado (642x500)', name: 'Fondo Cajón Inferior (15mm)', w: 642, h: 15, d: 500, x: 1050, y: 152.5, z: 285, exp: [0, -35, 520], col: 0xcfd8dc, canto: 'Sin canto', nota: 'Fondo estructural de melamina 15mm (642x500mm); alta resistencia', type: 'drawer', drawerGroupId: 'cajon-inf', slideZ: 380 },
 
   // --- 6. ZONA ESTUFA (VANO ÚTIL 685 MM, X: 15..700) ---
@@ -110,7 +110,16 @@ const PARTS_DATA = [
 
   // --- 8. AMARRE TRASERO CAJONERA A MURO ---
   // Refuerzo trasero vertical enrasado en trasera de costados para anclar la cajonera a pared de concreto con chazos
-  { id: 'I14C', mod: 'Inferior', refCode: 'REF-I16', groupName: 'Amarre Trasero Cajonera (670x100)', name: 'Amarre Muro Cajonera Sup.', w: 670, h: 100, d: 15, x: 1050, y: 680, z: 27.5, exp: [0, 0, -200], col: 0xef4444, canto: 'Sin canto', nota: 'Listón superior 670x100mm enrasado en trasera de costados para fijación estructural con chazos a pared' }
+  { id: 'I14C', mod: 'Inferior', refCode: 'REF-I16', groupName: 'Amarre Trasero Cajonera (670x100)', name: 'Amarre Muro Cajonera Sup.', w: 670, h: 100, d: 15, x: 1050, y: 680, z: 27.5, exp: [0, 0, -200], col: 0xef4444, canto: 'Sin canto', nota: 'Listón superior 670x100mm enrasado en trasera de costados para fijación estructural con chazos a pared' },
+
+  // --- 9. CAJÓN INGLÉS INTERIOR CUBERTERO (OPCIONAL / ADICIONAL) ---
+  // Módulo independiente dentro de la cacerolera superior (Y: 630..715 mm).
+  // Se lista al final del despiece y exportaciones con etiqueta [OPCIONAL] para fácil exclusión presupuestaria.
+  { id: 'I17L1', mod: 'Inferior', refCode: 'REF-OP01', groupName: '[OPCIONAL] Lateral Cajón Inglés (500x70)', name: 'Lateral Izq. Cajón Inglés Cubertero', w: 15, h: 70, d: 500, x: 736.5, y: 680, z: 285, exp: [-70, 50, 440], col: 0xfbbf24, canto: 'Superior', nota: '[OPCIONAL] Costado 500x70mm para cajón cubertero interior con riel de 500mm', type: 'drawer', drawerGroupId: 'cajon-ingles', slideZ: 380, isOptional: true },
+  { id: 'I17L2', mod: 'Inferior', refCode: 'REF-OP01', groupName: '[OPCIONAL] Lateral Cajón Inglés (500x70)', name: 'Lateral Der. Cajón Inglés Cubertero', w: 15, h: 70, d: 500, x: 1363.5, y: 680, z: 285, exp: [70, 50, 440], col: 0xfbbf24, canto: 'Superior', nota: '[OPCIONAL] Costado 500x70mm para cajón cubertero interior con riel de 500mm', type: 'drawer', drawerGroupId: 'cajon-ingles', slideZ: 380, isOptional: true },
+  { id: 'I17T1', mod: 'Inferior', refCode: 'REF-OP02', groupName: '[OPCIONAL] Frente Cajón Inglés Rebajado (612x50)', name: 'Frente Interior Rebajado Cubertero', w: 612, h: 50, d: 15, x: 1050, y: 670, z: 527.5, exp: [0, 50, 480], col: 0xfbbf24, canto: 'Superior', nota: '[OPCIONAL] Frente interior rebajado 50mm para uñero / agarre de mano', type: 'drawer', drawerGroupId: 'cajon-ingles', slideZ: 380, isOptional: true },
+  { id: 'I17T2', mod: 'Inferior', refCode: 'REF-OP03', groupName: '[OPCIONAL] Trasera Cajón Inglés (612x70)', name: 'Trasera Interior Cajón Cubertero', w: 612, h: 70, d: 15, x: 1050, y: 680, z: 42.5, exp: [0, 50, 400], col: 0xfbbf24, canto: 'Superior', nota: '[OPCIONAL] Trasera de cajón cubertero 612x70mm montada entre laterales', type: 'drawer', drawerGroupId: 'cajon-ingles', slideZ: 380, isOptional: true },
+  { id: 'I17F', mod: 'Inferior', refCode: 'REF-OP04', groupName: '[OPCIONAL] Fondo Cajón Inglés (642x500)', name: 'Fondo Cajón Cubertero (15mm)', w: 642, h: 15, d: 500, x: 1050, y: 637.5, z: 285, exp: [0, 15, 440], col: 0xfde047, canto: 'Sin canto', nota: '[OPCIONAL] Fondo melamina 15mm (642x500mm) para cubertero plástico de 612x470mm', type: 'drawer', drawerGroupId: 'cajon-ingles', slideZ: 380, isOptional: true }
 ];
 
 
@@ -1400,7 +1409,8 @@ export default function CocinaApp() {
           cantosCustom: p.cantosCustom ? [...p.cantosCustom] : [0, 1, 2, 3].map((i) => getInitialCantoState(p, i)),
           nota: p.nota,
           ids: [p.id],
-          isGroup: true
+          isGroup: true,
+          isOptional: !!p.isOptional
         });
       } else {
         const item = map.get(refKey);
@@ -1440,8 +1450,14 @@ export default function CocinaApp() {
         ['N', 'MATERIAL', 'DESCRIPCION', 'CANT', 'LARGO (mm)', 'ANCHO (mm)', 'L1', 'L2', 'A1', 'A2', 'REF. TALLER', 'OBSERVACIONES']
       ];
 
+      let hasSeparatedOptionalExcel = false;
       consolidatedParts.forEach((item, idx) => {
         const c = item.cantosCustom || [0, 1, 2, 3].map((i) => getInitialCantoState(item, i));
+        const isOpt = item.isOptional || (item.refCode && item.refCode.startsWith('REF-OP'));
+        if (isOpt && !hasSeparatedOptionalExcel) {
+          hasSeparatedOptionalExcel = true;
+          data.push(['---', '---', '--- PIEZAS OPCIONALES: CAJÓN INGLÉS CUBERTERO ---', '---', '---', '---', '-', '-', '-', '-', 'OPCIONAL', 'Fabricar solo si se aprueba presupuesto']);
+        }
         data.push([
           idx + 1,
           projectMaterial,
@@ -1481,9 +1497,15 @@ export default function CocinaApp() {
         ['N', 'MATERIAL', 'DESCRIPCION', 'CANT', 'LARGO (mm)', 'ANCHO (mm)', 'L1', 'L2', 'A1', 'A2', 'ID_PIEZA', 'OBSERVACIONES']
       ];
 
+      let hasSeparatedOptionalIndiv = false;
       filteredParts.forEach((p, idx) => {
         const { largo, ancho } = getPartPlateDimensions(p);
         const c = p.cantosCustom || [0, 1, 2, 3].map((i) => getInitialCantoState(p, i));
+        const isOpt = p.isOptional || (p.refCode && p.refCode.startsWith('REF-OP'));
+        if (isOpt && !hasSeparatedOptionalIndiv) {
+          hasSeparatedOptionalIndiv = true;
+          data.push(['---', '---', '--- PIEZAS OPCIONALES: CAJÓN INGLÉS CUBERTERO ---', '---', '---', '---', '-', '-', '-', '-', 'OPCIONAL', 'Fabricar solo si se aprueba presupuesto']);
+        }
         data.push([
           idx + 1,
           projectMaterial,
@@ -1539,14 +1561,34 @@ export default function CocinaApp() {
         'OBSERVACIONES'
       ].join(sep) + '\r\n';
 
+      let hasSeparatedOptionalCSV = false;
       const rows = consolidatedParts.map((item, idx) => {
         const c = item.cantosCustom || [0, 1, 2, 3].map((i) => getInitialCantoState(item, i));
         const cL1 = c[0] ? 'D' : '';
         const cL2 = c[1] ? 'D' : '';
         const cA1 = c[2] ? 'D' : '';
         const cA2 = c[3] ? 'D' : '';
+        const isOpt = item.isOptional || (item.refCode && item.refCode.startsWith('REF-OP'));
+        let sepRow = '';
+        if (isOpt && !hasSeparatedOptionalCSV) {
+          hasSeparatedOptionalCSV = true;
+          sepRow = [
+            '---',
+            `"${projectMaterial}"`,
+            `"--- PIEZAS OPCIONALES: CAJÓN INGLÉS CUBERTERO ---"`,
+            '---',
+            '---',
+            '---',
+            '-',
+            '-',
+            '-',
+            '-',
+            'OPCIONAL',
+            `"Fabricar solo si se aprueba presupuesto"`
+          ].join(sep) + '\r\n';
+        }
 
-        return [
+        return sepRow + [
           idx + 1,
           `"${projectMaterial}"`,
           `"${item.name}"`,
@@ -1585,10 +1627,30 @@ export default function CocinaApp() {
         'OBSERVACIONES'
       ].join(sep) + '\r\n';
 
+      let hasSeparatedOptionalIndivCSV = false;
       const rows = filteredParts.map((p, idx) => {
         const { largo, ancho } = getPartPlateDimensions(p);
         const c = p.cantosCustom || [0, 1, 2, 3].map((i) => getInitialCantoState(p, i));
-        return [
+        const isOpt = p.isOptional || (p.refCode && p.refCode.startsWith('REF-OP'));
+        let sepRow = '';
+        if (isOpt && !hasSeparatedOptionalIndivCSV) {
+          hasSeparatedOptionalIndivCSV = true;
+          sepRow = [
+            '---',
+            `"${projectMaterial}"`,
+            `"--- PIEZAS OPCIONALES: CAJÓN INGLÉS CUBERTERO ---"`,
+            '---',
+            '---',
+            '---',
+            '-',
+            '-',
+            '-',
+            '-',
+            'OPCIONAL',
+            `"Fabricar solo si se aprueba presupuesto"`
+          ].join(sep) + '\r\n';
+        }
+        return sepRow + [
           idx + 1,
           `"${projectMaterial}"`,
           `"${p.name}"`,
@@ -1618,10 +1680,23 @@ export default function CocinaApp() {
     const printWin = window.open('', '_blank');
     if (!printWin) return;
 
+    let hasSeparatedOptionalPdf = false;
     const rowsHtml = consolidatedParts.map((item, idx) => {
       const c = item.cantosCustom || [0, 1, 2, 3].map((i) => getInitialCantoState(item, i));
-      return `
-        <tr>
+      const isOpt = item.isOptional || (item.refCode && item.refCode.startsWith('REF-OP'));
+      let sepRow = '';
+      if (isOpt && !hasSeparatedOptionalPdf) {
+        hasSeparatedOptionalPdf = true;
+        sepRow = `
+          <tr style="background: #fef3c7; border-top: 2px solid #b45309; border-bottom: 2px solid #b45309;">
+            <td colspan="12" style="text-align:center; font-weight:bold; color: #92400e; padding: 6px; font-size: 11px; letter-spacing: 0.5px;">
+              ★ PIEZAS OPCIONALES: CAJÓN INGLÉS INTERIOR CUBERTERO (FABRICAR SOLO SI SE APRUEBA PRESUPUESTO) ★
+            </td>
+          </tr>
+        `;
+      }
+      return sepRow + `
+        <tr style="${isOpt ? 'background:#fffbeb;' : ''}">
           <td style="text-align:center; font-weight:bold;">${idx + 1}</td>
           <td>${projectMaterial}</td>
           <td><strong>${item.name}</strong></td>
@@ -1632,8 +1707,8 @@ export default function CocinaApp() {
           <td style="text-align:center; font-weight:${c[1] ? 'bold' : 'normal'}; background:${c[1] ? '#f1f5f9' : '#fff'};">${c[1] ? 'D' : ''}</td>
           <td style="text-align:center; font-weight:${c[2] ? 'bold' : 'normal'}; background:${c[2] ? '#f1f5f9' : '#fff'};">${c[2] ? 'D' : ''}</td>
           <td style="text-align:center; font-weight:${c[3] ? 'bold' : 'normal'}; background:${c[3] ? '#f1f5f9' : '#fff'};">${c[3] ? 'D' : ''}</td>
-          <td style="text-align:center; font-weight:bold; color:#0f172a;">${item.refCode || 'REF'}</td>
-          <td style="font-size:0.72rem; color:#475569;">${item.nota || ''}</td>
+          <td style="text-align:center; font-weight:bold; color:${isOpt ? '#b45309' : '#0f172a'};">${item.refCode || 'REF'}</td>
+          <td style="font-size:0.72rem; color:${isOpt ? '#92400e' : '#475569'};">${item.nota || ''}</td>
         </tr>
       `;
     }).join('');
@@ -2606,35 +2681,48 @@ export default function CocinaApp() {
                 </tr>
               </thead>
               <tbody>
-                {consolidatedParts.map((item) => {
+                {consolidatedParts.map((item, idx) => {
                   const isSelected = selectedPart?.id === item.id;
+                  const isOpt = item.isOptional || item.refCode?.startsWith('REF-OP');
+                  const isFirstOpt = isOpt && (idx === 0 || !(consolidatedParts[idx - 1]?.isOptional || consolidatedParts[idx - 1]?.refCode?.startsWith('REF-OP')));
                   return (
-                    <tr
-                      key={item.id}
-                      onClick={() => {
-                        setSelectedPart((prev) => (prev?.id === item.id ? null : item));
-                      }}
-                      style={{
-                        borderBottom: '1px solid #1e293b',
-                        cursor: 'pointer',
-                        background: isSelected ? 'rgba(239, 68, 68, 0.28)' : 'transparent',
-                        borderLeft: isSelected ? '3px solid #ef4444' : '3px solid transparent'
-                      }}
-                    >
-                      <td style={{ padding: '6px', fontWeight: 'bold', color: isSelected ? '#ef4444' : '#38bdf8' }}>
-                        <span style={{ marginRight: '4px' }}>👁️</span>{item.refCode}
-                      </td>
-                      <td style={{ padding: '6px', color: '#f1f5f9', fontWeight: '500' }}>{item.name}</td>
-                      <td style={{ padding: '6px', textAlign: 'center' }}>
-                        <span style={{ background: '#0284c7', color: 'white', padding: '2px 7px', borderRadius: '10px', fontSize: '0.68rem', fontWeight: 'bold' }}>
-                          {item.cant}
-                        </span>
-                      </td>
-                      <td style={{ padding: '6px', whiteSpace: 'nowrap', color: '#cbd5e1' }}>
-                        {item.largo} × {item.ancho} ({item.espesor}mm)
-                      </td>
-                      <td style={{ padding: '6px', color: '#94a3b8' }}>{item.canto}</td>
-                    </tr>
+                    <React.Fragment key={item.id}>
+                      {isFirstOpt && (
+                        <tr style={{ background: '#78350f', borderTop: '2px solid #f59e0b', borderBottom: '1px solid #f59e0b' }}>
+                          <td colSpan={5} style={{ padding: '6px 8px', color: '#fef08a', fontWeight: 'bold', fontSize: '0.68rem', letterSpacing: '0.5px', textAlign: 'center' }}>
+                            ★ PIEZAS OPCIONALES: CAJÓN INGLÉS CUBERTERO (4 REFERENCIAS) ★
+                          </td>
+                        </tr>
+                      )}
+                      <tr
+                        onClick={() => {
+                          setSelectedPart((prev) => (prev?.id === item.id ? null : item));
+                        }}
+                        style={{
+                          borderBottom: '1px solid #1e293b',
+                          cursor: 'pointer',
+                          background: isSelected ? 'rgba(239, 68, 68, 0.28)' : (isOpt ? 'rgba(245, 158, 11, 0.08)' : 'transparent'),
+                          borderLeft: isSelected ? '3px solid #ef4444' : (isOpt ? '3px solid #f59e0b' : '3px solid transparent')
+                        }}
+                      >
+                        <td style={{ padding: '6px', fontWeight: 'bold', color: isSelected ? '#ef4444' : (isOpt ? '#fbbf24' : '#38bdf8') }}>
+                          <span style={{ marginRight: '4px' }}>👁️</span>{item.refCode}
+                        </td>
+                        <td style={{ padding: '6px', color: '#f1f5f9', fontWeight: '500' }}>
+                          {item.name}
+                          {isOpt && <span style={{ marginLeft: '6px', background: '#d97706', color: '#fff', fontSize: '0.58rem', padding: '1px 5px', borderRadius: '4px', textTransform: 'uppercase' }}>Opcional</span>}
+                        </td>
+                        <td style={{ padding: '6px', textAlign: 'center' }}>
+                          <span style={{ background: isOpt ? '#d97706' : '#0284c7', color: 'white', padding: '2px 7px', borderRadius: '10px', fontSize: '0.68rem', fontWeight: 'bold' }}>
+                            {item.cant}
+                          </span>
+                        </td>
+                        <td style={{ padding: '6px', whiteSpace: 'nowrap', color: '#cbd5e1' }}>
+                          {item.largo} × {item.ancho} ({item.espesor}mm)
+                        </td>
+                        <td style={{ padding: '6px', color: '#94a3b8' }}>{item.canto}</td>
+                      </tr>
+                    </React.Fragment>
                   );
                 })}
               </tbody>
@@ -2651,29 +2739,42 @@ export default function CocinaApp() {
                 </tr>
               </thead>
               <tbody>
-                {filteredParts.map((p) => {
+                {filteredParts.map((p, idx) => {
                   const isSelected = selectedPart?.id === p.id;
                   const { largo, ancho, espesor } = getPartPlateDimensions(p);
+                  const isOpt = p.isOptional || p.refCode?.startsWith('REF-OP');
+                  const isFirstOpt = isOpt && (idx === 0 || !(filteredParts[idx - 1]?.isOptional || filteredParts[idx - 1]?.refCode?.startsWith('REF-OP')));
                   return (
-                    <tr
-                      key={p.id}
-                      onClick={() => {
-                        setSelectedPart((prev) => (prev?.id === p.id ? null : p));
-                      }}
-                      style={{
-                        borderBottom: '1px solid #1e293b',
-                        cursor: 'pointer',
-                        background: isSelected ? 'rgba(239, 68, 68, 0.28)' : 'transparent',
-                        borderLeft: isSelected ? '3px solid #ef4444' : '3px solid transparent'
-                      }}
-                    >
-                      <td style={{ padding: '6px', fontWeight: 'bold', color: isSelected ? '#ef4444' : '#cbd5e1' }}>
-                        <span style={{ marginRight: '4px' }}>👁️</span>{p.id}
-                      </td>
-                      <td style={{ padding: '6px', color: '#f1f5f9' }}>{p.name}</td>
-                      <td style={{ padding: '6px', whiteSpace: 'nowrap', color: '#94a3b8' }}>{largo} × {ancho} ({espesor}mm)</td>
-                      <td style={{ padding: '6px', color: '#94a3b8' }}>{p.canto}</td>
-                    </tr>
+                    <React.Fragment key={p.id}>
+                      {isFirstOpt && (
+                        <tr style={{ background: '#78350f', borderTop: '2px solid #f59e0b', borderBottom: '1px solid #f59e0b' }}>
+                          <td colSpan={4} style={{ padding: '6px 8px', color: '#fef08a', fontWeight: 'bold', fontSize: '0.68rem', letterSpacing: '0.5px', textAlign: 'center' }}>
+                            ★ PIEZAS OPCIONALES: CAJÓN INGLÉS CUBERTERO (5 PIEZAS 3D) ★
+                          </td>
+                        </tr>
+                      )}
+                      <tr
+                        onClick={() => {
+                          setSelectedPart((prev) => (prev?.id === p.id ? null : p));
+                        }}
+                        style={{
+                          borderBottom: '1px solid #1e293b',
+                          cursor: 'pointer',
+                          background: isSelected ? 'rgba(239, 68, 68, 0.28)' : (isOpt ? 'rgba(245, 158, 11, 0.08)' : 'transparent'),
+                          borderLeft: isSelected ? '3px solid #ef4444' : (isOpt ? '3px solid #f59e0b' : '3px solid transparent')
+                        }}
+                      >
+                        <td style={{ padding: '6px', fontWeight: 'bold', color: isSelected ? '#ef4444' : (isOpt ? '#fbbf24' : '#cbd5e1') }}>
+                          <span style={{ marginRight: '4px' }}>👁️</span>{p.id}
+                        </td>
+                        <td style={{ padding: '6px', color: '#f1f5f9' }}>
+                          {p.name}
+                          {isOpt && <span style={{ marginLeft: '6px', background: '#d97706', color: '#fff', fontSize: '0.58rem', padding: '1px 5px', borderRadius: '4px', textTransform: 'uppercase' }}>Opcional</span>}
+                        </td>
+                        <td style={{ padding: '6px', whiteSpace: 'nowrap', color: '#94a3b8' }}>{largo} × {ancho} ({espesor}mm)</td>
+                        <td style={{ padding: '6px', color: '#94a3b8' }}>{p.canto}</td>
+                      </tr>
+                    </React.Fragment>
                   );
                 })}
               </tbody>
