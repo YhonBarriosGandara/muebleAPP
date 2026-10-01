@@ -716,7 +716,7 @@ export default function CocinaApp() {
     });
   };
 
-  const [xray, setXray] = useState(false);
+  const [isTranslucent, setIsTranslucent] = useState(false);
   const [showConcrete, setShowConcrete] = useState(true);
 
   // Estados UI
@@ -744,6 +744,9 @@ export default function CocinaApp() {
 
   const showConcreteRef = useRef(showConcrete);
   showConcreteRef.current = showConcrete;
+
+  const isTranslucentRef = useRef(isTranslucent);
+  isTranslucentRef.current = isTranslucent;
 
   const openItemsRef = useRef(openItems);
   openItemsRef.current = openItems;
@@ -849,38 +852,38 @@ export default function CocinaApp() {
       map: whiteMarbleTexture,
       roughness: 0.15,
       metalness: 0.04,
-      transparent: true,
-      opacity: 0.98
+      transparent: false,
+      opacity: 1.0
     });
-    whiteMarbleMat.userData = { baseOpacity: 0.98 };
+    whiteMarbleMat.userData = { baseOpacity: 1.0 };
 
     // 2. Salpicadero: Mármol Gris Claro con Líneas Blancas
     const salpicaderoMat = new THREE.MeshStandardMaterial({
       map: greyMarbleTexture,
       roughness: 0.35,
       metalness: 0.0,
-      transparent: true,
-      opacity: 0.98
+      transparent: false,
+      opacity: 1.0
     });
-    salpicaderoMat.userData = { baseOpacity: 0.98 };
+    salpicaderoMat.userData = { baseOpacity: 1.0 };
 
     // Materiales de entorno
     const floorTileMat = new THREE.MeshStandardMaterial({
       color: 0x334155,
       roughness: 0.45,
       metalness: 0.1,
-      transparent: true,
-      opacity: 0.9
+      transparent: false,
+      opacity: 1.0
     });
-    floorTileMat.userData = { baseOpacity: 0.9 };
+    floorTileMat.userData = { baseOpacity: 1.0 };
 
     const murTrasMat = new THREE.MeshStandardMaterial({
       color: 0x1e293b,
       roughness: 0.9,
-      transparent: true,
-      opacity: 0.75
+      transparent: false,
+      opacity: 1.0
     });
-    murTrasMat.userData = { baseOpacity: 0.75 };
+    murTrasMat.userData = { baseOpacity: 1.0 };
 
     const murTransMat = new THREE.MeshStandardMaterial({
       color: 0x38bdf8,
@@ -889,25 +892,25 @@ export default function CocinaApp() {
       opacity: 0.18,
       depthWrite: false
     });
-    murTransMat.userData = { baseOpacity: 0.18 };
+    murTransMat.userData = { baseOpacity: 0.18, isGuideWall: true };
 
     const estufaMat = new THREE.MeshStandardMaterial({
       color: 0x0f172a,
       roughness: 0.2,
       metalness: 0.85,
-      transparent: true,
-      opacity: 0.95
+      transparent: false,
+      opacity: 1.0
     });
-    estufaMat.userData = { baseOpacity: 0.95 };
+    estufaMat.userData = { baseOpacity: 1.0 };
 
     const campanaMat = new THREE.MeshStandardMaterial({
       color: 0x0f172a,
       roughness: 0.2,
       metalness: 0.85,
-      transparent: true,
-      opacity: 0.95
+      transparent: false,
+      opacity: 1.0
     });
-    campanaMat.userData = { baseOpacity: 0.95 };
+    campanaMat.userData = { baseOpacity: 1.0 };
 
     // A. Piso cerámico nivelado de la cocina (a Y = 0mm)
     const floorTileMesh = new THREE.Mesh(new THREE.BoxGeometry(3400, 10, 2200), floorTileMat);
@@ -1029,9 +1032,10 @@ export default function CocinaApp() {
       color: 0xe2e8f0,
       roughness: 0.18,
       metalness: 0.92,
-      transparent: true,
-      opacity: 0.95
+      transparent: false,
+      opacity: 1.0
     });
+    inoxMat.userData = { baseOpacity: 1.0 };
     // Reborde superior poceta (apoya sobre mesón a Y: 900mm)
     const pocetaRim = new THREE.Mesh(new THREE.BoxGeometry(540, 6, 440), inoxMat);
     pocetaRim.position.set(1770, 903, 300);
@@ -1074,8 +1078,8 @@ export default function CocinaApp() {
         color: isAlu ? 0xe2e8f0 : part.col,
         roughness: isAlu ? 0.15 : 0.4,
         metalness: isAlu ? 0.95 : 0.08,
-        transparent: true,
-        opacity: 0.95
+        transparent: false,
+        opacity: 1.0
       });
       const mesh = new THREE.Mesh(geo, mat);
       mesh.userData = part;
@@ -1177,16 +1181,21 @@ export default function CocinaApp() {
 
       if (concreteGroupRef.current) {
         const isConcreteShown = showConcreteRef.current;
+        const transActive = isTranslucentRef.current;
         if (expF > 0.02) {
           const fade = Math.max(0, 1 - expF * 3.5);
           concreteMaterialsRef.current.forEach((m) => {
-            const baseOp = m.userData?.baseOpacity ?? 0.85;
+            const baseOp = m.userData?.isGuideWall ? 0.18 : (transActive ? 0.55 : (m.userData?.baseOpacity ?? 1.0));
+            m.transparent = transActive || !!m.userData?.isGuideWall;
+            m.depthWrite = !m.transparent;
             m.opacity = fade * baseOp;
             m.visible = fade > 0.01;
           });
         } else {
           concreteMaterialsRef.current.forEach((m) => {
-            const baseOp = m.userData?.baseOpacity ?? 0.85;
+            const baseOp = m.userData?.isGuideWall ? 0.18 : (transActive ? 0.55 : (m.userData?.baseOpacity ?? 1.0));
+            m.transparent = transActive || !!m.userData?.isGuideWall;
+            m.depthWrite = !m.transparent;
             m.opacity = isConcreteShown ? baseOp : 0;
             m.visible = isConcreteShown;
           });
@@ -1329,7 +1338,17 @@ export default function CocinaApp() {
           }
         }
       }
-      mesh.material.wireframe = xray;
+      // Modo Transparencia / Sólido
+      if (isTranslucent) {
+        mesh.material.transparent = true;
+        mesh.material.opacity = isSelected ? 0.85 : 0.55;
+        mesh.material.depthWrite = false;
+      } else {
+        mesh.material.transparent = false;
+        mesh.material.opacity = 1.0;
+        mesh.material.depthWrite = true;
+      }
+      mesh.material.needsUpdate = true;
 
       // Definición nítida de aristas según el tono de la pieza
       const lineObj = mesh.children.find((c) => c.isLineSegments);
@@ -1345,7 +1364,18 @@ export default function CocinaApp() {
         }
       }
     });
-  }, [xray, selectedPart, currentThemeId]);
+
+    if (concreteMaterialsRef.current) {
+      concreteMaterialsRef.current.forEach((m) => {
+        if (!m.userData?.isGuideWall) {
+          m.transparent = isTranslucent;
+          m.opacity = isTranslucent ? 0.55 : (m.userData?.baseOpacity ?? 1.0);
+          m.depthWrite = !isTranslucent;
+          m.needsUpdate = true;
+        }
+      });
+    }
+  }, [isTranslucent, selectedPart, currentThemeId]);
 
   const filteredParts = filterMod === 'Todos' ? partsList : partsList.filter((p) => p.mod === filterMod);
 
@@ -1841,19 +1871,19 @@ export default function CocinaApp() {
                   {showConcrete ? '🧱 Ocultar Concreto' : '🧱 Ver Concreto'}
                 </button>
                 <button
-                  onClick={() => setXray(!xray)}
+                  onClick={() => setIsTranslucent(!isTranslucent)}
                   style={{
                     padding: '7px 8px',
-                    background: xray ? '#0284c7' : '#0f172a',
+                    background: isTranslucent ? '#0284c7' : '#0f172a',
                     color: 'white',
                     border: '1px solid #334155',
                     borderRadius: '6px',
                     cursor: 'pointer',
                     fontSize: '0.72rem',
-                    fontWeight: xray ? 'bold' : 'normal'
+                    fontWeight: isTranslucent ? 'bold' : 'normal'
                   }}
                 >
-                  {xray ? '🦴 Modo Sólido' : '🦴 Rayos X'}
+                  {isTranslucent ? '🧊 Modo Sólido' : '🔍 Transparencia'}
                 </button>
               </div>
 
