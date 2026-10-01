@@ -303,182 +303,306 @@ const isPieceFront = (p) => {
   return false;
 };
 
-// Generador procedural de texturas de melamina en canvas (mate, satinada y veta madera)
-function createMelamineTexture(type, colorHex) {
-  if (typeof document === 'undefined') return null;
+// Generador procedural de texturas realistas de melamina en alta resolución (1024px) con mapa de relieve (bumpMap)
+function createRealisticMelamineTexture(type) {
+  if (typeof document === 'undefined') return { colorMap: null, bumpMap: null };
+
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 512;
+  canvas.width = 1024;
+  canvas.height = 1024;
   const ctx = canvas.getContext('2d');
 
-  ctx.fillStyle = colorHex;
-  ctx.fillRect(0, 0, 512, 512);
+  const bumpCanvas = document.createElement('canvas');
+  bumpCanvas.width = 1024;
+  bumpCanvas.height = 1024;
+  const bCtx = bumpCanvas.getContext('2d');
+  bCtx.fillStyle = '#808080';
+  bCtx.fillRect(0, 0, 1024, 1024);
 
-  if (type === 'wood-rovere') {
-    ctx.fillStyle = '#78461e';
-    for (let i = 0; i < 350; i++) {
-      const x = Math.random() * 512;
-      const y = Math.random() * 512;
-      ctx.globalAlpha = 0.03 + Math.random() * 0.06;
-      ctx.fillRect(x, y, 1 + Math.random() * 2, 25 + Math.random() * 120);
+  if (type === 'pelikano-rovere') {
+    // ----------------------------------------------------
+    // PELÍKANO ROVERE (Roble Miel Sincronizado)
+    // Tono cálido con ondas de catedrales y veta longitudinal
+    // ----------------------------------------------------
+    ctx.fillStyle = '#a6703c';
+    ctx.fillRect(0, 0, 1024, 1024);
+
+    const cathedralX = [280, 720];
+    cathedralX.forEach((cx) => {
+      for (let r = 40; r < 500; r += 24) {
+        ctx.beginPath();
+        bCtx.beginPath();
+        ctx.strokeStyle = r % 48 === 0 ? '#7e4b20' : '#8f5b2b';
+        bCtx.strokeStyle = r % 48 === 0 ? '#383838' : '#b8b8b8';
+        ctx.lineWidth = 2.4 + Math.sin(r) * 1.5;
+        bCtx.lineWidth = 2.0;
+        ctx.globalAlpha = 0.18;
+        bCtx.globalAlpha = 0.28;
+
+        ctx.moveTo(cx - r * 1.2, 0);
+        ctx.bezierCurveTo(cx - r * 0.8, 300 + r, cx + r * 0.8, 300 + r, cx + r * 1.2, 0);
+        ctx.stroke();
+
+        bCtx.moveTo(cx - r * 1.2, 0);
+        bCtx.bezierCurveTo(cx - r * 0.8, 300 + r, cx + r * 0.8, 300 + r, cx + r * 1.2, 0);
+        bCtx.stroke();
+      }
+    });
+
+    // Vetado vertical continuo (rayas de fibra de madera)
+    ctx.globalAlpha = 0.12;
+    bCtx.globalAlpha = 0.35;
+    for (let i = 0; i < 600; i++) {
+      const x = Math.random() * 1024;
+      ctx.fillStyle = Math.random() > 0.5 ? '#643916' : '#c28b55';
+      bCtx.fillStyle = Math.random() > 0.5 ? '#202020' : '#d0d0d0';
+      const w = 1.0 + Math.random() * 2.5;
+      const h = 40 + Math.random() * 260;
+      const y = Math.random() * 1024;
+      ctx.fillRect(x, y, w, h);
+      bCtx.fillRect(x, y, w, h);
     }
-    ctx.strokeStyle = '#5a3110';
-    for (let l = 0; l < 25; l++) {
-      const x = Math.random() * 512;
-      ctx.beginPath();
-      ctx.lineWidth = 0.6 + Math.random() * 1.0;
-      ctx.globalAlpha = 0.05 + Math.random() * 0.06;
-      ctx.moveTo(x, 0);
-      ctx.bezierCurveTo(x + (Math.random() - 0.5) * 12, 170, x + (Math.random() - 0.5) * 12, 340, x + (Math.random() - 0.5) * 10, 512);
-      ctx.stroke();
+
+    // Poros profundos sincrónicos
+    ctx.globalAlpha = 0.22;
+    bCtx.globalAlpha = 0.50;
+    ctx.fillStyle = '#4a280f';
+    bCtx.fillStyle = '#101010';
+    for (let p = 0; p < 800; p++) {
+      const px = Math.random() * 1024;
+      const py = Math.random() * 1024;
+      ctx.fillRect(px, py, 1.2, 8 + Math.random() * 22);
+      bCtx.fillRect(px, py, 1.2, 8 + Math.random() * 22);
     }
-  } else if (type === 'wood-nogal') {
-    ctx.fillStyle = '#26180f';
-    for (let i = 0; i < 400; i++) {
-      const x = Math.random() * 512;
-      const y = Math.random() * 512;
-      ctx.globalAlpha = 0.04 + Math.random() * 0.08;
-      ctx.fillRect(x, y, 1 + Math.random() * 1.5, 30 + Math.random() * 140);
+  } else if (type === 'pelikano-macadamia') {
+    // ----------------------------------------------------
+    // PELÍKANO MACADAMIA (Nogal Cálido Profundo)
+    // Tono café/canela chocolate de alta gama
+    // ----------------------------------------------------
+    ctx.fillStyle = '#543828';
+    ctx.fillRect(0, 0, 1024, 1024);
+
+    ctx.globalAlpha = 0.16;
+    bCtx.globalAlpha = 0.40;
+    for (let i = 0; i < 700; i++) {
+      const x = Math.random() * 1024;
+      const y = Math.random() * 1024;
+      ctx.fillStyle = Math.random() > 0.4 ? '#331f14' : '#734c37';
+      bCtx.fillStyle = Math.random() > 0.4 ? '#222222' : '#cccccc';
+      ctx.fillRect(x, y, 1.2 + Math.random() * 2.8, 60 + Math.random() * 320);
+      bCtx.fillRect(x, y, 1.2 + Math.random() * 2.8, 60 + Math.random() * 320);
     }
-    ctx.strokeStyle = '#180e09';
-    for (let l = 0; l < 30; l++) {
-      const x = Math.random() * 512;
-      ctx.beginPath();
-      ctx.lineWidth = 0.5 + Math.random() * 1.2;
-      ctx.globalAlpha = 0.06 + Math.random() * 0.07;
-      ctx.moveTo(x, 0);
-      ctx.bezierCurveTo(x + (Math.random() - 0.5) * 15, 170, x + (Math.random() - 0.5) * 15, 340, x + (Math.random() - 0.5) * 12, 512);
-      ctx.stroke();
+
+    ctx.globalAlpha = 0.30;
+    bCtx.globalAlpha = 0.60;
+    ctx.fillStyle = '#1f130b';
+    bCtx.fillStyle = '#080808';
+    for (let p = 0; p < 900; p++) {
+      ctx.fillRect(Math.random() * 1024, Math.random() * 1024, 1.4, 12 + Math.random() * 28);
+      bCtx.fillRect(Math.random() * 1024, Math.random() * 1024, 1.4, 12 + Math.random() * 28);
+    }
+  } else if (type === 'pelikano-bellota') {
+    // ----------------------------------------------------
+    // PELÍKANO BELLOTA (Roble Escandinavo Claro)
+    // Tono ceniza beige nórdico sutil
+    // ----------------------------------------------------
+    ctx.fillStyle = '#b59e84';
+    ctx.fillRect(0, 0, 1024, 1024);
+
+    ctx.globalAlpha = 0.14;
+    bCtx.globalAlpha = 0.30;
+    for (let i = 0; i < 500; i++) {
+      const x = Math.random() * 1024;
+      const y = Math.random() * 1024;
+      ctx.fillStyle = Math.random() > 0.5 ? '#877058' : '#d1bfa9';
+      bCtx.fillStyle = Math.random() > 0.5 ? '#404040' : '#c0c0c0';
+      ctx.fillRect(x, y, 1.5 + Math.random() * 2.5, 40 + Math.random() * 200);
+      bCtx.fillRect(x, y, 1.5 + Math.random() * 2.5, 40 + Math.random() * 200);
+    }
+  } else if (type === 'pelikano-carbono') {
+    // ----------------------------------------------------
+    // PELÍKANO CARBONO (Madera Negra Sincronizada)
+    // Negro con veta de madera grabada y poro táctil
+    // ----------------------------------------------------
+    ctx.fillStyle = '#18191d';
+    ctx.fillRect(0, 0, 1024, 1024);
+
+    ctx.globalAlpha = 0.14;
+    bCtx.globalAlpha = 0.65;
+    for (let i = 0; i < 650; i++) {
+      const x = Math.random() * 1024;
+      const y = Math.random() * 1024;
+      ctx.fillStyle = '#2c2e35';
+      bCtx.fillStyle = '#e0e0e0';
+      ctx.fillRect(x, y, 1.2 + Math.random() * 2.2, 50 + Math.random() * 280);
+      bCtx.fillRect(x, y, 1.2 + Math.random() * 2.2, 50 + Math.random() * 280);
+    }
+
+    ctx.globalAlpha = 0.40;
+    bCtx.globalAlpha = 0.70;
+    ctx.fillStyle = '#0a0a0c';
+    bCtx.fillStyle = '#050505';
+    for (let p = 0; p < 800; p++) {
+      ctx.fillRect(Math.random() * 1024, Math.random() * 1024, 1.2, 10 + Math.random() * 30);
+      bCtx.fillRect(Math.random() * 1024, Math.random() * 1024, 1.2, 10 + Math.random() * 30);
+    }
+  } else if (type === 'pelikano-plomo') {
+    // ----------------------------------------------------
+    // PELÍKANO PLOMO / GRAFITO (Súper Mate Sedoso)
+    // Micro-poro aterciopelado anti-huella
+    // ----------------------------------------------------
+    ctx.fillStyle = '#2d3542';
+    ctx.fillRect(0, 0, 1024, 1024);
+
+    ctx.globalAlpha = 0.025;
+    bCtx.globalAlpha = 0.10;
+    for (let i = 0; i < 600; i++) {
+      const x = Math.random() * 1024;
+      const y = Math.random() * 1024;
+      ctx.fillStyle = Math.random() > 0.5 ? '#ffffff' : '#000000';
+      bCtx.fillStyle = Math.random() > 0.5 ? '#ffffff' : '#000000';
+      ctx.fillRect(x, y, 2, 2);
+      bCtx.fillRect(x, y, 2, 2);
     }
   } else {
-    ctx.fillStyle = '#ffffff';
-    for (let i = 0; i < 350; i++) {
-      const x = Math.random() * 512;
-      const y = Math.random() * 512;
-      ctx.globalAlpha = 0.018;
+    // ----------------------------------------------------
+    // PELÍKANO BLANCO GLACIAL (Satinado Nieve)
+    // ----------------------------------------------------
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillRect(0, 0, 1024, 1024);
+
+    ctx.globalAlpha = 0.015;
+    bCtx.globalAlpha = 0.05;
+    for (let i = 0; i < 500; i++) {
+      const x = Math.random() * 1024;
+      const y = Math.random() * 1024;
+      ctx.fillStyle = Math.random() > 0.5 ? '#ffffff' : '#cbd5e1';
+      bCtx.fillStyle = Math.random() > 0.5 ? '#ffffff' : '#000000';
       ctx.fillRect(x, y, 2, 2);
-    }
-    ctx.fillStyle = '#000000';
-    for (let i = 0; i < 350; i++) {
-      const x = Math.random() * 512;
-      const y = Math.random() * 512;
-      ctx.globalAlpha = 0.018;
-      ctx.fillRect(x, y, 2, 2);
+      bCtx.fillRect(x, y, 2, 2);
     }
   }
 
   ctx.globalAlpha = 1.0;
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.wrapS = THREE.RepeatWrapping;
-  texture.wrapT = THREE.RepeatWrapping;
-  texture.repeat.set(1, 1);
-  return texture;
+  bCtx.globalAlpha = 1.0;
+
+  const colorMap = new THREE.CanvasTexture(canvas);
+  colorMap.wrapS = THREE.RepeatWrapping;
+  colorMap.wrapT = THREE.RepeatWrapping;
+  colorMap.repeat.set(1, 1);
+
+  const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+  bumpMap.wrapS = THREE.RepeatWrapping;
+  bumpMap.wrapT = THREE.RepeatWrapping;
+  bumpMap.repeat.set(1, 1);
+
+  return { colorMap, bumpMap };
 }
 
-// Catálogo interactivo de temas para la cocina
+// Catálogo interactivo de temas para la cocina (Referencias Oficiales Pelíkano / Madecentro / Homecenter)
 const MELAMINE_THEMES = [
   // ================= BICOLOR / COMBINADOS =================
   {
-    id: 'bicolor-grafito',
+    id: 'bicolor-carbono-blanco',
     category: 'bicolor',
-    name: 'Grafito & Blanco',
-    subtitle: 'Frentes Gris Grafito + Casco Blanco Glacial',
-    tag: 'Recomendado',
-    front: { name: 'Gris Grafito Mate', hex: '#334155', colorNum: 0x334155, textureType: 'matte', roughness: 0.45, metalness: 0.05 },
-    carcass: { name: 'Blanco Glacial', hex: '#f1f5f9', colorNum: 0xf1f5f9, textureType: 'satin-white', roughness: 0.35, metalness: 0.02 },
-    defaultMaterialText: 'Melamina Bicolor Grafito / Blanco 15 mm'
+    name: 'Pelíkano Carbono & Blanco',
+    subtitle: 'Frentes Madera Negra Sincronizada + Casco Blanco Glacial',
+    tag: '⭐ Tendencia 2026',
+    front: { name: 'Pelíkano Carbono', hex: '#18191d', colorNum: 0x18191d, textureType: 'pelikano-carbono', roughness: 0.55, metalness: 0.05, bumpScale: 0.14 },
+    carcass: { name: 'Blanco Glacial', hex: '#f8fafc', colorNum: 0xf8fafc, textureType: 'pelikano-blanco', roughness: 0.32, metalness: 0.02, bumpScale: 0.02 },
+    defaultMaterialText: 'Pelíkano Carbono Madera Negra / Blanco Glacial 15 mm'
   },
   {
-    id: 'bicolor-negro',
+    id: 'bicolor-plomo-blanco',
     category: 'bicolor',
-    name: 'Negro Mate & Blanco',
-    subtitle: 'Frentes Negro Carbono + Casco Blanco Glacial',
-    tag: 'Moderno',
-    front: { name: 'Negro Carbono', hex: '#1e293b', colorNum: 0x1e293b, textureType: 'matte-black', roughness: 0.5, metalness: 0.04 },
-    carcass: { name: 'Blanco Glacial', hex: '#f1f5f9', colorNum: 0xf1f5f9, textureType: 'satin-white', roughness: 0.35, metalness: 0.02 },
-    defaultMaterialText: 'Melamina Bicolor Negro Mate / Blanco 15 mm'
+    name: 'Pelíkano Plomo & Blanco',
+    subtitle: 'Frentes Gris Plomo Súper Mate + Casco Blanco Glacial',
+    tag: 'Minimalista',
+    front: { name: 'Pelíkano Plomo Mate', hex: '#2d3542', colorNum: 0x2d3542, textureType: 'pelikano-plomo', roughness: 0.42, metalness: 0.04, bumpScale: 0.03 },
+    carcass: { name: 'Blanco Glacial', hex: '#f8fafc', colorNum: 0xf8fafc, textureType: 'pelikano-blanco', roughness: 0.32, metalness: 0.02, bumpScale: 0.02 },
+    defaultMaterialText: 'Pelíkano Plomo Mate / Blanco Glacial 15 mm'
   },
   {
-    id: 'bicolor-humo',
+    id: 'bicolor-rovere-blanco',
     category: 'bicolor',
-    name: 'Gris Humo & Blanco',
-    subtitle: 'Frentes Gris Ceniza + Casco Blanco Glacial',
-    tag: 'Equilibrado',
-    front: { name: 'Gris Humo Suave', hex: '#64748b', colorNum: 0x64748b, textureType: 'matte', roughness: 0.4, metalness: 0.04 },
-    carcass: { name: 'Blanco Glacial', hex: '#f1f5f9', colorNum: 0xf1f5f9, textureType: 'satin-white', roughness: 0.35, metalness: 0.02 },
-    defaultMaterialText: 'Melamina Bicolor Gris Humo / Blanco 15 mm'
+    name: 'Pelíkano Rovere & Blanco',
+    subtitle: 'Frentes Roble Miel Sincronizado + Casco Blanco Glacial',
+    tag: '#1 en Ventas Colombia',
+    front: { name: 'Pelíkano Rovere', hex: '#a6703c', colorNum: 0xa6703c, textureType: 'pelikano-rovere', roughness: 0.48, metalness: 0.03, bumpScale: 0.10 },
+    carcass: { name: 'Blanco Glacial', hex: '#f8fafc', colorNum: 0xf8fafc, textureType: 'pelikano-blanco', roughness: 0.32, metalness: 0.02, bumpScale: 0.02 },
+    defaultMaterialText: 'Pelíkano Rovere (Frentes) / Blanco Glacial (Casco) 15 mm'
   },
   {
-    id: 'bicolor-rovere',
+    id: 'bicolor-macadamia-blanco',
     category: 'bicolor',
-    name: 'Roble Miel & Blanco',
-    subtitle: 'Frentes Madera Rovere + Casco Blanco Glacial',
-    tag: 'Nórdico',
-    front: { name: 'Roble Rovere Cálido', hex: '#a26e3f', colorNum: 0xa26e3f, textureType: 'wood-rovere', roughness: 0.55, metalness: 0.02 },
-    carcass: { name: 'Blanco Glacial', hex: '#f1f5f9', colorNum: 0xf1f5f9, textureType: 'satin-white', roughness: 0.35, metalness: 0.02 },
-    defaultMaterialText: 'Melamina Bicolor Rovere / Blanco 15 mm'
+    name: 'Pelíkano Macadamia & Blanco',
+    subtitle: 'Frentes Nogal Cálido + Casco Blanco Glacial',
+    tag: 'Alta Gama',
+    front: { name: 'Pelíkano Macadamia', hex: '#543828', colorNum: 0x543828, textureType: 'pelikano-macadamia', roughness: 0.46, metalness: 0.03, bumpScale: 0.09 },
+    carcass: { name: 'Blanco Glacial', hex: '#f8fafc', colorNum: 0xf8fafc, textureType: 'pelikano-blanco', roughness: 0.32, metalness: 0.02, bumpScale: 0.02 },
+    defaultMaterialText: 'Pelíkano Macadamia / Blanco Glacial 15 mm'
   },
   {
-    id: 'bicolor-nogal',
+    id: 'bicolor-bellota-blanco',
     category: 'bicolor',
-    name: 'Nogal Oscuro & Blanco',
-    subtitle: 'Frentes Madera Nogal + Casco Blanco Glacial',
-    tag: 'Elegante',
-    front: { name: 'Nogal Ceniza', hex: '#4e382b', colorNum: 0x4e382b, textureType: 'wood-nogal', roughness: 0.5, metalness: 0.02 },
-    carcass: { name: 'Blanco Glacial', hex: '#f1f5f9', colorNum: 0xf1f5f9, textureType: 'satin-white', roughness: 0.35, metalness: 0.02 },
-    defaultMaterialText: 'Melamina Bicolor Nogal / Blanco 15 mm'
+    name: 'Pelíkano Bellota & Blanco',
+    subtitle: 'Frentes Roble Nórdico Claro + Casco Blanco Glacial',
+    tag: 'Escandinavo',
+    front: { name: 'Pelíkano Bellota', hex: '#b59e84', colorNum: 0xb59e84, textureType: 'pelikano-bellota', roughness: 0.50, metalness: 0.02, bumpScale: 0.07 },
+    carcass: { name: 'Blanco Glacial', hex: '#f8fafc', colorNum: 0xf8fafc, textureType: 'pelikano-blanco', roughness: 0.32, metalness: 0.02, bumpScale: 0.02 },
+    defaultMaterialText: 'Pelíkano Bellota / Blanco Glacial 15 mm'
   },
 
   // ================= MONOCROMÁTICO / COLOR ÚNICO =================
   {
-    id: 'mono-blanco',
-    category: 'unicolor',
-    name: 'Blanco Glacial Total',
-    subtitle: 'Todo el mueble en Blanco Mate uniforme',
-    tag: 'Luminoso',
-    front: { name: 'Blanco Glacial', hex: '#f1f5f9', colorNum: 0xf1f5f9, textureType: 'satin-white', roughness: 0.35, metalness: 0.02 },
-    carcass: { name: 'Blanco Glacial', hex: '#f1f5f9', colorNum: 0xf1f5f9, textureType: 'satin-white', roughness: 0.35, metalness: 0.02 },
-    defaultMaterialText: 'Melamina Blanca Glacial 15 mm'
-  },
-  {
     id: 'mono-rovere',
     category: 'unicolor',
-    name: 'Roble Rovere Total',
-    subtitle: 'Todo el mueble en Madera Rovere Miel',
-    tag: 'Cálido',
-    front: { name: 'Roble Rovere Cálido', hex: '#a26e3f', colorNum: 0xa26e3f, textureType: 'wood-rovere', roughness: 0.55, metalness: 0.02 },
-    carcass: { name: 'Roble Rovere Cálido', hex: '#a26e3f', colorNum: 0xa26e3f, textureType: 'wood-rovere', roughness: 0.55, metalness: 0.02 },
-    defaultMaterialText: 'Melamina Roble Rovere 15 mm'
+    name: 'Pelíkano Rovere Integral',
+    subtitle: 'Todo el mueble en Roble Miel Sincronizado',
+    tag: 'Cálido Natural',
+    front: { name: 'Pelíkano Rovere', hex: '#a6703c', colorNum: 0xa6703c, textureType: 'pelikano-rovere', roughness: 0.48, metalness: 0.03, bumpScale: 0.10 },
+    carcass: { name: 'Pelíkano Rovere', hex: '#a6703c', colorNum: 0xa6703c, textureType: 'pelikano-rovere', roughness: 0.48, metalness: 0.03, bumpScale: 0.10 },
+    defaultMaterialText: 'Pelíkano Rovere 15 mm'
   },
   {
-    id: 'mono-nogal',
+    id: 'mono-carbono',
     category: 'unicolor',
-    name: 'Nogal Oscuro Total',
-    subtitle: 'Todo el mueble en Madera Nogal Ceniza',
+    name: 'Pelíkano Carbono Integral',
+    subtitle: 'Todo el mueble en Madera Negra Sincronizada',
+    tag: 'Vanguardia Black',
+    front: { name: 'Pelíkano Carbono', hex: '#18191d', colorNum: 0x18191d, textureType: 'pelikano-carbono', roughness: 0.55, metalness: 0.05, bumpScale: 0.14 },
+    carcass: { name: 'Pelíkano Carbono', hex: '#18191d', colorNum: 0x18191d, textureType: 'pelikano-carbono', roughness: 0.55, metalness: 0.05, bumpScale: 0.14 },
+    defaultMaterialText: 'Pelíkano Carbono Madera Negra 15 mm'
+  },
+  {
+    id: 'mono-blanco',
+    category: 'unicolor',
+    name: 'Pelíkano Blanco Glacial',
+    subtitle: 'Todo el mueble en Blanco Satinado uniforme',
+    tag: 'Luminoso Clásico',
+    front: { name: 'Blanco Glacial', hex: '#f8fafc', colorNum: 0xf8fafc, textureType: 'pelikano-blanco', roughness: 0.32, metalness: 0.02, bumpScale: 0.02 },
+    carcass: { name: 'Blanco Glacial', hex: '#f8fafc', colorNum: 0xf8fafc, textureType: 'pelikano-blanco', roughness: 0.32, metalness: 0.02, bumpScale: 0.02 },
+    defaultMaterialText: 'Pelíkano Blanco Glacial 15 mm'
+  },
+  {
+    id: 'mono-macadamia',
+    category: 'unicolor',
+    name: 'Pelíkano Macadamia Integral',
+    subtitle: 'Todo el mueble en Nogal Canela Profundo',
     tag: 'Boutique',
-    front: { name: 'Nogal Ceniza', hex: '#4e382b', colorNum: 0x4e382b, textureType: 'wood-nogal', roughness: 0.5, metalness: 0.02 },
-    carcass: { name: 'Nogal Ceniza', hex: '#4e382b', colorNum: 0x4e382b, textureType: 'wood-nogal', roughness: 0.5, metalness: 0.02 },
-    defaultMaterialText: 'Melamina Nogal Ceniza 15 mm'
+    front: { name: 'Pelíkano Macadamia', hex: '#543828', colorNum: 0x543828, textureType: 'pelikano-macadamia', roughness: 0.46, metalness: 0.03, bumpScale: 0.09 },
+    carcass: { name: 'Pelíkano Macadamia', hex: '#543828', colorNum: 0x543828, textureType: 'pelikano-macadamia', roughness: 0.46, metalness: 0.03, bumpScale: 0.09 },
+    defaultMaterialText: 'Pelíkano Macadamia 15 mm'
   },
   {
-    id: 'mono-grafito',
+    id: 'mono-plomo',
     category: 'unicolor',
-    name: 'Gris Grafito Total',
-    subtitle: 'Todo el mueble en Gris Grafito Plomo',
-    tag: 'Industrial',
-    front: { name: 'Gris Grafito Mate', hex: '#334155', colorNum: 0x334155, textureType: 'matte', roughness: 0.45, metalness: 0.05 },
-    carcass: { name: 'Gris Grafito Mate', hex: '#334155', colorNum: 0x334155, textureType: 'matte', roughness: 0.45, metalness: 0.05 },
-    defaultMaterialText: 'Melamina Gris Grafito 15 mm'
-  },
-  {
-    id: 'mono-negro',
-    category: 'unicolor',
-    name: 'Total Black Mate',
-    subtitle: 'Todo el mueble en Negro Carbono Profundo',
-    tag: 'Vanguardia',
-    front: { name: 'Negro Carbono', hex: '#1e293b', colorNum: 0x1e293b, textureType: 'matte-black', roughness: 0.5, metalness: 0.04 },
-    carcass: { name: 'Negro Carbono', hex: '#1e293b', colorNum: 0x1e293b, textureType: 'matte-black', roughness: 0.5, metalness: 0.04 },
-    defaultMaterialText: 'Melamina Negro Carbono 15 mm'
+    name: 'Pelíkano Plomo Grafito',
+    subtitle: 'Todo el mueble en Gris Plomo Súper Mate',
+    tag: 'Industrial Urbano',
+    front: { name: 'Pelíkano Plomo Mate', hex: '#2d3542', colorNum: 0x2d3542, textureType: 'pelikano-plomo', roughness: 0.42, metalness: 0.04, bumpScale: 0.03 },
+    carcass: { name: 'Pelíkano Plomo Mate', hex: '#2d3542', colorNum: 0x2d3542, textureType: 'pelikano-plomo', roughness: 0.42, metalness: 0.04, bumpScale: 0.03 },
+    defaultMaterialText: 'Pelíkano Plomo Grafito Mate 15 mm'
   }
 ];
 
@@ -492,8 +616,8 @@ export default function CocinaApp() {
   const [selectedPart, setSelectedPart] = useState(null);
   const [filterMod, setFilterMod] = useState('Inferior');
   const [viewMode, setViewMode] = useState('individual'); // 'individual' | 'consolidated'
-  const [projectMaterial, setProjectMaterial] = useState('Melamina Bicolor Grafito / Blanco 15 mm');
-  const [currentThemeId, setCurrentThemeId] = useState('bicolor-grafito');
+  const [projectMaterial, setProjectMaterial] = useState('Pelíkano Carbono Madera Negra / Blanco Glacial 15 mm');
+  const [currentThemeId, setCurrentThemeId] = useState('bicolor-carbono-blanco');
   const [themeCategory, setThemeCategory] = useState('bicolor'); // 'bicolor' | 'unicolor'
   const [themePickerOpen, setThemePickerOpen] = useState(false);
   const texturesRef = useRef({});
@@ -513,11 +637,12 @@ export default function CocinaApp() {
 
   useEffect(() => {
     texturesRef.current = {
-      'wood-rovere': createMelamineTexture('wood-rovere', '#a26e3f'),
-      'wood-nogal': createMelamineTexture('wood-nogal', '#4e382b'),
-      'satin-white': createMelamineTexture('satin-white', '#f1f5f9'),
-      'matte': createMelamineTexture('matte', '#334155'),
-      'matte-black': createMelamineTexture('matte-black', '#1e293b')
+      'pelikano-rovere': createRealisticMelamineTexture('pelikano-rovere'),
+      'pelikano-macadamia': createRealisticMelamineTexture('pelikano-macadamia'),
+      'pelikano-bellota': createRealisticMelamineTexture('pelikano-bellota'),
+      'pelikano-carbono': createRealisticMelamineTexture('pelikano-carbono'),
+      'pelikano-plomo': createRealisticMelamineTexture('pelikano-plomo'),
+      'pelikano-blanco': createRealisticMelamineTexture('pelikano-blanco')
     };
   }, []);
 
@@ -1182,13 +1307,26 @@ export default function CocinaApp() {
         mesh.material.roughness = styleConfig.roughness;
         mesh.material.metalness = styleConfig.metalness;
 
-        const tex = texturesRef.current ? texturesRef.current[styleConfig.textureType] : null;
-        if (tex && mesh.material.map !== tex) {
-          mesh.material.map = tex;
-          mesh.material.needsUpdate = true;
-        } else if (!tex && mesh.material.map) {
-          mesh.material.map = null;
-          mesh.material.needsUpdate = true;
+        const texPair = texturesRef.current ? texturesRef.current[styleConfig.textureType] : null;
+        if (texPair) {
+          if (mesh.material.map !== texPair.colorMap) {
+            mesh.material.map = texPair.colorMap;
+            mesh.material.needsUpdate = true;
+          }
+          if (mesh.material.bumpMap !== texPair.bumpMap) {
+            mesh.material.bumpMap = texPair.bumpMap;
+            mesh.material.bumpScale = styleConfig.bumpScale || 0.08;
+            mesh.material.needsUpdate = true;
+          }
+        } else {
+          if (mesh.material.map) {
+            mesh.material.map = null;
+            mesh.material.needsUpdate = true;
+          }
+          if (mesh.material.bumpMap) {
+            mesh.material.bumpMap = null;
+            mesh.material.needsUpdate = true;
+          }
         }
       }
       mesh.material.wireframe = xray;
@@ -1200,7 +1338,7 @@ export default function CocinaApp() {
           lineObj.material.color.setHex(0xffffff);
         } else if (isAlu) {
           lineObj.material.color.setHex(0x0284c7);
-        } else if (styleConfig.colorNum === 0x1e293b || styleConfig.colorNum === 0x334155 || styleConfig.colorNum === 0x4e382b) {
+        } else if (styleConfig.colorNum === 0x18191d || styleConfig.colorNum === 0x2d3542 || styleConfig.colorNum === 0x543828) {
           lineObj.material.color.setHex(0x64748b);
         } else {
           lineObj.material.color.setHex(0x94a3b8);
