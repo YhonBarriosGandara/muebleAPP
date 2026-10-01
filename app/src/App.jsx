@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import * as XLSX from 'xlsx';
 
 // =========================================================================
 // BASE DE DATOS MAESTRA DE DESPIECE TÉCNICO (MILÍMETROS - MELAMINA 15 MM)
@@ -994,6 +995,95 @@ export default function CocinaApp() {
     ctrl.update();
   };
 
+  const exportExcel = (mode = viewMode) => {
+    const wb = XLSX.utils.book_new();
+
+    if (mode === 'consolidated') {
+      const data = [
+        ['N', 'MATERIAL', 'DESCRIPCION', 'CANT', 'LARGO (mm)', 'ANCHO (mm)', 'L1', 'L2', 'A1', 'A2', 'REF. TALLER', 'OBSERVACIONES']
+      ];
+
+      consolidatedParts.forEach((item, idx) => {
+        const c = item.cantosCustom || [0, 1, 2, 3].map((i) => getInitialCantoState(item, i));
+        data.push([
+          idx + 1,
+          projectMaterial,
+          item.name,
+          item.cant,
+          item.largo,
+          item.ancho,
+          c[0] ? 'D' : '',
+          c[1] ? 'D' : '',
+          c[2] ? 'D' : '',
+          c[3] ? 'D' : '',
+          item.refCode || `REF-${idx + 1}`,
+          item.nota || ''
+        ]);
+      });
+
+      const ws = XLSX.utils.aoa_to_sheet(data);
+      ws['!cols'] = [
+        { wch: 5 },
+        { wch: 18 },
+        { wch: 40 },
+        { wch: 8 },
+        { wch: 12 },
+        { wch: 12 },
+        { wch: 6 },
+        { wch: 6 },
+        { wch: 6 },
+        { wch: 6 },
+        { wch: 14 },
+        { wch: 50 }
+      ];
+
+      XLSX.utils.book_append_sheet(wb, ws, 'Plantilla de Corte');
+      XLSX.writeFile(wb, `Plantilla_Corte_${filterMod}_${projectMaterial.replace(/\s+/g, '_')}.xlsx`);
+    } else {
+      const data = [
+        ['N', 'MATERIAL', 'DESCRIPCION', 'CANT', 'LARGO (mm)', 'ANCHO (mm)', 'L1', 'L2', 'A1', 'A2', 'ID_PIEZA', 'OBSERVACIONES']
+      ];
+
+      filteredParts.forEach((p, idx) => {
+        const { largo, ancho } = getPartPlateDimensions(p);
+        const c = p.cantosCustom || [0, 1, 2, 3].map((i) => getInitialCantoState(p, i));
+        data.push([
+          idx + 1,
+          projectMaterial,
+          p.name,
+          1,
+          largo,
+          ancho,
+          c[0] ? 'D' : '',
+          c[1] ? 'D' : '',
+          c[2] ? 'D' : '',
+          c[3] ? 'D' : '',
+          p.id,
+          p.nota || ''
+        ]);
+      });
+
+      const ws = XLSX.utils.aoa_to_sheet(data);
+      ws['!cols'] = [
+        { wch: 5 },
+        { wch: 18 },
+        { wch: 40 },
+        { wch: 8 },
+        { wch: 12 },
+        { wch: 12 },
+        { wch: 6 },
+        { wch: 6 },
+        { wch: 6 },
+        { wch: 6 },
+        { wch: 14 },
+        { wch: 50 }
+      ];
+
+      XLSX.utils.book_append_sheet(wb, ws, 'Despiece Individual');
+      XLSX.writeFile(wb, `Despiece_Individual_${filterMod}.xlsx`);
+    }
+  };
+
   const exportCSV = (mode = viewMode) => {
     const sep = ';';
     if (mode === 'consolidated') {
@@ -1010,7 +1100,7 @@ export default function CocinaApp() {
         'A2',
         'REF_TALLER',
         'OBSERVACIONES'
-      ].join(sep) + '\n';
+      ].join(sep) + '\r\n';
 
       const rows = consolidatedParts.map((item, idx) => {
         const c = item.cantosCustom || [0, 1, 2, 3].map((i) => getInitialCantoState(item, i));
@@ -1033,9 +1123,9 @@ export default function CocinaApp() {
           item.refCode || `REF-${idx + 1}`,
           `"${item.nota || ''}"`
         ].join(sep);
-      }).join('\n');
+      }).join('\r\n');
 
-      const blob = new Blob(['\uFEFF' + headers + rows], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(['\uFEFF' + 'sep=;\r\n' + headers + rows], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
       link.setAttribute('download', `Plantilla_Corte_${filterMod}_${projectMaterial.replace(/\s+/g, '_')}.csv`);
@@ -1056,7 +1146,7 @@ export default function CocinaApp() {
         'A2',
         'ID_PIEZA',
         'OBSERVACIONES'
-      ].join(sep) + '\n';
+      ].join(sep) + '\r\n';
 
       const rows = filteredParts.map((p, idx) => {
         const { largo, ancho } = getPartPlateDimensions(p);
@@ -1075,9 +1165,9 @@ export default function CocinaApp() {
           p.id,
           `"${p.nota || ''}"`
         ].join(sep);
-      }).join('\n');
+      }).join('\r\n');
 
-      const blob = new Blob(['\uFEFF' + headers + rows], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(['\uFEFF' + 'sep=;\r\n' + headers + rows], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
       link.setAttribute('download', `Despiece_Individual_${filterMod}.csv`);
@@ -1656,47 +1746,67 @@ export default function CocinaApp() {
             />
           </div>
 
-          {/* Botones de Descarga CSV y Planilla Oficial PDF */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+          {/* Botones de Descarga Excel (.XLSX), CSV y Planilla Oficial PDF */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '6px' }}>
+            <button
+              onClick={() => exportExcel(viewMode)}
+              style={{
+                padding: '9px 4px',
+                background: '#16a34a',
+                color: 'white',
+                border: 'none',
+                borderRadius: '6px',
+                cursor: 'pointer',
+                fontWeight: 'bold',
+                fontSize: '0.72rem',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '3px'
+              }}
+              title="Descargar archivo Excel nativo (.XLSX) con tabla formateada y columnas ajustadas"
+            >
+              <span>📊</span> Excel (.xlsx)
+            </button>
             <button
               onClick={() => exportCSV(viewMode)}
               style={{
-                padding: '9px 6px',
+                padding: '9px 4px',
                 background: '#059669',
                 color: 'white',
                 border: 'none',
                 borderRadius: '6px',
                 cursor: 'pointer',
                 fontWeight: 'bold',
-                fontSize: '0.74rem',
+                fontSize: '0.72rem',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '4px'
+                gap: '3px'
               }}
-              title="Descargar plantilla compatible con Excel / Centros de corte (.CSV)"
+              title="Descargar archivo delimitado (.CSV) con directiva sep=; para apertura directa en Excel"
             >
-              <span>⬇️</span> Excel (.CSV)
+              <span>⬇️</span> CSV
             </button>
             <button
               onClick={printOfficialSheet}
               style={{
-                padding: '9px 6px',
+                padding: '9px 4px',
                 background: '#0284c7',
                 color: 'white',
                 border: 'none',
                 borderRadius: '6px',
                 cursor: 'pointer',
                 fontWeight: 'bold',
-                fontSize: '0.74rem',
+                fontSize: '0.72rem',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '4px'
+                gap: '3px'
               }}
               title="Abrir plantilla oficial formateada para imprimir o guardar como PDF"
             >
-              <span>📄</span> Planilla / PDF
+              <span>📄</span> PDF
             </button>
           </div>
 
